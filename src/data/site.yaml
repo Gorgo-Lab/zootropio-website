@@ -1,0 +1,63 @@
+# Informazioni e metadati del sito Zootropio di Natale.
+# È l'unico file da modificare per cambiare date, luoghi, contatti, link e menu.
+# Il file è validato a ogni build: se un campo manca o è scritto male la build si ferma
+# e indica quale campo correggere.
+# I valori marcati "# MOCK" sono inventati e vanno sostituiti con quelli reali.
+
+site:
+  # true finché ci sono dati provvisori: mostra l'avviso "Informazioni provvisorie" su ogni
+  # pagina e chiede ai motori di ricerca di non indicizzare il sito. Metti false a dati definitivi.
+  bozza: true
+
+  sito:
+    nome: Zootropio di Natale
+    descrizione: Un workshop di Natale per bambini al Gorgo Lab, per disegnare animazioni e vederle prendere vita in uno zootropio. # MOCK
+    lingua: it
+
+  evento:
+    titolo: Animiamo il Natale con lo zootropio # MOCK
+    data: "2026-12-19" # formato AAAA-MM-GG, tra virgolette
+    ora_inizio: "15:00" # MOCK - formato HH:MM, tra virgolette
+    ora_fine: "18:00" # MOCK
+    luogo:
+      nome: Gorgo Lab # MOCK
+      indirizzo: Via dell'Esempio 1, 00000 Città (XX) # MOCK
+    eta: dai 6 ai 12 anni # MOCK
+    costo: Gratuito, su prenotazione # MOCK
+    prenotazione:
+      # Se c'è "url", "testo" diventa il link (es. "Compila il modulo di prenotazione").
+      testo: Prenota scrivendo un'email con nome ed età del bambino. # MOCK
+      # url: https://esempio.org/modulo # facoltativo, link a un modulo di prenotazione
+    note: I genitori possono restare durante il laboratorio. # MOCK - facoltativo
+
+  organizzatori:
+    - nome: Gorgo Lab
+      descrizione: Makerspace dove è stato progettato e costruito lo zootropio. # MOCK
+      url: https://www.gorgolab.it
+    - nome: Visioni d'Arte ETS
+      descrizione: Associazione che promuove l'animazione e le arti visive. # MOCK
+      url: https://www.resanimatastudio.com/visioni-d-arte-ets
+
+  contatti:
+    email: info@example.org # MOCK
+    telefono: "+39 000 000 0000" # MOCK - facoltativo, tra virgolette
+    social: # facoltativo
+      - etichetta: Instagram # MOCK
+        url: https://www.instagram.com/ # MOCK
+
+  # Titolo e descrizione di ogni pagina sono nel frontmatter dei file Markdown;
+  # qui solo l'immagine di anteprima per i social.
+  seo:
+    immagine: null # facoltativo: percorso di un file in public/ (es. /og.png, min. 1200x630)
+
+  # Voci del menu, nell'ordine in cui compaiono. Il percorso deve iniziare e finire con "/"
+  # e corrispondere a una pagina esistente.
+  navigazione:
+    - etichetta: Evento
+      percorso: /
+    - etichetta: Come l'abbiamo costruito
+      percorso: /come-lo-abbiamo-costruito/
+    - etichetta: Un po' di storia
+      percorso: /storia/
+    - etichetta: Chi siamo
+      percorso: /chi-siamo/
