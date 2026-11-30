@@ -4,7 +4,9 @@
  * - Il tamburo "gira" facendo scorrere le pareti tra le fessure di esattamente un passo,
  *   in loop: l'occhio lo legge come rotazione.
  * - Dietro le fessure una stella salta a scatti, come i fotogrammi di una striscia animata.
- * Con prefers-reduced-motion: reduce resta ferma. Grafica provvisoria (sarà sostituita).
+ * Con prefers-reduced-motion: reduce resta ferma; negli altri casi la casella "Ferma
+ * l'animazione" la mette in pausa (WCAG 2.2.2), sempre senza JavaScript.
+ * Grafica provvisoria (sarà sostituita).
  */
 const PASSO = 24; // distanza tra due fessure (unità del viewBox)
 const FESSURA = 12; // larghezza di una fessura
@@ -12,12 +14,14 @@ const FESSURA = 12; // larghezza di una fessura
 const pareti = Array.from({ length: 10 }, (_, i) => 30 - PASSO + i * PASSO + FESSURA);
 ---
 
+<div class="zootropio-box">
 <svg
   class="zootropio"
   viewBox="0 0 240 200"
   aria-hidden="true"
   focusable="false"
   xmlns="http://www.w3.org/2000/svg"
+  style={`--zootropio-passo: ${PASSO}px`}
 >
   <defs>
     <clipPath id="zootropio-tamburo">
@@ -61,13 +65,37 @@ const pareti = Array.from({ length: 10 }, (_, i) => 30 - PASSO + i * PASSO + FES
   <ellipse class="zootropio__bordo" cx="120" cy="40" rx="90" ry="13"></ellipse>
   <ellipse class="zootropio__interno" cx="120" cy="40" rx="82" ry="9"></ellipse>
 </svg>
+<label class="zootropio-pausa">
+  <input type="checkbox" />
+  Ferma l'animazione
+</label>
+</div>
 
 <style>
+  .zootropio-box {
+    margin-block: var(--space-md);
+    text-align: center;
+  }
+
   .zootropio {
     display: block;
     width: min(100%, var(--zootropio-size));
     height: auto;
-    margin: var(--space-md) auto;
+    margin-inline: auto;
+  }
+
+  .zootropio-pausa {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-xs);
+    padding: var(--space-2xs) var(--space-xs);
+    color: var(--color-text-muted);
+    font-size: var(--font-size-sm);
+    cursor: pointer;
+  }
+
+  .zootropio-box:has(.zootropio-pausa input:checked) :is(.zootropio__pareti, .zootropio__salto) {
+    animation-play-state: paused;
   }
 
   .zootropio__base {
@@ -105,7 +133,7 @@ const pareti = Array.from({ length: 10 }, (_, i) => 30 - PASSO + i * PASSO + FES
       transform: translateX(0);
     }
     to {
-      transform: translateX(24px); /* = PASSO: il loop riparte senza scatti */
+      transform: translateX(var(--zootropio-passo)); /* un passo: il loop riparte senza scatti */
     }
   }
 
@@ -123,6 +151,11 @@ const pareti = Array.from({ length: 10 }, (_, i) => 30 - PASSO + i * PASSO + FES
     .zootropio__pareti,
     .zootropio__salto {
       animation: none;
+    }
+
+    /* Niente si muove: il controllo di pausa non serve. */
+    .zootropio-pausa {
+      display: none;
     }
   }
 </style>
