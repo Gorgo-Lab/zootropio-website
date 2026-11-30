@@ -6,8 +6,9 @@ esterne e MUST terminare con codice diverso da zero, elencando i problemi, se:
 - manca una delle pagine `index.html`, `come-lo-abbiamo-costruito/index.html`,
   `storia/index.html`, `chi-siamo/index.html`;
 - un file HTML contiene `DA VERIFICARE`;
-- un elemento `<script>`, `<link>`, `<img>`, `<iframe>`, `<source>` o `<video>` carica una
-  risorsa da `http(s)://` o `//`, tranne `<link rel="canonical">`;
+- un elemento `<script>`, `<link>`, `<img>`, `<iframe>`, `<source>`, `<video>` o `<audio>`
+  carica una risorsa da `http(s)://` o `//` in uno qualsiasi degli attributi `src`, `href`,
+  `srcset`, `poster`, tranne `<link rel="canonical">`;
 - `SITE_URL` è impostata e una pagina non ha il canonical con quell'origine, oppure non è
   impostata e una pagina ha il canonical;
 - il `noindex` di una pagina non corrisponde al flag `bozza` di `src/data/site.yaml`.
@@ -48,8 +49,13 @@ Due pubblicazioni MUST NOT essere eseguite in parallelo.
 - **THEN** il sito pubblicato resta quello precedente
 
 ### Requirement: Permessi minimi
-I workflow SHALL dichiarare permessi espliciti e minimi: la CI solo `contents: read`; il
-deploy `contents: read`, `pages: write`, `id-token: write`.
+I workflow SHALL dichiarare permessi espliciti e minimi: la CI solo `contents: read`; nel
+deploy `contents: read` a livello di workflow e `pages: write`, `id-token: write` solo nel job
+che pubblica.
+
+#### Scenario: Permessi del job di build
+- **WHEN** si legge `.github/workflows/deploy.yml`
+- **THEN** il job che esegue `npm ci` e la build non ha `pages: write` né `id-token: write`
 
 #### Scenario: Permessi della CI
 - **WHEN** si legge `.github/workflows/ci.yml`

@@ -23,7 +23,10 @@ quindi il costo è basso; la cache è quella dell'action.
 
 ### 2. Smoke test in Node puro
 `scripts/smoke-test.mjs` usa solo `node:fs` e `node:path`: legge ricorsivamente gli `.html` di
-`dist/` e applica controlli con espressioni regolari mirate sui tag. Un parser HTML sarebbe
+`dist/`, trova i tag che possono caricare risorse e ne estrae **tutti** gli attributi in una
+mappa (virgolette doppie, singole o assenti, in qualsiasi ordine). Poi controlla ogni
+attributo con URL (`src`, `href`, `srcset`, `poster`); dalla stessa mappa legge canonical e
+`noindex`. Un canonical malformato diventa un problema in elenco, non un crash. Un parser HTML sarebbe
 più robusto ma aggiunge una dipendenza; l'HTML è generato da Astro, quindi prevedibile. Il
 flag `bozza` viene letto da `src/data/site.yaml` con una regex sulla riga `bozza:` (senza
 parser YAML). Lo script elenca tutti i problemi e poi esce con codice 1.
@@ -34,7 +37,10 @@ parser YAML). Lo script elenca tutti i problemi e poi esce con codice 1.
 - `deploy.yml`: `push` su `main` e `workflow_dispatch`; job `build` (check, build con
   `SITE_URL: ${{ vars.SITE_URL }}`, smoke test, `actions/upload-pages-artifact@v5`) e job
   `deploy` (`actions/deploy-pages@v5`, environment `github-pages`); `concurrency: pages` senza
-  cancellazione, come raccomandato da GitHub.
+  cancellazione, come raccomandato da GitHub. Permessi: `contents: read` a livello di workflow;
+  `pages: write` e `id-token: write` solo nel job `deploy`, così `npm ci` e la build (codice di
+  terze parti) non ricevono un token che può pubblicare. `actions/configure-pages` non serve:
+  il sito non ha base path e non legge la configurazione di Pages.
 
 Su `main` girano entrambi: è voluto. La CI resta il controllo uniforme su ogni ref; il deploy
 ripete le verifiche sulla build che pubblica davvero, che è diversa perché ha `SITE_URL`.
@@ -57,25 +63,29 @@ to environment protection rules"). Tra i passi una tantum: Settings → Environm
 `github-pages` → Deployment branches, aggiungere `main` (ed eventualmente togliere
 `develop`).
 
-### 7. Trust di mise in CI
+### 6. Trust di mise in CI
 `mise.toml` ha una sezione `[env]`, quindi mise richiede che il file sia marcato come fidato.
 Nei workflow si imposta `MISE_TRUSTED_CONFIG_PATHS: ${{ github.workspace }}` a livello di job,
 così `jdx/mise-action` installa senza prompt.
 
-### 8. `SITE_URL` sia nella build sia nello smoke test
+### 7. `SITE_URL` sia nella build sia nello smoke test
 Lo smoke test confronta il canonical con `SITE_URL`: nel job di deploy la variabile è
 impostata a livello di job, così build e test vedono lo stesso valore.
 
-### 6. Versioni delle action
-Major correnti: `actions/checkout@v7`, `jdx/mise-action@v5`, `actions/configure-pages@v6`,
-`actions/upload-pages-artifact@v5`, `actions/deploy-pages@v5`. Si fissa il major (prassi
+### 8. Versioni delle action
+Major correnti, verificati con `git ls-remote --tags` il 30/11/2026: `actions/checkout@v7`,
+`jdx/mise-action@v5`, `actions/upload-pages-artifact@v5`, `actions/deploy-pages@v5`. Si fissa il major (prassi
 comune per action ufficiali); il pin su SHA è più sicuro ma, per un sito temporaneo senza
 segreti, aggiunge manutenzione senza un beneficio proporzionato.
 
 ## Risks / Trade-offs
 
 - [Smoke test basato su regex] → limitato a controlli mirati su HTML generato; i falsi
-  negativi sono possibili su markup insolito, ma il costo è zero dipendenze.
+  negativi sono possibili su markup insolito (es. URL dentro CSS inline), ma il costo è zero
+  dipendenze.
+- [Lo smoke test non ha test propri: i casi negativi sono verificati a mano su copie alterate
+  di `dist/`] → rischio accettato per un sito temporaneo; la CI esegue almeno il caso positivo
+  a ogni modifica.
 - [Configurazione Pages/DNS manuale] → passi documentati; finché non sono fatti il deploy
   fallisce o il dominio non risponde, senza effetti sul repo.
 - [Sito pubblicato con `bozza: true`] → voluto: l'avviso e il `noindex` restano finché i dati
