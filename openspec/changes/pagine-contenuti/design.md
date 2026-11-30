@@ -20,10 +20,20 @@ sono sezioni `##`/`###` con liste: chi modifica i testi non ha nulla da imparare
 scartata: `<details>` per le FAQ. Funziona in Markdown come HTML grezzo, ma rende i file meno
 leggibili per chi non sviluppa.
 
-### 2. Marcatore `<!-- DA VERIFICARE: … -->`
-Un commento HTML in Markdown non viene renderizzato (verificabile su `dist/`), si trova con
-`grep` e non richiede codice. Alternativa scartata: un campo `verificato` nel frontmatter.
-Funziona solo a livello di pagina ed è troppo grossolano.
+### 2. Marcatore `<!-- DA VERIFICARE: … -->` e rimozione dei commenti dall'output
+Il commento HTML si trova con `grep`, si scrive anche in linea con il testo ed è familiare.
+Astro 7 però **copia i commenti HTML del Markdown nell'HTML generato** (verificato in
+preflight). Si aggiunge quindi un plugin rehype locale, `src/lib/rehype-strip-comments.mjs`:
+una funzione ricorsiva che toglie i nodi `comment` dall'albero hast, senza dipendenze. Viene
+registrato in `astro.config.mjs` (`markdown.rehypePlugins`) e protegge anche da qualsiasi
+nota interna lasciata per errore nei testi.
+
+Alternative scartate:
+- `[//]: # "DA VERIFICARE"` (link reference vuoto): zero codice, ma è poco leggibile e
+  funziona solo su una riga a sé, non in linea.
+- Campo `verificato` nel frontmatter: funziona solo a livello di pagina ed è troppo
+  grossolano.
+- `unist-util-visit`: una dipendenza per un ciclo di 10 righe.
 
 ### 3. Dati verificati in `site.yaml`
 Per Visioni d'Arte ETS si usano la sua descrizione ("Promuoviamo arti, mestieri e cinema") e

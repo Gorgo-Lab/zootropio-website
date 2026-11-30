@@ -7,8 +7,8 @@ cosa portare o non portare, se i genitori possono restare, e cosa i bambini port
 Il testo MUST NOT ripetere data, orari, luogo, costo o contatti, che vengono dal file dati.
 
 #### Scenario: Nessun dato duplicato
-- **WHEN** si cercano in `src/content/pages/*.md` la data dell'evento, gli orari, l'indirizzo
-  o l'email di contatto presenti in `src/data/site.yaml`
+- **WHEN** si cercano in `src/content/pages/*.md` (corpo e frontmatter) la data dell'evento,
+  gli orari, l'indirizzo o l'email di contatto presenti in `src/data/site.yaml`
 - **THEN** non si trovano
 
 #### Scenario: Domande dei genitori
@@ -47,12 +47,16 @@ sono nel footer, che li legge dal file dati.
 
 ### Requirement: Marcatura delle affermazioni non verificate
 Ogni affermazione dei testi non verificata con una fonte o con gli organizzatori SHALL essere
-accompagnata da un commento `<!-- DA VERIFICARE: <motivo> -->`. Il commento MUST NOT
-comparire nelle pagine generate.
+accompagnata da un commento `<!-- DA VERIFICARE: <motivo> -->`. Nessun commento HTML scritto
+nei file Markdown MUST comparire nelle pagine generate.
 
 #### Scenario: Marcatori non pubblicati
 - **WHEN** si esegue `npm run build`
 - **THEN** nessun file in `dist/` contiene `DA VERIFICARE`
+
+#### Scenario: Commento in linea
+- **WHEN** un paragrafo contiene `Testo.<!-- nota -->`
+- **THEN** la pagina generata contiene `Testo.` ma non `nota`
 
 #### Scenario: Elenco dei punti da verificare
 - **WHEN** si esegue `grep -rn "DA VERIFICARE" src/content/pages`
