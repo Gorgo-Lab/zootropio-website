@@ -50,6 +50,22 @@ si imposta in Settings → Pages. Si documentano i passi una tantum: sorgente "G
 dominio `zootropio.gorgolab.it`, record DNS `CNAME zootropio → gorgo-lab.github.io`, "Enforce
 HTTPS", variabile `SITE_URL=https://zootropio.gorgolab.it`.
 
+**Environment `github-pages`.** Attivando Pages con GitHub Actions, GitHub crea l'environment
+`github-pages` e di default permette il deploy solo dal branch di default del repo, che qui è
+`develop`. Il deploy da `main` verrebbe rifiutato ("not allowed to deploy to github-pages due
+to environment protection rules"). Tra i passi una tantum: Settings → Environments →
+`github-pages` → Deployment branches, aggiungere `main` (ed eventualmente togliere
+`develop`).
+
+### 7. Trust di mise in CI
+`mise.toml` ha una sezione `[env]`, quindi mise richiede che il file sia marcato come fidato.
+Nei workflow si imposta `MISE_TRUSTED_CONFIG_PATHS: ${{ github.workspace }}` a livello di job,
+così `jdx/mise-action` installa senza prompt.
+
+### 8. `SITE_URL` sia nella build sia nello smoke test
+Lo smoke test confronta il canonical con `SITE_URL`: nel job di deploy la variabile è
+impostata a livello di job, così build e test vedono lo stesso valore.
+
 ### 6. Versioni delle action
 Major correnti: `actions/checkout@v7`, `jdx/mise-action@v5`, `actions/configure-pages@v6`,
 `actions/upload-pages-artifact@v5`, `actions/deploy-pages@v5`. Si fissa il major (prassi

@@ -39,4 +39,5 @@ Nessuna.
 - Modificati: `package.json` (script `test:dist`), `AGENTS.md`, `README.md`.
 - Configurazione esterna una tantum (manuale, documentata): Pages con sorgente "GitHub
   Actions", dominio personalizzato, record DNS `CNAME` di `zootropio.gorgolab.it` verso
-  `gorgo-lab.github.io`, variabile di repository `SITE_URL`.
+  `gorgo-lab.github.io`, variabile di repository `SITE_URL`, `main` tra i deployment branch
+  dell'environment `github-pages` (di default è ammesso solo il branch di default, `develop`).
