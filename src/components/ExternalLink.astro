@@ -1,0 +1,10 @@
+---
+// Link verso un sito esterno: si apre nella stessa scheda e lo annuncia agli screen reader.
+interface Props {
+  href: string;
+}
+
+const { href } = Astro.props;
+---
+
+<a href={href} rel="noopener"><slot /><span class="visually-hidden"> (sito esterno)</span></a>

@@ -1,0 +1,31 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getSite } from '../lib/site';
+
+export const getStaticPaths = (async () => {
+  const pages = (await getCollection('pages')).filter((page) => page.id !== 'home');
+
+  // Ogni voce di menu deve puntare alla home o a una pagina esistente.
+  const percorsi = new Set(['/', ...pages.map((page) => `/${page.id}/`)]);
+  const orfane = (await getSite()).navigazione.filter((voce) => !percorsi.has(voce.percorso));
+  if (orfane.length > 0) {
+    throw new Error(
+      `src/data/site.yaml: voci di navigazione senza pagina: ${orfane
+        .map((voce) => voce.percorso)
+        .join(', ')}`,
+    );
+  }
+
+  return pages.map((page) => ({ params: { slug: page.id }, props: { page } }));
+}) satisfies GetStaticPaths;
+
+const { page } = Astro.props;
+const { Content } = await render(page);
+---
+
+<BaseLayout title={page.data.title} description={page.data.description}>
+  <h1>{page.data.title}</h1>
+  <Content />
+</BaseLayout>

@@ -1,0 +1,122 @@
+// Smoke test della build statica: controlla dist/ senza dipendenze esterne.
+// Uso: npm run build && npm run test:dist   (rispetta SITE_URL se impostata)
+import { readdir, readFile } from 'node:fs/promises';
+import { join, relative } from 'node:path';
+
+const DIST = 'dist';
+const PAGINE_ATTESE = [
+  'index.html',
+  'come-lo-abbiamo-costruito/index.html',
+  'storia/index.html',
+  'chi-siamo/index.html',
+];
+
+const problemi = [];
+
+/** Elenca ricorsivamente i file .html sotto `dir`. */
+async function htmlFiles(dir) {
+  const entries = await readdir(dir, { withFileTypes: true });
+  const files = await Promise.all(
+    entries.map((e) => {
+      const p = join(dir, e.name);
+      if (e.isDirectory()) return htmlFiles(p);
+      return e.name.endsWith('.html') ? [p] : [];
+    }),
+  );
+  return files.flat();
+}
+
+let files;
+try {
+  files = await htmlFiles(DIST);
+} catch {
+  console.error(`✗ ${DIST}/ non esiste: eseguire prima npm run build`);
+  process.exit(1);
+}
+const presenti = new Set(files.map((f) => relative(DIST, f)));
+
+for (const pagina of PAGINE_ATTESE) {
+  if (!presenti.has(pagina)) problemi.push(`pagina mancante: ${pagina}`);
+}
+
+const siteYaml = await readFile('src/data/site.yaml', 'utf8');
+const bozzaMatch = siteYaml.match(/^\s*bozza:\s*(true|false)\b/m);
+if (!bozzaMatch) problemi.push('src/data/site.yaml: flag "bozza" non trovato');
+const bozza = bozzaMatch?.[1] === 'true';
+
+const siteUrl = process.env.SITE_URL ? new URL(process.env.SITE_URL) : undefined;
+
+// Tag che caricano risorse e attributi che possono contenere URL.
+const TAG_RISORSA = /<(script|link|img|iframe|source|video|audio|meta)\b([^>]*)>/gi;
+const ATTRIBUTO = /([a-z-]+)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/gi;
+const ATTR_URL = ['src', 'href', 'srcset', 'poster'];
+const ESTERNO = /^(https?:)?\/\//i;
+
+/** Attributi di un tag come mappa nome → valore, indipendente dall'ordine. */
+function attributi(testo) {
+  const mappa = new Map();
+  for (const [, nome, v1, v2, v3] of testo.matchAll(ATTRIBUTO)) {
+    mappa.set(nome.toLowerCase(), v1 ?? v2 ?? v3 ?? '');
+  }
+  return mappa;
+}
+
+for (const file of files) {
+  const nome = relative(DIST, file);
+  const html = await readFile(file, 'utf8');
+
+  if (html.includes('DA VERIFICARE')) problemi.push(`${nome}: contiene "DA VERIFICARE"`);
+
+  let canonical;
+  let noindex = false;
+  for (const [, nomeTag, testoAttr] of html.matchAll(TAG_RISORSA)) {
+    const tag = nomeTag.toLowerCase();
+    const attr = attributi(testoAttr);
+    if (tag === 'meta') {
+      // I meta non caricano risorse: servono solo per il controllo di noindex.
+      if (attr.get('name') === 'robots' && /noindex/i.test(attr.get('content') ?? '')) noindex = true;
+      continue;
+    }
+    if (tag === 'link' && attr.get('rel') === 'canonical') {
+      canonical = attr.get('href');
+      continue;
+    }
+    for (const nomeAttr of ATTR_URL) {
+      const valore = attr.get(nomeAttr);
+      if (!valore) continue;
+      const urls = nomeAttr === 'srcset' ? valore.split(',').map((v) => v.trim().split(/\s+/)[0] ?? '') : [valore];
+      for (const url of urls) {
+        if (ESTERNO.test(url)) problemi.push(`${nome}: risorsa esterna <${tag} ${nomeAttr}> ${url}`);
+      }
+    }
+  }
+
+  if (siteUrl) {
+    let origineCanonical;
+    try {
+      origineCanonical = canonical ? new URL(canonical).origin : undefined;
+    } catch {
+      problemi.push(`${nome}: canonical non valido: ${canonical}`);
+    }
+    if (!canonical) {
+      problemi.push(`${nome}: canonical mancante (SITE_URL=${siteUrl.origin})`);
+    } else if (origineCanonical && origineCanonical !== siteUrl.origin) {
+      problemi.push(`${nome}: canonical ${canonical} non è su ${siteUrl.origin}`);
+    }
+  } else if (canonical) {
+    problemi.push(`${nome}: canonical presente senza SITE_URL`);
+  }
+
+  if (bozzaMatch && noindex !== bozza) {
+    problemi.push(`${nome}: noindex ${noindex ? 'presente' : 'assente'} con bozza: ${bozza}`);
+  }
+}
+
+if (problemi.length > 0) {
+  console.error(`✗ Smoke test fallito (${problemi.length} problemi):`);
+  for (const p of problemi) console.error(`  - ${p}`);
+  process.exit(1);
+}
+console.log(
+  `✓ Smoke test superato: ${files.length} pagine, bozza: ${bozza}, SITE_URL: ${siteUrl?.origin ?? '(non impostata)'}`,
+);

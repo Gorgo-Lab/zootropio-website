@@ -1,0 +1,51 @@
+name: Deploy su GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Una pubblicazione alla volta, senza interrompere quella in corso.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      MISE_TRUSTED_CONFIG_PATHS: ${{ github.workspace }}
+      SITE_URL: ${{ vars.SITE_URL }}
+    steps:
+      - name: Controlla SITE_URL
+        run: |
+          if [ -z "$SITE_URL" ]; then
+            echo "::error::Variabile di repository SITE_URL non impostata (Settings → Secrets and variables → Actions → Variables)"
+            exit 1
+          fi
+      - uses: actions/checkout@v7
+      - uses: jdx/mise-action@v5
+      - run: npm ci
+      - run: npm run check
+      - run: npm run build
+      - run: npm run test:dist
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    # Solo il job di pubblicazione ha i permessi per Pages.
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

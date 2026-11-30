@@ -1,16 +1,21 @@
 ---
+import { getEntry, render } from 'astro:content';
+import EventInfo from '../components/EventInfo.astro';
+import Zootropio from '../components/Zootropio.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getSite } from '../lib/site';
+
+const page = await getEntry('pages', 'home');
+if (!page) {
+  throw new Error('Manca src/content/pages/home.md');
+}
+const { Content } = await render(page);
+const site = await getSite();
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<BaseLayout title={page.data.title} description={page.data.description}>
+  <h1>{page.data.title}</h1>
+  <Zootropio />
+  <EventInfo site={site} />
+  <Content />
+</BaseLayout>

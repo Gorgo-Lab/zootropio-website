@@ -1,0 +1,62 @@
+## ADDED Requirements
+
+### Requirement: Smoke test della build
+Il comando `npm run test:dist` SHALL verificare il contenuto di `dist/` senza dipendenze
+esterne e MUST terminare con codice diverso da zero, elencando i problemi, se:
+- manca una delle pagine `index.html`, `come-lo-abbiamo-costruito/index.html`,
+  `storia/index.html`, `chi-siamo/index.html`;
+- un file HTML contiene `DA VERIFICARE`;
+- un elemento `<script>`, `<link>`, `<img>`, `<iframe>`, `<source>`, `<video>` o `<audio>`
+  carica una risorsa da `http(s)://` o `//` in uno qualsiasi degli attributi `src`, `href`,
+  `srcset`, `poster`, tranne `<link rel="canonical">`;
+- `SITE_URL` è impostata e una pagina non ha il canonical con quell'origine, oppure non è
+  impostata e una pagina ha il canonical;
+- il `noindex` di una pagina non corrisponde al flag `bozza` di `src/data/site.yaml`.
+
+#### Scenario: Build corretta
+- **WHEN** si esegue `npm run build && npm run test:dist` sul codice corrente
+- **THEN** il comando termina con codice 0
+
+#### Scenario: Nota interna pubblicata
+- **WHEN** un file HTML in `dist/` contiene `DA VERIFICARE`
+- **THEN** `npm run test:dist` fallisce indicando il file
+
+#### Scenario: Risorsa esterna
+- **WHEN** una pagina contiene `<img src="https://esempio.org/a.png">`
+- **THEN** `npm run test:dist` fallisce indicando il file e l'URL
+
+### Requirement: Integrazione continua
+Ogni pull request e ogni push verso `develop` o `main` SHALL eseguire su GitHub Actions, con
+la versione di Node fissata in `mise.toml`: `npm ci`, `npm run check`, `npm run build` e
+`npm run test:dist`. Il fallimento di uno dei passi MUST far fallire il job.
+
+#### Scenario: Pull request con errore
+- **WHEN** una pull request introduce un dato non valido in `src/data/site.yaml`
+- **THEN** il job di CI fallisce
+
+### Requirement: Pubblicazione su GitHub Pages
+Ogni push su `main` SHALL costruire il sito con `SITE_URL` uguale alla variabile di
+repository `SITE_URL`, eseguire lo smoke test e, solo se passa, pubblicarlo su GitHub Pages.
+Due pubblicazioni MUST NOT essere eseguite in parallelo.
+
+#### Scenario: Rilascio
+- **WHEN** `develop` viene unito in `main`
+- **THEN** il sito su `https://zootropio.gorgolab.it` viene aggiornato con canonical e Open
+  Graph assoluti su quel dominio
+
+#### Scenario: Smoke test fallito
+- **WHEN** lo smoke test fallisce durante il deploy
+- **THEN** il sito pubblicato resta quello precedente
+
+### Requirement: Permessi minimi
+I workflow SHALL dichiarare permessi espliciti e minimi: la CI solo `contents: read`; nel
+deploy `contents: read` a livello di workflow e `pages: write`, `id-token: write` solo nel job
+che pubblica.
+
+#### Scenario: Permessi del job di build
+- **WHEN** si legge `.github/workflows/deploy.yml`
+- **THEN** il job che esegue `npm ci` e la build non ha `pages: write` né `id-token: write`
+
+#### Scenario: Permessi della CI
+- **WHEN** si legge `.github/workflows/ci.yml`
+- **THEN** dichiara solo `contents: read`

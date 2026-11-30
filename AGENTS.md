@@ -22,26 +22,51 @@ genitori dei bambini del workshop del 19 dicembre. Contesto completo, stack e vi
 | `npm run build`   | Build statica in `dist/`                                       |
 | `npm run preview` | Serve `dist/` su `127.0.0.1:$ASTRO_PORT`                       |
 | `npm run check`   | Type check di file `.astro`/`.ts` (`astro check`, TS strict)   |
+| `npm run test:dist` | Smoke test su `dist/` (pagine, note interne, risorse esterne, canonical, noindex); rispetta `SITE_URL` |
 
 Per lanciare il dev server da agente usa la modalità background:
 `npx astro dev --background`, poi `npx astro dev status|logs|stop`.
 
-Prima di ogni commit di implementazione `npm run build` e `npm run check` devono passare
-senza errori.
+Prima di ogni commit di implementazione `npm run check`, `npm run build` e `npm run test:dist`
+devono passare senza errori: sono gli stessi passi della CI.
 
 ## Struttura
 
 ```
-astro.config.mjs     configurazione Astro (host/porta del server)
-mise.toml            versione di Node e variabili d'ambiente
-public/              file statici serviti così come sono (favicon, immagini)
-src/pages/           route del sito (un file = una pagina)
-openspec/            specifiche (specs/) e change in corso/archiviate (changes/)
-.claude/             skill e comandi OpenSpec per Claude Code
+astro.config.mjs          configurazione Astro (host/porta del server, `site` da SITE_URL)
+mise.toml                 versione di Node e variabili d'ambiente
+public/                   file statici serviti così come sono (favicon, immagini)
+src/data/site.yaml        TUTTI i dati del sito: evento, organizzatori, contatti, SEO, menu, flag `bozza`
+src/content/pages/*.md    testo delle pagine, un file per pagina (frontmatter: title, description)
+src/content.config.ts     collection `site` e `pages` con gli schemi di validazione
+src/lib/                  helper: getSite() (dati tipizzati), formattazione date/orari, plugin strip-comments
+src/layouts/BaseLayout.astro  layout unico: head SEO/OG, avviso bozza, header, main, footer
+src/components/           SiteHeader, SiteFooter, EventInfo, DraftNotice, ExternalLink,
+                          Zootropio (illustrazione animata della home, solo SVG+CSS)
+src/styles/tokens.css     design token (colori, font, spaziature…): unico punto della grafica
+src/styles/global.css     stili di base, usano solo i token
+src/pages/index.astro     home: pagina `home` + riquadro evento
+src/pages/[slug].astro    tutte le altre pagine Markdown
+scripts/smoke-test.mjs    smoke test della build (solo moduli node:)
+.github/workflows/        ci.yml (verifiche su PR e push) e deploy.yml (GitHub Pages da main)
+openspec/                 specifiche (specs/) e change in corso/archiviate (changes/)
+.claude/                  skill e comandi OpenSpec per Claude Code
 ```
 
-Aggiorna questa sezione quando una change introduce nuove cartelle (contenuti Markdown,
-file dei metadati del sito, layout, stili).
+### Modificare dati e testi
+
+- Dati (date, orari, luogo, contatti, link, menu): solo `src/data/site.yaml`. Lo schema in
+  `src/content.config.ts` lo valida a ogni build e indica il campo errato. I valori `# MOCK`
+  sono provvisori; a dati definitivi impostare `bozza: false` (toglie avviso e `noindex`).
+- Testi: i file in `src/content/pages/`. Una nuova pagina `nome.md` diventa `/nome/`; per
+  metterla nel menu aggiungere la voce in `navigazione` (una voce senza pagina fa fallire la
+  build).
+- Note interne nei testi: `<!-- DA VERIFICARE: motivo -->` accanto alle affermazioni da
+  confermare. I commenti HTML del Markdown vengono tolti dall'output da
+  `src/lib/strip-comments.mjs` (plugin del processore Markdown Sätteri, in
+  `astro.config.mjs`). Elenco dei punti aperti: `grep -rn "DA VERIFICARE" src/content`.
+- URL pubblico: variabile d'ambiente `SITE_URL` al momento della build (abilita canonical e
+  Open Graph assoluti). Non va nel file dati.
 
 ## Convenzioni
 
@@ -60,6 +85,10 @@ file dei metadati del sito, layout, stili).
 ## Workflow (OpenSpec)
 
 - `develop` è il branch di default e di integrazione; `main` è per le release.
+- CI (`.github/workflows/ci.yml`) su ogni PR e push verso `develop`/`main`: Node da `mise.toml`,
+  `npm ci`, check, build, `test:dist`.
+- Rilascio: PR `develop` → `main`. Il push su `main` pubblica su GitHub Pages
+  (`https://zootropio.gorgolab.it`) con `SITE_URL` dalla variabile di repository omonima.
 - Una branch per change, creata da `develop` (`change/<nome-change>`), PR verso `develop`.
 - Ciclo: `/opsx:propose` → preflight → `/opsx:apply` → `/naico-review` → `/opsx:archive`.
 
