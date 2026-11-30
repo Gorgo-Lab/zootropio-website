@@ -17,7 +17,7 @@
 
 ## 4. Verifica
 
-- [ ] 4.1 Verificare in `dist/`: componente solo in `index.html`, nessuno `<script>` né riferimenti esterni, `aria-hidden="true"`, peso di markup e stile del componente sotto i 6 KB, `@keyframes` solo con `transform`/`opacity`, regola `prefers-reduced-motion` presente
-- [ ] 4.2 Verificare il rendering statico dell'SVG convertendolo in PNG (strumento locale, se disponibile) per controllare la composizione
+- [ ] 4.1 Verificare in `dist/`: componente solo in `index.html`, nessuno `<script>` né riferimenti esterni, `aria-hidden="true"`, peso di markup + CSS del componente (inline o in `dist/_astro/*.css`) sotto i 6 KB, `@keyframes` solo con `transform`/`opacity`, regola `prefers-reduced-motion` presente
+- [ ] 4.2 Verificare il rendering con Playwright in Docker (immagine ufficiale `mcr.microsoft.com/playwright`, `dist/` servita con un server HTTP dentro il container, nessuna porta pubblicata): screenshot della home a 375px in due istanti diversi (le fessure e la stella si spostano) e con `reducedMotion: 'reduce'` (`document.getAnimations()` vuoto, illustrazione visibile). Script di verifica nello scratchpad, non nel repo
 - [ ] 4.3 `npm run build` senza errori
 - [ ] 4.4 `npm run check` senza errori né warning

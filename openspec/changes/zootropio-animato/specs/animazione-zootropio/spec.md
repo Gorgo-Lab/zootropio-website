@@ -16,7 +16,8 @@ fessure si muove a scatti, come i fotogrammi di una striscia animata.
 ### Requirement: Leggerezza
 L'animazione SHALL essere realizzata con SVG inline e animazioni CSS su sole proprietà
 `transform` e `opacity`. MUST NOT usare JavaScript, immagini raster, font o risorse esterne. Il
-markup e lo stile del componente MUST pesare meno di 6 KB non compressi nell'HTML generato.
+markup del componente più il suo CSS (inline o nel foglio generato da Astro) MUST pesare meno
+di 6 KB non compressi.
 L'illustrazione MUST avere proporzioni fisse, così da non spostare il contenuto durante il
 caricamento.
 
