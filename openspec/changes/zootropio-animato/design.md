@@ -7,9 +7,10 @@ risorsa esterna, mobile first, `prefers-reduced-motion`, grafica sostituibile.
 ## Goals / Non-Goals
 
 **Goals:** suggerire uno zootropio che gira con pochissimi byte e zero JavaScript; costo di
-rendering minimo (solo compositing).
+rendering minimo (solo `transform`, senza layout).
 
-**Non-Goals:** un modello 3D realistico, controlli utente, l'illustrazione definitiva.
+**Non-Goals:** un modello 3D realistico, controlli oltre alla pausa, l'illustrazione
+definitiva.
 
 ## Decisions
 
@@ -21,8 +22,13 @@ traslazione pari esattamente a un passo (distanza tra due fessure) in loop linea
 perfetto e non serve calcolare una vera proiezione cilindrica. Una sfumatura scura verso i
 bordi del tamburo, ferma, dà profondità.
 
-Dietro le fessure, una piccola stella "salta" con `steps()`: quattro posizioni discrete per
-ciclo, a scatti come i fotogrammi di una striscia. È il dettaglio che racconta "animazione".
+Dietro le fessure, una piccola stella "salta" con `steps(3, jump-none)` sui keyframe
+0%/50%/100%: tre pose (basso, medio, alto) in andata e ritorno, a scatti come i fotogrammi di
+una striscia. È il dettaglio che racconta "animazione".
+
+Il passo tra le fessure è definito una sola volta (costante `PASSO` nel componente) e passato
+al CSS come custom property `--zootropio-passo`, usata dal keyframe: cambiando il passo il
+loop resta senza scatti.
 
 Alternative scartate:
 - GIF o video: pesanti, non tematizzabili, senza controllo su `prefers-reduced-motion`.
@@ -31,9 +37,21 @@ Alternative scartate:
   meno prevedibile sui telefoni.
 
 ### 2. Solo `transform`/`opacity`
-Il gruppo delle fessure e la stella si animano con `transform: translate…`: sono proprietà
-gestite dal compositor, senza layout né repaint del resto della pagina. Su elementi SVG si
-usa `transform-box: fill-box` dove serve.
+Il gruppo delle fessure e la stella si animano con `transform: translate…`, senza layout. Su
+elementi interni a un SVG i browser in genere ridisegnano l'SVG a ogni frame invece di usare
+il compositor. Con un SVG di pochi elementi il costo è trascurabile, e il resto della pagina
+non viene toccato.
+
+### 3b. Pausa senza JavaScript (WCAG 2.2.2)
+Il movimento è continuo, quindi serve un modo per fermarlo anche a chi non ha impostato
+`prefers-reduced-motion`. Sotto l'SVG c'è una `<label>` con una checkbox nativa "Ferma
+l'animazione". La regola `.zootropio-box:has(input:checked) …` imposta `animation-play-state:
+paused` (`:has()` è supportato da tutti i browser attuali). È nativa, accessibile da tastiera
+e senza script. Con movimento ridotto il controllo è nascosto.
+
+Alternative scartate:
+- Fermare l'animazione dopo 5 secondi: conforme, ma si perde lo zootropio che gira.
+- Pulsante play/pausa in JavaScript: contro il vincolo "JS solo se indispensabile".
 
 ### 3. Decorativa e dimensioni fisse
 `<svg aria-hidden="true" focusable="false">` con `viewBox` fisso e larghezza con

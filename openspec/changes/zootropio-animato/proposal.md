@@ -14,8 +14,12 @@ legge e non dia fastidio a chi è sensibile al movimento.
 - Token di movimento (durate) e colori dell'illustrazione in `src/styles/tokens.css`, così la
   grafica definitiva può sostituire il componente o solo restilizzarlo.
 
-Fuori scope: grafica definitiva dell'illustrazione, controlli play/pausa, animazioni in
-altre pagine.
+- Controllo "Ferma l'animazione" senza JavaScript (WCAG 2.2.2: un movimento continuo deve
+  potersi fermare).
+- Correzione dello spazio mancante tra data e orario nel riquadro dell'evento, emersa dagli
+  screenshot di verifica.
+
+Fuori scope: grafica definitiva dell'illustrazione, animazioni in altre pagine.
 
 ## Capabilities
 
@@ -31,5 +35,6 @@ Nessuna.
 ## Impact
 
 - Nuovo: `src/components/Zootropio.astro`.
-- Modificati: `src/pages/index.astro`, `src/styles/tokens.css`, `AGENTS.md` (struttura).
+- Modificati: `src/pages/index.astro`, `src/styles/tokens.css`,
+  `src/components/EventInfo.astro` (spazio tra data e orario), `AGENTS.md` (struttura).
 - Nessuna dipendenza nuova.

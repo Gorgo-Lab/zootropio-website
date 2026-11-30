@@ -38,9 +38,24 @@ visibile e completa (tamburo e figura).
 - **WHEN** il sistema dell'utente richiede movimento ridotto
 - **THEN** nessuna animazione del componente è in esecuzione e l'illustrazione resta visibile
 
+### Requirement: Pausa dell'animazione
+Poiché il movimento è continuo e dura più di 5 secondi (WCAG 2.2.2), sotto l'illustrazione SHALL
+esserci un controllo nativo "Ferma l'animazione" (checkbox con etichetta), raggiungibile da
+tastiera, che mette in pausa tutte le animazioni del componente senza JavaScript. Con
+`prefers-reduced-motion: reduce` il controllo MUST essere nascosto, perché non c'è nulla da
+fermare.
+
+#### Scenario: Pausa da tastiera
+- **WHEN** l'utente raggiunge il controllo con Tab e lo attiva con la barra spaziatrice
+- **THEN** le animazioni del componente sono in pausa e l'illustrazione resta visibile
+
+#### Scenario: Movimento ridotto
+- **WHEN** il sistema dell'utente richiede movimento ridotto
+- **THEN** il controllo di pausa non è visibile
+
 ### Requirement: Illustrazione decorativa
-L'illustrazione SHALL essere decorativa: MUST essere nascosta alle tecnologie assistive
-(`aria-hidden="true"`) e MUST NOT ricevere il focus, perché lo zootropio è già descritto dal
+L'illustrazione (l'SVG) SHALL essere decorativa: MUST essere nascosta alle tecnologie
+assistive (`aria-hidden="true"`) e MUST NOT ricevere il focus, perché lo zootropio è già descritto dal
 testo della pagina.
 
 #### Scenario: Screen reader
