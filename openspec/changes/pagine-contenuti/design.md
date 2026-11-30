@@ -51,13 +51,17 @@ dell'associazione non diventano il contatto del sito: chi gestisce le prenotazio
 noto, quindi `contatti` resta mock. Il social mock Instagram generico viene sostituito.
 
 ### 4. Stili per il contenuto Markdown
-In `global.css` si aggiungono regole per `main` (liste con spaziatura, `blockquote`, `h2` di
-sezione, `hr`), usando solo token. Niente classi nei Markdown.
+In `global.css` si aggiungono regole per `main` (padding verticale, prima assente; liste con
+spaziatura, `blockquote`, `h2` e `h3` di sezione, `hr`), usando solo token. Niente classi nei
+Markdown.
 
 ## Risks / Trade-offs
 
 - [Testi su Gorgo Lab e sulla costruzione inventati in parte] → marcatori `DA VERIFICARE` e
   descrizione generica, senza indirizzo, attrezzature specifiche o nomi propri.
-- [Date storiche contestate (es. precursori dello zootropio)] → formulazioni prudenti ("già
-  nell'antichità si conoscevano…") e solo le date consolidate (Horner 1834, Plateau 1832,
-  Reynaud 1877, Muybridge 1878, Lumière 1895).
+- [Date storiche contestate (es. precursori dello zootropio, "primo" spettacolo di cinema)] →
+  solo date consolidate (Plateau 1832, Horner 1834, Reynaud 1877 e Teatro ottico 1892,
+  Muybridge 1878, Lumière 1895) e niente primati contestabili.
+- [Il plugin dipende dalla forma dei nodi di Sätteri, versione pre-1.0] → verificati commenti
+  in linea, di blocco, misti a HTML e multilinea con righe vuote; un controllo automatico su
+  `dist/` (nessun `DA VERIFICARE`) arriverà con la change di deploy/CI.
