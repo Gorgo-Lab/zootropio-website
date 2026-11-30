@@ -44,11 +44,21 @@ spostamento del layout.
 In `tokens.css` si aggiungono `--zootropio-size`, `--motion-zootropio-rotation` (durata di un
 passo di fessure) e `--motion-zootropio-frame` (durata di un ciclo della stella). I colori
 riusano i token esistenti (`--color-primary`, `--color-accent`, `--color-surface`,
-`--color-border`, `--color-text`), assegnati con `fill`/`stroke` nello `<style>` scoped.
+`--color-text`) più un nuovo `--color-highlight` per la stella, assegnati con `fill` nello
+`<style>` scoped. Nota: se un token di durata manca, `var()` rende non valido l'intero
+shorthand `animation` e l'animazione resta ferma senza errori. Per questo la verifica
+controlla le animazioni attive nel browser, non solo il CSS.
 
 ### 5. Movimento ridotto
 `@media (prefers-reduced-motion: reduce) { animation: none }` sugli elementi animati. Le
 posizioni di partenza sono quelle "a riposo", quindi l'illustrazione ferma è completa.
+
+### 6. Verifica nel browser con Playwright in Docker
+Sulla devbox non c'è un browser: si usa l'immagine ufficiale `mcr.microsoft.com/playwright`,
+con `dist/` montata in sola lettura e servita da un piccolo server Node dentro il container,
+senza porte pubblicate sull'host. Lo script (fuori dal repo, temporaneo) fa screenshot a
+375px in due istanti e legge `document.getAnimations()` con e senza `reducedMotion: 'reduce'`.
+Un test E2E permanente potrà arrivare con la CI.
 
 ## Risks / Trade-offs
 
