@@ -1,0 +1,61 @@
+schema: spec-driven
+
+# Project context (optional)
+# This is shown to AI when creating artifacts.
+# Add your tech stack, conventions, style guides, domain knowledge, etc.
+# Example:
+#   context: |
+#     Tech stack: TypeScript, React, Node.js
+#     We use conventional commits
+#     Domain: e-commerce platform
+
+context: |
+  Progetto: sito web statico temporaneo per lo "Zootropio di Natale" costruito nel makerspace
+  Gorgo Lab (www.gorgolab.it) insieme all'associazione Visioni d'Arte ETS.
+  Evento: workshop per bambini il 19 dicembre, in cui i bambini disegnano animazioni
+  da inserire nello zootropio. Pubblico del sito: i genitori dei bambini.
+  Pagine previste: home (info evento + animazione leggera di uno zootropio che ruota),
+  come l'abbiamo costruito, cenni storici sullo zootropio, contatti / chi siamo.
+
+  Stack:
+  - Astro v7 (template minimal), output statico, TypeScript strict (astro/tsconfigs/strict).
+  - Node 26 LTS fissato con mise (mise.toml); package manager npm.
+  - Nessuna integrazione Astro extra, nessuna dipendenza runtime oltre ad astro.
+  - Nessuna dipendenza esterna a runtime: niente CDN, Google Fonts, analytics, embed o script
+    di terze parti. Font, immagini e script sono serviti dal sito stesso.
+
+  Convenzioni:
+  - Lingua del sito, dei contenuti, della documentazione e dei commit: italiano.
+  - Contenuti delle pagine in Markdown (un file per pagina), modificabili da non sviluppatori.
+  - Tutte le informazioni e i metadati del sito (date, luoghi, contatti, link, SEO) in un unico
+    file dedicato; i valori iniziali sono mock da sostituire con quelli reali.
+  - Sito semplice e minimale: HTML semantico, CSS senza framework, JavaScript solo se
+    indispensabile. Animazioni leggere, che rispettano prefers-reduced-motion.
+  - Accessibilità di base (contrasto, alt text, navigazione da tastiera) e mobile first:
+    i genitori consultano il sito soprattutto da smartphone.
+  - La grafica definitiva arriverà da Claude Design nell'ultima change: il codice tiene
+    separati stile (token CSS) e struttura, così da poterla sostituire senza riscrivere le pagine.
+
+  Vincoli di sviluppo:
+  - Devbox Linux remota senza browser: il dev server ascolta solo su 127.0.0.1 (porta da
+    ASTRO_PORT in mise.toml, default 4321), raggiunto dal Mac via tunnel SSH. Mai 0.0.0.0.
+  - Verifica obbligatoria prima di ogni commit di implementazione: `npm run build` e
+    `npm run check` senza errori.
+  - Workflow: una branch per change (da develop), PR verso develop, main per le release.
+    Messaggi di commit in italiano, senza trailer di attribuzione.
+
+# Per-artifact rules (optional)
+# Add custom rules for specific artifacts.
+# Example:
+#   rules:
+#     proposal:
+#       - Keep proposals under 500 words
+#       - Always include a "Non-goals" section
+#     tasks:
+#       - Break tasks into chunks of max 2 hours
+
+rules:
+  proposal:
+    - Scrivere in italiano
+  tasks:
+    - Includere sempre come ultimi task la verifica con `npm run build` e `npm run check`

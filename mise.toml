@@ -1,0 +1,9 @@
+[tools]
+# Ultima LTS supportata da Astro v7 (richiede Node >= 22.23.4, solo versioni pari)
+node = "26"
+
+[env]
+# Porta del dev server e della preview (tunnel SSH dal Mac: ssh -L 4321:127.0.0.1:4321 devbox)
+ASTRO_PORT = "4321"
+# Telemetria disattivata anche a livello di repo (oltre a `astro telemetry disable`, che è per utente)
+ASTRO_TELEMETRY_DISABLED = "1"

@@ -1,0 +1,21 @@
+# build output
+dist/
+# generated types
+.astro/
+
+# dependencies
+node_modules/
+
+# logs
+npm-debug.log*
+*.log
+
+# environment variables (mise.local.toml contiene override personali)
+.env
+.env.*
+!.env.example
+mise.local.toml
+
+# OS / editor
+.DS_Store
+.idea/
