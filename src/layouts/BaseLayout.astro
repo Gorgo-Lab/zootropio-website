@@ -1,0 +1,56 @@
+---
+import '../styles/tokens.css';
+import '../styles/global.css';
+import DraftNotice from '../components/DraftNotice.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import { getSite } from '../lib/site';
+
+interface Props {
+  /** Titolo della pagina (dal frontmatter). Senza titolo si usa `seo.titolo`. */
+  title?: string;
+  /** Descrizione della pagina (dal frontmatter). Senza descrizione si usa `seo.descrizione`. */
+  description?: string;
+}
+
+const site = await getSite();
+const { title, description = site.seo.descrizione } = Astro.props;
+
+const fullTitle = title ? `${title} · ${site.sito.nome}` : site.seo.titolo;
+// Open Graph richiede URL assoluti: si generano solo se SITE_URL è impostato.
+const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
+const ogImage =
+  Astro.site && site.seo.immagine ? new URL(site.seo.immagine, Astro.site).href : undefined;
+---
+
+<!doctype html>
+<html lang={site.sito.lingua}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    {site.bozza && <meta name="robots" content="noindex" />}
+    {canonical && <link rel="canonical" href={canonical} />}
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" />
+    <meta name="generator" content={Astro.generator} />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="it_IT" />
+    <meta property="og:site_name" content={site.sito.nome} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    {canonical && <meta property="og:url" content={canonical} />}
+    {ogImage && <meta property="og:image" content={ogImage} />}
+  </head>
+  <body>
+    <a class="skip-link" href="#contenuto">Salta al contenuto</a>
+    {site.bozza && <DraftNotice />}
+    <SiteHeader site={site} />
+    <main id="contenuto" class="container" tabindex="-1">
+      <slot />
+    </main>
+    <SiteFooter site={site} />
+  </body>
+</html>

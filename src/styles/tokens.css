@@ -1,0 +1,50 @@
+/*
+ * Design token del sito. Grafica provvisoria: sarà sostituita dalla grafica definitiva.
+ * Componenti e stili globali usano solo queste variabili per colori, tipografia,
+ * spaziature, raggi e larghezze.
+ */
+:root {
+  /* Colori (contrasto testo/sfondo almeno AA) */
+  --color-bg: #fffdf8;
+  --color-surface: #f6f1e7;
+  --color-text: #1f2328;
+  --color-text-muted: #4a5058;
+  --color-primary: #a61b29;
+  --color-primary-contrast: #ffffff;
+  --color-accent: #1f5f3f;
+  --color-border: #d9d2c3;
+  --color-notice-bg: #fff3c4;
+  --color-notice-text: #3d3200;
+  --color-focus: #1a5fb4;
+
+  /* Tipografia: solo font di sistema, nessuna richiesta esterna */
+  --font-body: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-heading: var(--font-body);
+  --line-height-body: 1.6;
+  --line-height-heading: 1.2;
+  --font-size-sm: 0.875rem;
+  --font-size-base: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+  --font-size-lg: clamp(1.125rem, 1.05rem + 0.4vw, 1.375rem);
+  --font-size-xl: clamp(1.5rem, 1.3rem + 1vw, 2.25rem);
+  --font-size-xxl: clamp(1.875rem, 1.5rem + 1.9vw, 3rem);
+  --font-weight-bold: 700;
+
+  /* Spaziature */
+  --space-2xs: 0.25rem;
+  --space-xs: 0.5rem;
+  --space-sm: 0.75rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2.5rem;
+  --space-2xl: 4rem;
+
+  /* Forme */
+  --radius-sm: 0.25rem;
+  --radius-md: 0.75rem;
+  --border-width: 1px;
+  --focus-width: 3px;
+
+  /* Layout */
+  --content-max-width: 44rem;
+  --page-gutter: var(--space-md);
+}

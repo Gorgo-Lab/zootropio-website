@@ -32,16 +32,33 @@ senza errori.
 ## Struttura
 
 ```
-astro.config.mjs     configurazione Astro (host/porta del server)
-mise.toml            versione di Node e variabili d'ambiente
-public/              file statici serviti così come sono (favicon, immagini)
-src/pages/           route del sito (un file = una pagina)
-openspec/            specifiche (specs/) e change in corso/archiviate (changes/)
-.claude/             skill e comandi OpenSpec per Claude Code
+astro.config.mjs          configurazione Astro (host/porta del server, `site` da SITE_URL)
+mise.toml                 versione di Node e variabili d'ambiente
+public/                   file statici serviti così come sono (favicon, immagini)
+src/data/site.yaml        TUTTI i dati del sito: evento, organizzatori, contatti, SEO, menu, flag `bozza`
+src/content/pages/*.md    testo delle pagine, un file per pagina (frontmatter: title, description)
+src/content.config.ts     collection `site` e `pages` con gli schemi di validazione
+src/lib/                  helper: getSite() (dati tipizzati), formattazione date/orari
+src/layouts/BaseLayout.astro  layout unico: head SEO/OG, avviso bozza, header, main, footer
+src/components/           SiteHeader, SiteFooter, EventInfo, DraftNotice, ExternalLink
+src/styles/tokens.css     design token (colori, font, spaziature…): unico punto della grafica
+src/styles/global.css     stili di base, usano solo i token
+src/pages/index.astro     home: pagina `home` + riquadro evento
+src/pages/[slug].astro    tutte le altre pagine Markdown
+openspec/                 specifiche (specs/) e change in corso/archiviate (changes/)
+.claude/                  skill e comandi OpenSpec per Claude Code
 ```
 
-Aggiorna questa sezione quando una change introduce nuove cartelle (contenuti Markdown,
-file dei metadati del sito, layout, stili).
+### Modificare dati e testi
+
+- Dati (date, orari, luogo, contatti, link, menu): solo `src/data/site.yaml`. Lo schema in
+  `src/content.config.ts` lo valida a ogni build e indica il campo errato. I valori `# MOCK`
+  sono provvisori; a dati definitivi impostare `bozza: false` (toglie avviso e `noindex`).
+- Testi: i file in `src/content/pages/`. Una nuova pagina `nome.md` diventa `/nome/`; per
+  metterla nel menu aggiungere la voce in `navigazione` (una voce senza pagina fa fallire la
+  build).
+- URL pubblico: variabile d'ambiente `SITE_URL` al momento della build (abilita canonical e
+  Open Graph assoluti). Non va nel file dati.
 
 ## Convenzioni
 

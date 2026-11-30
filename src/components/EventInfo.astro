@@ -1,0 +1,93 @@
+---
+import ExternalLink from './ExternalLink.astro';
+import { formatDataEstesa, formatOrario } from '../lib/format';
+import type { SiteData } from '../lib/site';
+
+interface Props {
+  site: SiteData;
+}
+
+const { evento } = Astro.props.site;
+---
+
+<section class="event-info" aria-labelledby="event-info-title">
+  <h2 id="event-info-title" class="event-info__title">{evento.titolo}</h2>
+  <dl class="event-info__list">
+    <div>
+      <dt>Quando</dt>
+      <dd>
+        <time datetime={evento.data}>{formatDataEstesa(evento.data)}</time>,
+        {formatOrario(evento.ora_inizio, evento.ora_fine)}
+      </dd>
+    </div>
+    <div>
+      <dt>Dove</dt>
+      <dd>{evento.luogo.nome}, {evento.luogo.indirizzo}</dd>
+    </div>
+    <div>
+      <dt>Per chi</dt>
+      <dd>Bambini {evento.eta}</dd>
+    </div>
+    <div>
+      <dt>Costo</dt>
+      <dd>{evento.costo}</dd>
+    </div>
+    <div>
+      <dt>Prenotazione</dt>
+      <dd>
+        {evento.prenotazione.testo}
+        {
+          evento.prenotazione.url && (
+            <>
+              {' '}
+              <ExternalLink href={evento.prenotazione.url}>Prenota qui</ExternalLink>
+            </>
+          )
+        }
+      </dd>
+    </div>
+  </dl>
+  {evento.note && <p class="event-info__note">{evento.note}</p>}
+</section>
+
+<style>
+  .event-info {
+    margin-block: var(--space-lg);
+    padding: var(--space-lg);
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-surface);
+  }
+
+  .event-info__title {
+    margin-top: 0;
+    color: var(--color-primary);
+  }
+
+  .event-info__list {
+    display: grid;
+    gap: var(--space-sm);
+    margin: 0;
+  }
+
+  @media (min-width: 30rem) {
+    .event-info__list > div {
+      display: grid;
+      grid-template-columns: 8rem 1fr;
+      gap: var(--space-md);
+    }
+  }
+
+  .event-info__list dt {
+    font-weight: var(--font-weight-bold);
+  }
+
+  .event-info__list dd {
+    margin: 0;
+  }
+
+  .event-info__note {
+    margin: var(--space-md) 0 0;
+    color: var(--color-text-muted);
+  }
+</style>

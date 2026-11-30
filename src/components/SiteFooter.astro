@@ -1,0 +1,84 @@
+---
+import ExternalLink from './ExternalLink.astro';
+import { telHref } from '../lib/format';
+import type { SiteData } from '../lib/site';
+
+interface Props {
+  site: SiteData;
+}
+
+const { site } = Astro.props;
+const { contatti } = site;
+---
+
+<footer class="site-footer">
+  <div class="container site-footer__inner">
+    <section aria-labelledby="footer-organizzatori">
+      <h2 id="footer-organizzatori" class="site-footer__title">Organizzato da</h2>
+      <ul class="site-footer__list">
+        {
+          site.organizzatori.map((org) => (
+            <li>
+              <ExternalLink href={org.url}>{org.nome}</ExternalLink>
+              <span class="site-footer__muted"> — {org.descrizione}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+    <section aria-labelledby="footer-contatti">
+      <h2 id="footer-contatti" class="site-footer__title">Contatti</h2>
+      <ul class="site-footer__list">
+        <li><a href={`mailto:${contatti.email}`}>{contatti.email}</a></li>
+        {contatti.telefono && <li><a href={telHref(contatti.telefono)}>{contatti.telefono}</a></li>}
+        {
+          contatti.social.map((s) => (
+            <li>
+              <ExternalLink href={s.url}>{s.etichetta}</ExternalLink>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    margin-top: var(--space-2xl);
+    border-top: var(--border-width) solid var(--color-border);
+    background: var(--color-surface);
+    font-size: var(--font-size-sm);
+  }
+
+  .site-footer__inner {
+    display: grid;
+    gap: var(--space-lg);
+    padding-block: var(--space-xl);
+  }
+
+  @media (min-width: 40rem) {
+    .site-footer__inner {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .site-footer__title {
+    margin-block: 0 var(--space-xs);
+    font-size: var(--font-size-base);
+  }
+
+  .site-footer__list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .site-footer__list li + li {
+    margin-top: var(--space-2xs);
+  }
+
+  .site-footer__muted {
+    color: var(--color-text-muted);
+  }
+</style>
