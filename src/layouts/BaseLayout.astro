@@ -7,16 +7,16 @@ import SiteHeader from '../components/SiteHeader.astro';
 import { getSite } from '../lib/site';
 
 interface Props {
-  /** Titolo della pagina (dal frontmatter). Senza titolo si usa `seo.titolo`. */
-  title?: string;
-  /** Descrizione della pagina (dal frontmatter). Senza descrizione si usa `seo.descrizione`. */
-  description?: string;
+  /** Titolo della pagina (dal frontmatter). */
+  title: string;
+  /** Descrizione della pagina (dal frontmatter). */
+  description: string;
 }
 
 const site = await getSite();
-const { title, description = site.seo.descrizione } = Astro.props;
+const { title, description } = Astro.props;
 
-const fullTitle = title ? `${title} · ${site.sito.nome}` : site.seo.titolo;
+const fullTitle = `${title} · ${site.sito.nome}`;
 // Open Graph richiede URL assoluti: si generano solo se SITE_URL è impostato.
 const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
 const ogImage =

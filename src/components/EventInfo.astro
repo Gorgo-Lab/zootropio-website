@@ -35,13 +35,11 @@ const { evento } = Astro.props.site;
     <div>
       <dt>Prenotazione</dt>
       <dd>
-        {evento.prenotazione.testo}
         {
-          evento.prenotazione.url && (
-            <>
-              {' '}
-              <ExternalLink href={evento.prenotazione.url}>Prenota qui</ExternalLink>
-            </>
+          evento.prenotazione.url ? (
+            <ExternalLink href={evento.prenotazione.url}>{evento.prenotazione.testo}</ExternalLink>
+          ) : (
+            evento.prenotazione.testo
           )
         }
       </dd>
@@ -73,7 +71,7 @@ const { evento } = Astro.props.site;
   @media (min-width: 30rem) {
     .event-info__list > div {
       display: grid;
-      grid-template-columns: 8rem 1fr;
+      grid-template-columns: var(--label-width) 1fr;
       gap: var(--space-md);
     }
   }

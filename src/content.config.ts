@@ -26,7 +26,7 @@ const site = defineCollection({
     sito: z.object({
       nome: z.string().min(1),
       descrizione: z.string().min(1),
-      lingua: z.string().min(2),
+      lingua: z.string().regex(/^[a-z]{2}(-[A-Z]{2})?$/, 'deve essere un codice lingua (es. it)'),
     }),
     evento: z.object({
       titolo: z.string().min(1),
@@ -47,11 +47,14 @@ const site = defineCollection({
       telefono: z.string().regex(/^\+?[\d\s]{6,}$/, 'solo cifre, spazi e + iniziale').optional(),
       social: z.array(z.object({ etichetta: z.string().min(1), url: httpUrl })).default([]),
     }),
-    seo: z.object({
-      titolo: z.string().min(1),
-      descrizione: z.string().min(1),
-      immagine: z.string().startsWith('/', 'deve essere un percorso in public/ (es. /og.png)').optional(),
-    }),
+    seo: z
+      .object({
+        immagine: z
+          .string()
+          .startsWith('/', 'deve essere un percorso in public/ (es. /og.png)')
+          .nullish(),
+      })
+      .default({}),
     navigazione: z.array(z.object({ etichetta: z.string().min(1), percorso })).min(1),
   }),
 });

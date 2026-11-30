@@ -46,5 +46,6 @@
 
   /* Layout */
   --content-max-width: 44rem;
+  --label-width: 8rem;
   --page-gutter: var(--space-md);
 }

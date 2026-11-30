@@ -25,8 +25,9 @@ site:
     eta: dai 6 ai 12 anni # MOCK
     costo: Gratuito, su prenotazione # MOCK
     prenotazione:
+      # Se c'è "url", "testo" diventa il link (es. "Compila il modulo di prenotazione").
       testo: Prenota scrivendo un'email con nome ed età del bambino. # MOCK
-      url: https://www.gorgolab.it # MOCK - facoltativo, link a un modulo di prenotazione
+      # url: https://esempio.org/modulo # facoltativo, link a un modulo di prenotazione
     note: I genitori possono restare durante il laboratorio. # MOCK - facoltativo
 
   organizzatori:
@@ -44,10 +45,10 @@ site:
       - etichetta: Instagram # MOCK
         url: https://www.instagram.com/ # MOCK
 
+  # Titolo e descrizione di ogni pagina sono nel frontmatter dei file Markdown;
+  # qui solo l'immagine di anteprima per i social.
   seo:
-    titolo: Zootropio di Natale · Workshop per bambini al Gorgo Lab # MOCK
-    descrizione: Il 19 dicembre i bambini disegnano le animazioni dello zootropio di Natale costruito al Gorgo Lab. # MOCK
-    # immagine: /og.png # facoltativo, percorso di un file in public/ (min. 1200x630)
+    immagine: null # facoltativo: percorso di un file in public/ (es. /og.png, min. 1200x630)
 
   # Voci del menu, nell'ordine in cui compaiono. Il percorso deve iniziare e finire con "/"
   # e corrispondere a una pagina esistente.
