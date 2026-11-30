@@ -16,8 +16,9 @@ const { evento } = Astro.props.site;
     <div>
       <dt>Quando</dt>
       <dd>
-        <time datetime={evento.data}>{formatDataEstesa(evento.data)}</time>,
-        {formatOrario(evento.ora_inizio, evento.ora_fine)}
+        <time datetime={evento.data}>{formatDataEstesa(evento.data)}</time>{
+          `, ${formatOrario(evento.ora_inizio, evento.ora_fine)}`
+        }
       </dd>
     </div>
     <div>

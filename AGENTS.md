@@ -40,7 +40,8 @@ src/content/pages/*.md    testo delle pagine, un file per pagina (frontmatter: t
 src/content.config.ts     collection `site` e `pages` con gli schemi di validazione
 src/lib/                  helper: getSite() (dati tipizzati), formattazione date/orari, plugin strip-comments
 src/layouts/BaseLayout.astro  layout unico: head SEO/OG, avviso bozza, header, main, footer
-src/components/           SiteHeader, SiteFooter, EventInfo, DraftNotice, ExternalLink
+src/components/           SiteHeader, SiteFooter, EventInfo, DraftNotice, ExternalLink,
+                          Zootropio (illustrazione animata della home, solo SVG+CSS)
 src/styles/tokens.css     design token (colori, font, spaziature…): unico punto della grafica
 src/styles/global.css     stili di base, usano solo i token
 src/pages/index.astro     home: pagina `home` + riquadro evento
