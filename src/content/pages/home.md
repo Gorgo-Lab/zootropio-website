@@ -1,6 +1,6 @@
 ---
 title: Il workshop
-description: Un pomeriggio di Natale per bambini al Gorgo Lab, per disegnare un'animazione e vederla prendere vita in un grande zootropio.
+description: Un workshop di Natale per bambini per disegnare un'animazione e vederla prendere vita in un grande zootropio.
 ---
 
 Uno zootropio è un cilindro che gira: guardando attraverso le sue fessure, una serie di
@@ -17,18 +17,20 @@ fa girare e la vede muoversi. <!-- DA VERIFICARE: strisce di carta oppure figure
 Non serve saper disegnare bene: bastano pochi disegni semplici, uno diverso dall'altro, e il
 movimento lo crea lo zootropio.
 
-## Come si svolge il pomeriggio
+## Come si svolge il workshop
 
 1. **Accoglienza**: scopriamo insieme lo zootropio e come funziona.
 2. **Idee e disegno**: ogni bambino sceglie cosa animare e disegna la sua sequenza, con
-   l'aiuto dei nostri animatori.
+   l'aiuto dei nostri animatori. <!-- DA VERIFICARE: chi affianca i bambini -->
 3. **Lo zootropio gira**: le animazioni entrano nello zootropio e le guardiamo tutte insieme.
 <!-- DA VERIFICARE: scaletta e durata delle fasi -->
 
 ## Cosa portare
 
 - Niente di particolare: fogli, matite, pennarelli e tutto il materiale li forniamo noi.
+  <!-- DA VERIFICARE: materiale fornito -->
 - Vestiti comodi, che si possono sporcare un po' di colore.
+  <!-- DA VERIFICARE: si usano colori che macchiano? -->
 - Tanta curiosità.
 <!-- DA VERIFICARE: merenda inclusa o da portare? -->
 

@@ -38,14 +38,15 @@ successione e le interpreta come un movimento continuo.
 ## Dallo zootropio al cinema
 
 Nel 1877 il francese Émile Reynaud perfezionò l'idea con il **prassinoscopio**, che usava
-specchi al posto delle fessure e dava immagini più luminose; qualche anno dopo ne derivò il
-suo *Teatro ottico*, con cui proiettava brevi storie animate davanti al pubblico.
+specchi al posto delle fessure e dava immagini più luminose. Da lì nacque il suo *Teatro
+ottico*: dal 1892, al Museo Grévin di Parigi, proiettava davanti al pubblico brevi storie
+animate disegnate a mano, molto prima dei cartoni animati che conosciamo.
 
-Nel 1878 il fotografo Eadweard Muybridge fotografò in sequenza un cavallo al galoppo: quelle
-immagini, messe in uno zootropio, mostravano per la prima volta un movimento ripreso dal vero.
-Disegni in sequenza, fotografie in sequenza, proiezione: gli ingredienti del cinema erano
-pronti, e nel 1895 i fratelli Lumière tennero a Parigi la prima proiezione pubblica a
-pagamento.
+Nel 1878 il fotografo Eadweard Muybridge fotografò in sequenza un cavallo al galoppo. Le sue
+sequenze fotografiche, proiettate in movimento e riprodotte anche in strisce per zootropio,
+mostrarono un movimento ripreso dal vero. Disegni in sequenza, fotografie in sequenza,
+proiezione: gli ingredienti del cinema erano pronti. Nel 1895, a Parigi, i fratelli Lumière
+presentarono al pubblico i loro primi film con il *Cinématographe*.
 
 ## Lo zootropio oggi
 
