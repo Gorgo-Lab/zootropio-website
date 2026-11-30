@@ -23,17 +23,26 @@ leggibili per chi non sviluppa.
 ### 2. Marcatore `<!-- DA VERIFICARE: … -->` e rimozione dei commenti dall'output
 Il commento HTML si trova con `grep`, si scrive anche in linea con il testo ed è familiare.
 Astro 7 però **copia i commenti HTML del Markdown nell'HTML generato** (verificato in
-preflight). Si aggiunge quindi un plugin rehype locale, `src/lib/rehype-strip-comments.mjs`:
-una funzione ricorsiva che toglie i nodi `comment` dall'albero hast, senza dipendenze. Viene
-registrato in `astro.config.mjs` (`markdown.rehypePlugins`) e protegge anche da qualsiasi
-nota interna lasciata per errore nei testi.
+preflight). Astro 7 usa come processore Markdown di default **Sätteri**: i classici
+`markdown.rehypePlugins` richiederebbero di installare `@astrojs/markdown-remark` e di tornare
+al processore unified. Si usa invece l'API plugin di Sätteri: `src/lib/strip-comments.mjs`
+è un plugin hast con i visitor `comment` (rimozione) e `raw` (Sätteri tiene l'HTML del
+Markdown come nodi `raw` opachi: si toglie la parte `<!-- … -->` e si elimina il nodo se resta
+vuoto). È registrato con `markdown.processor: satteri({ hastPlugins: [stripComments] })`.
+
+`@astrojs/markdown-satteri` è già una dipendenza di `astro`. Viene dichiarato in
+`package.json` con lo stesso range (`^0.4.10`) perché `astro.config.mjs` lo importa
+direttamente: affidarsi all'hoisting di npm sarebbe fragile. Non si aggiunge codice nuovo
+all'albero delle dipendenze. Verificato che, senza commenti nei testi, l'output è identico a
+quello del processore di default (stesse feature, per esempio la punteggiatura tipografica).
 
 Alternative scartate:
 - `[//]: # "DA VERIFICARE"` (link reference vuoto): zero codice, ma è poco leggibile e
   funziona solo su una riga a sé, non in linea.
 - Campo `verificato` nel frontmatter: funziona solo a livello di pagina ed è troppo
   grossolano.
-- `unist-util-visit`: una dipendenza per un ciclo di 10 righe.
+- Plugin rehype con `@astrojs/markdown-remark`: una dipendenza nuova e il ritorno al
+  processore unified, più lento, solo per togliere i commenti.
 
 ### 3. Dati verificati in `site.yaml`
 Per Visioni d'Arte ETS si usano la sua descrizione ("Promuoviamo arti, mestieri e cinema") e

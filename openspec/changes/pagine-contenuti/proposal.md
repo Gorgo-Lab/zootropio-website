@@ -13,8 +13,8 @@ pubblicate per sbaglio come fatti.
 - Marcatore `<!-- DA VERIFICARE: … -->` (commento HTML, non visibile sul sito) accanto a ogni
   affermazione non verificata: dettagli della costruzione, informazioni su Gorgo Lab, logistica
   del workshop.
-- Plugin rehype locale (nessuna dipendenza) che toglie i commenti HTML dall'output del
-  Markdown: Astro altrimenti li pubblica.
+- Plugin locale per Sätteri (il processore Markdown di Astro 7) che toglie i commenti HTML
+  dall'output del Markdown: Astro altrimenti li pubblica.
 - `src/data/site.yaml`: descrizioni degli organizzatori e social aggiornati con le informazioni
   pubbliche verificate su Visioni d'Arte ETS. I dati dell'evento restano mock.
 - Stili tipografici per gli elementi Markdown usati nei testi (liste, citazioni, titoli di
@@ -39,5 +39,6 @@ Nessuna: struttura, route e caricamento delle pagine (`pagine-contenuto`) non ca
 
 - Modificati: `src/content/pages/*.md`, `src/data/site.yaml`, `src/styles/global.css`,
   `AGENTS.md`.
-- Nuovo: `src/lib/rehype-strip-comments.mjs`; modificato `astro.config.mjs`.
-- Nessuna modifica a schema, componenti o route. Nessuna nuova dipendenza.
+- Nuovo: `src/lib/strip-comments.mjs`; modificati `astro.config.mjs` e `package.json`
+  (`@astrojs/markdown-satteri` dichiarato esplicitamente: è già una dipendenza di `astro`).
+- Nessuna modifica a schema, componenti o route.

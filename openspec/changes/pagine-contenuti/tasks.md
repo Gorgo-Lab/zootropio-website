@@ -4,7 +4,7 @@
 
 ## 2. Rimozione commenti
 
-- [x] 2.0 Creare `src/lib/rehype-strip-comments.mjs` (rimozione ricorsiva dei nodi `comment`, tipizzata con JSDoc, senza dipendenze) e registrarlo in `astro.config.mjs` in `markdown.rehypePlugins`; verificare che un commento in linea e uno di blocco non arrivino in `dist/`
+- [x] 2.0 Creare `src/lib/strip-comments.mjs` (plugin hast di Sätteri: visitor `comment` e `raw`, tipizzato con JSDoc), dichiarare `@astrojs/markdown-satteri` in `package.json` e registrarlo in `astro.config.mjs` con `markdown.processor: satteri({ hastPlugins: [stripComments] })`; verificare che un commento in linea e uno di blocco non arrivino in `dist/`
 
 ## 3. Testi
 
