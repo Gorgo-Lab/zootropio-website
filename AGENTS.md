@@ -22,12 +22,13 @@ genitori dei bambini del workshop del 19 dicembre. Contesto completo, stack e vi
 | `npm run build`   | Build statica in `dist/`                                       |
 | `npm run preview` | Serve `dist/` su `127.0.0.1:$ASTRO_PORT`                       |
 | `npm run check`   | Type check di file `.astro`/`.ts` (`astro check`, TS strict)   |
+| `npm run test:dist` | Smoke test su `dist/` (pagine, note interne, risorse esterne, canonical, noindex); rispetta `SITE_URL` |
 
 Per lanciare il dev server da agente usa la modalità background:
 `npx astro dev --background`, poi `npx astro dev status|logs|stop`.
 
-Prima di ogni commit di implementazione `npm run build` e `npm run check` devono passare
-senza errori.
+Prima di ogni commit di implementazione `npm run check`, `npm run build` e `npm run test:dist`
+devono passare senza errori: sono gli stessi passi della CI.
 
 ## Struttura
 
@@ -46,6 +47,8 @@ src/styles/tokens.css     design token (colori, font, spaziature…): unico punt
 src/styles/global.css     stili di base, usano solo i token
 src/pages/index.astro     home: pagina `home` + riquadro evento
 src/pages/[slug].astro    tutte le altre pagine Markdown
+scripts/smoke-test.mjs    smoke test della build (solo moduli node:)
+.github/workflows/        ci.yml (verifiche su PR e push) e deploy.yml (GitHub Pages da main)
 openspec/                 specifiche (specs/) e change in corso/archiviate (changes/)
 .claude/                  skill e comandi OpenSpec per Claude Code
 ```
@@ -82,6 +85,10 @@ openspec/                 specifiche (specs/) e change in corso/archiviate (chan
 ## Workflow (OpenSpec)
 
 - `develop` è il branch di default e di integrazione; `main` è per le release.
+- CI (`.github/workflows/ci.yml`) su ogni PR e push verso `develop`/`main`: Node da `mise.toml`,
+  `npm ci`, check, build, `test:dist`.
+- Rilascio: PR `develop` → `main`. Il push su `main` pubblica su GitHub Pages
+  (`https://zootropio.gorgolab.it`) con `SITE_URL` dalla variabile di repository omonima.
 - Una branch per change, creata da `develop` (`change/<nome-change>`), PR verso `develop`.
 - Ciclo: `/opsx:propose` → preflight → `/opsx:apply` → `/naico-review` → `/opsx:archive`.
 
