@@ -39,4 +39,8 @@ prescindere dal fuso orario della macchina di build.
 
 #### Scenario: Link di prenotazione
 - **WHEN** è presente `evento.prenotazione.url`
-- **THEN** il riquadro mostra un link a quell'URL con il testo della prenotazione
+- **THEN** il testo della prenotazione è il link a quell'URL
+
+#### Scenario: Prenotazione senza link
+- **WHEN** `evento.prenotazione.url` è assente
+- **THEN** il riquadro mostra il testo della prenotazione senza link

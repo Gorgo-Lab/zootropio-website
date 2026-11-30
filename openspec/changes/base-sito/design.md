@@ -89,7 +89,10 @@ nessun file da servire; la grafica definitiva potrà aggiungere font locali in `
 
 ### 8. Componenti
 `src/layouts/BaseLayout.astro` (props: `title`, `description`), `src/components/SiteHeader.astro`,
-`SiteFooter.astro`, `EventInfo.astro`, `DraftNotice.astro`. Nessun JavaScript lato client.
+`SiteFooter.astro`, `EventInfo.astro`, `DraftNotice.astro`, `ExternalLink.astro` (link esterno
+con testo "(sito esterno)" per screen reader, riusato da footer e riquadro evento).
+`src/lib/site.ts` espone anche `withTrailingSlash()` per confrontare il percorso corrente con
+le voci di menu. Nessun JavaScript lato client.
 
 ## Risks / Trade-offs
 
@@ -98,8 +101,9 @@ nessun file da servire; la grafica definitiva potrà aggiungere font locali in `
   fallisce in modo chiaro se l'entry manca, quindi una regressione emerge in build.
 - [YAML è sensibile all'indentazione per chi non sviluppa] → schema con messaggi chiari e
   commenti nel file che spiegano ogni sezione.
-- [Il controllo "nessuna risorsa esterna" non è automatico] → task di verifica con `grep` su
-  `dist/`; un check automatico potrà arrivare con la CI.
+- [Le verifiche (validazione, menu orfani, risorse esterne, SITE_URL, fusi orari) sono manuali,
+  task 7.x] → uno smoke test automatico (build + controlli su `dist/`) arriverà con la change di
+  deploy/CI.
 
 ## Open Questions
 

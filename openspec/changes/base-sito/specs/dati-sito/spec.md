@@ -13,13 +13,14 @@ componente, layout o route MUST contenere dati dell'evento o di contatto scritti
 
 ### Requirement: Contenuto minimo del file dati
 Il file dati SHALL contenere almeno:
-- sito: nome, descrizione breve, lingua (`it`);
+- sito: nome, descrizione breve, lingua (codice ISO, es. `it`);
 - evento: titolo, data (formato `AAAA-MM-GG`), ora di inizio e di fine (`HH:MM`), luogo (nome
   e indirizzo), fascia d'età dei bambini, costo, modalità di prenotazione (testo ed
   eventuale link), note facoltative;
 - organizzatori: uno o più, ciascuno con nome, descrizione breve e URL del sito;
 - contatti: email, telefono facoltativo, profili social facoltativi (etichetta + URL);
-- SEO: titolo di default, descrizione di default, immagine Open Graph facoltativa;
+- SEO: immagine Open Graph facoltativa (titolo e descrizione delle pagine stanno nel
+  frontmatter Markdown, il nome del sito in `sito.nome`);
 - navigazione: elenco ordinato di voci (etichetta + percorso).
 
 #### Scenario: Dati letti dalle pagine
