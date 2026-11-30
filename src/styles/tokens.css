@@ -16,6 +16,7 @@
   --color-notice-bg: #fff3c4;
   --color-notice-text: #3d3200;
   --color-focus: #1a5fb4;
+  --color-highlight: #e8a90c;
 
   /* Tipografia: solo font di sistema, nessuna richiesta esterna */
   --font-body: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
@@ -48,4 +49,9 @@
   --content-max-width: 44rem;
   --label-width: 8rem;
   --page-gutter: var(--space-md);
+
+  /* Zootropio animato (home) */
+  --zootropio-size: 16rem;
+  --motion-zootropio-rotation: 0.9s; /* tempo in cui il tamburo avanza di una fessura */
+  --motion-zootropio-frame: 1.2s; /* durata di un ciclo della figura animata */
 }

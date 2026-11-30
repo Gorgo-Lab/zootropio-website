@@ -1,0 +1,128 @@
+---
+/*
+ * Illustrazione decorativa di uno zootropio che gira: solo SVG e CSS, nessun JavaScript.
+ * - Il tamburo "gira" facendo scorrere le pareti tra le fessure di esattamente un passo,
+ *   in loop: l'occhio lo legge come rotazione.
+ * - Dietro le fessure una stella salta a scatti, come i fotogrammi di una striscia animata.
+ * Con prefers-reduced-motion: reduce resta ferma. Grafica provvisoria (sarà sostituita).
+ */
+const PASSO = 24; // distanza tra due fessure (unità del viewBox)
+const FESSURA = 12; // larghezza di una fessura
+// Pareti tra le fessure: coprono il tamburo (x 30–210) più un passo, per il loop.
+const pareti = Array.from({ length: 10 }, (_, i) => 30 - PASSO + i * PASSO + FESSURA);
+---
+
+<svg
+  class="zootropio"
+  viewBox="0 0 240 200"
+  aria-hidden="true"
+  focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+>
+  <defs>
+    <clipPath id="zootropio-tamburo">
+      <rect x="30" y="40" width="180" height="100"></rect>
+    </clipPath>
+    <linearGradient id="zootropio-ombra">
+      <stop offset="0" stop-opacity="0.45"></stop>
+      <stop offset="0.3" stop-opacity="0"></stop>
+      <stop offset="0.7" stop-opacity="0"></stop>
+      <stop offset="1" stop-opacity="0.45"></stop>
+    </linearGradient>
+  </defs>
+
+  <!-- Piedistallo -->
+  <ellipse class="zootropio__base" cx="120" cy="184" rx="62" ry="9"></ellipse>
+  <rect class="zootropio__base" x="113" y="146" width="14" height="38"></rect>
+
+  <!-- Fondo del tamburo -->
+  <ellipse class="zootropio__bordo" cx="120" cy="140" rx="90" ry="13"></ellipse>
+  <rect class="zootropio__corpo" x="30" y="40" width="180" height="100"></rect>
+
+  <!-- Interno visibile dalle fessure, con la figura animata -->
+  <rect class="zootropio__interno" x="30" y="52" width="180" height="50"></rect>
+  <g class="zootropio__salto">
+    <path
+      class="zootropio__stella"
+      d="M120 62 l6 12.2 13.4 1.9 -9.7 9.5 2.3 13.3 -12 -6.3 -12 6.3 2.3 -13.3 -9.7 -9.5 13.4 -1.9z"
+    ></path>
+  </g>
+
+  <!-- Pareti tra le fessure, che scorrono -->
+  <g clip-path="url(#zootropio-tamburo)">
+    <g class="zootropio__pareti">
+      {pareti.map((x) => <rect x={x} y="52" width={PASSO - FESSURA} height="50" />)}
+    </g>
+  </g>
+
+  <!-- Striscia decorativa, profondità e bordo superiore -->
+  <rect class="zootropio__fascia" x="30" y="114" width="180" height="6"></rect>
+  <rect x="30" y="40" width="180" height="100" fill="url(#zootropio-ombra)"></rect>
+  <ellipse class="zootropio__bordo" cx="120" cy="40" rx="90" ry="13"></ellipse>
+  <ellipse class="zootropio__interno" cx="120" cy="40" rx="82" ry="9"></ellipse>
+</svg>
+
+<style>
+  .zootropio {
+    display: block;
+    width: min(100%, var(--zootropio-size));
+    height: auto;
+    margin: var(--space-md) auto;
+  }
+
+  .zootropio__base {
+    fill: var(--color-text);
+  }
+
+  .zootropio__corpo,
+  .zootropio__pareti {
+    fill: var(--color-primary);
+  }
+
+  .zootropio__bordo,
+  .zootropio__fascia {
+    fill: var(--color-accent);
+  }
+
+  .zootropio__interno {
+    fill: var(--color-surface);
+  }
+
+  .zootropio__stella {
+    fill: var(--color-highlight);
+  }
+
+  .zootropio__pareti {
+    animation: zootropio-giro var(--motion-zootropio-rotation) linear infinite;
+  }
+
+  .zootropio__salto {
+    animation: zootropio-salto var(--motion-zootropio-frame) steps(3, jump-none) infinite;
+  }
+
+  @keyframes zootropio-giro {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(24px); /* = PASSO: il loop riparte senza scatti */
+    }
+  }
+
+  @keyframes zootropio-salto {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .zootropio__pareti,
+    .zootropio__salto {
+      animation: none;
+    }
+  }
+</style>
