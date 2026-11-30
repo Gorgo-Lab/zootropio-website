@@ -46,9 +46,20 @@ const bozza = bozzaMatch?.[1] === 'true';
 
 const siteUrl = process.env.SITE_URL ? new URL(process.env.SITE_URL) : undefined;
 
-// Tag che caricano risorse e attributo da controllare.
-const RISORSA = /<(script|link|img|iframe|source|video|audio)\b[^>]*?\s(src|href|srcset|poster)="([^"]*)"[^>]*>/gi;
+// Tag che caricano risorse e attributi che possono contenere URL.
+const TAG_RISORSA = /<(script|link|img|iframe|source|video|audio|meta)\b([^>]*)>/gi;
+const ATTRIBUTO = /([a-z-]+)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/gi;
+const ATTR_URL = ['src', 'href', 'srcset', 'poster'];
 const ESTERNO = /^(https?:)?\/\//i;
+
+/** Attributi di un tag come mappa nome → valore, indipendente dall'ordine. */
+function attributi(testo) {
+  const mappa = new Map();
+  for (const [, nome, v1, v2, v3] of testo.matchAll(ATTRIBUTO)) {
+    mappa.set(nome.toLowerCase(), v1 ?? v2 ?? v3 ?? '');
+  }
+  return mappa;
+}
 
 for (const file of files) {
   const nome = relative(DIST, file);
@@ -56,28 +67,46 @@ for (const file of files) {
 
   if (html.includes('DA VERIFICARE')) problemi.push(`${nome}: contiene "DA VERIFICARE"`);
 
-  for (const [tag, nomeTag, , valore] of html.matchAll(RISORSA)) {
-    const isCanonical = nomeTag.toLowerCase() === 'link' && /\brel="canonical"/i.test(tag);
-    const urls = valore.split(',').map((v) => v.trim().split(/\s+/)[0] ?? '');
-    for (const url of urls) {
-      if (ESTERNO.test(url) && !isCanonical) {
-        problemi.push(`${nome}: risorsa esterna <${nomeTag.toLowerCase()}> ${url}`);
+  let canonical;
+  let noindex = false;
+  for (const [, nomeTag, testoAttr] of html.matchAll(TAG_RISORSA)) {
+    const tag = nomeTag.toLowerCase();
+    const attr = attributi(testoAttr);
+    if (tag === 'meta') {
+      // I meta non caricano risorse: servono solo per il controllo di noindex.
+      if (attr.get('name') === 'robots' && /noindex/i.test(attr.get('content') ?? '')) noindex = true;
+      continue;
+    }
+    if (tag === 'link' && attr.get('rel') === 'canonical') {
+      canonical = attr.get('href');
+      continue;
+    }
+    for (const nomeAttr of ATTR_URL) {
+      const valore = attr.get(nomeAttr);
+      if (!valore) continue;
+      const urls = nomeAttr === 'srcset' ? valore.split(',').map((v) => v.trim().split(/\s+/)[0] ?? '') : [valore];
+      for (const url of urls) {
+        if (ESTERNO.test(url)) problemi.push(`${nome}: risorsa esterna <${tag} ${nomeAttr}> ${url}`);
       }
     }
   }
 
-  const canonical = html.match(/<link\b[^>]*\brel="canonical"[^>]*\bhref="([^"]*)"/i)?.[1];
   if (siteUrl) {
+    let origineCanonical;
+    try {
+      origineCanonical = canonical ? new URL(canonical).origin : undefined;
+    } catch {
+      problemi.push(`${nome}: canonical non valido: ${canonical}`);
+    }
     if (!canonical) {
       problemi.push(`${nome}: canonical mancante (SITE_URL=${siteUrl.origin})`);
-    } else if (new URL(canonical).origin !== siteUrl.origin) {
+    } else if (origineCanonical && origineCanonical !== siteUrl.origin) {
       problemi.push(`${nome}: canonical ${canonical} non è su ${siteUrl.origin}`);
     }
   } else if (canonical) {
     problemi.push(`${nome}: canonical presente senza SITE_URL`);
   }
 
-  const noindex = /<meta\b[^>]*name="robots"[^>]*content="[^"]*noindex/i.test(html);
   if (bozzaMatch && noindex !== bozza) {
     problemi.push(`${nome}: noindex ${noindex ? 'presente' : 'assente'} con bozza: ${bozza}`);
   }
