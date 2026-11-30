@@ -1,0 +1,59 @@
+## ADDED Requirements
+
+### Requirement: Contenuto della home
+`home.md` SHALL spiegare ai genitori, sotto il riquadro dell'evento: cosa faranno i bambini
+(disegnare una striscia animata da inserire nello zootropio), come si svolge il pomeriggio,
+cosa portare o non portare, se i genitori possono restare, e cosa i bambini portano a casa.
+Il testo MUST NOT ripetere data, orari, luogo, costo o contatti, che vengono dal file dati.
+
+#### Scenario: Nessun dato duplicato
+- **WHEN** si cercano in `src/content/pages/*.md` la data dell'evento, gli orari, l'indirizzo
+  o l'email di contatto presenti in `src/data/site.yaml`
+- **THEN** non si trovano
+
+#### Scenario: Domande dei genitori
+- **WHEN** un genitore legge la home
+- **THEN** trova una sezione su cosa portare e una sezione con risposte alle domande
+  frequenti
+
+### Requirement: Contenuto di "Come l'abbiamo costruito"
+`come-lo-abbiamo-costruito.md` SHALL descrivere il progetto dello zootropio di Natale a un
+pubblico non tecnico: idea, fasi di progettazione e costruzione nel makerspace, principio di
+funzionamento, e come i disegni dei bambini vengono inseriti.
+
+#### Scenario: Fasi del progetto
+- **WHEN** si apre `/come-lo-abbiamo-costruito/`
+- **THEN** la pagina presenta le fasi in sezioni con titolo
+
+### Requirement: Contenuto di "Un po' di storia"
+`storia.md` SHALL dare cenni storici sullo zootropio e sui giocattoli ottici: origine del
+nome, invenzione e diffusione nell'Ottocento, principio della visione del movimento, legame
+con la nascita del cinema e dell'animazione. Le informazioni MUST essere storicamente
+corrette e prudenti sulle date incerte.
+
+#### Scenario: Cenni storici
+- **WHEN** si apre `/storia/`
+- **THEN** la pagina cita almeno l'origine greca del nome, William George Horner (1834) e il
+  passaggio dallo zootropio al cinema
+
+### Requirement: Contenuto di "Chi siamo"
+`chi-siamo.md` SHALL presentare gli organizzatori (Gorgo Lab, Visioni d'Arte ETS) e il loro
+ruolo nel progetto, e invitare a contattarli. I recapiti MUST NOT essere scritti nel testo:
+sono nel footer, che li legge dal file dati.
+
+#### Scenario: Organizzatori presentati
+- **WHEN** si apre `/chi-siamo/`
+- **THEN** la pagina ha una sezione per ciascun organizzatore
+
+### Requirement: Marcatura delle affermazioni non verificate
+Ogni affermazione dei testi non verificata con una fonte o con gli organizzatori SHALL essere
+accompagnata da un commento `<!-- DA VERIFICARE: <motivo> -->`. Il commento MUST NOT
+comparire nelle pagine generate.
+
+#### Scenario: Marcatori non pubblicati
+- **WHEN** si esegue `npm run build`
+- **THEN** nessun file in `dist/` contiene `DA VERIFICARE`
+
+#### Scenario: Elenco dei punti da verificare
+- **WHEN** si esegue `grep -rn "DA VERIFICARE" src/content/pages`
+- **THEN** si ottiene l'elenco completo dei punti da confermare

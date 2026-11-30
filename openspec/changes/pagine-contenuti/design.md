@@ -1,0 +1,44 @@
+## Context
+
+Struttura e caricamento delle pagine esistono già (spec `pagine-contenuto`). Mancano i testi.
+Fonti disponibili: il sito di Visioni d'Arte ETS, letto il 30/11/2026; gorgolab.it rifiuta le
+richieste automatiche (HTTP 403) e una ricerca web non trova informazioni su Gorgo Lab. I testi
+saranno sostituiti con quelli definitivi dopo l'ultima change.
+
+## Goals / Non-Goals
+
+**Goals:** testi completi, utili ai genitori, facili da sostituire; nessun fatto inventato
+presentato come vero.
+
+**Non-Goals:** immagini, nuovi componenti, nuovi campi dati (es. FAQ strutturate).
+
+## Decisions
+
+### 1. Solo Markdown puro, niente componenti nei testi
+Restiamo su `.md` (non MDX), coerenti con lo stack senza integrazioni. FAQ e "cosa portare"
+sono sezioni `##`/`###` con liste: chi modifica i testi non ha nulla da imparare. Alternativa
+scartata: `<details>` per le FAQ. Funziona in Markdown come HTML grezzo, ma rende i file meno
+leggibili per chi non sviluppa.
+
+### 2. Marcatore `<!-- DA VERIFICARE: … -->`
+Un commento HTML in Markdown non viene renderizzato (verificabile su `dist/`), si trova con
+`grep` e non richiede codice. Alternativa scartata: un campo `verificato` nel frontmatter.
+Funziona solo a livello di pagina ed è troppo grossolano.
+
+### 3. Dati verificati in `site.yaml`
+Per Visioni d'Arte ETS si usano la sua descrizione ("Promuoviamo arti, mestieri e cinema") e
+l'Instagram pubblico `https://www.instagram.com/visionidarte.ets/`. Email e telefono
+dell'associazione non diventano il contatto del sito: chi gestisce le prenotazioni non è
+noto, quindi `contatti` resta mock. Il social mock Instagram generico viene sostituito.
+
+### 4. Stili per il contenuto Markdown
+In `global.css` si aggiungono regole per `main` (liste con spaziatura, `blockquote`, `h2` di
+sezione, `hr`), usando solo token. Niente classi nei Markdown.
+
+## Risks / Trade-offs
+
+- [Testi su Gorgo Lab e sulla costruzione inventati in parte] → marcatori `DA VERIFICARE` e
+  descrizione generica, senza indirizzo, attrezzature specifiche o nomi propri.
+- [Date storiche contestate (es. precursori dello zootropio)] → formulazioni prudenti ("già
+  nell'antichità si conoscevano…") e solo le date consolidate (Horner 1834, Plateau 1832,
+  Reynaud 1877, Muybridge 1878, Lumière 1895).
