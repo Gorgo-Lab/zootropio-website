@@ -28,7 +28,7 @@ Il file dati SHALL contenere almeno:
 
 ### Requirement: Validazione a build time
 Il file dati SHALL essere validato da uno schema durante la build. Un campo obbligatorio
-mancante, una data o un orario malformati, un'email o un URL non validi MUST far fallire la
+mancante, una data o un orario malformati, un'email non valida o un URL non `http(s)` MUST far fallire la
 build con un messaggio che indica il campo.
 
 #### Scenario: Campo obbligatorio mancante

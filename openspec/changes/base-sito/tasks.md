@@ -1,7 +1,7 @@
 ## 1. Dati del sito
 
 - [ ] 1.1 Creare `src/data/site.yaml` con chiave radice `site:`, flag `bozza: true` e tutte le sezioni della spec `dati-sito` (sito, evento, organizzatori Gorgo Lab e Visioni d'Arte ETS, contatti, seo, navigazione), con valori mock marcati `# MOCK` e commenti che spiegano ogni sezione
-- [ ] 1.2 Creare `src/content.config.ts` con la collection `site` (loader `file()`, schema `astro/zod`: regex/refine per data `AAAA-MM-GG` esistente e orari `HH:MM`, `email()`, `url()`, percorsi di navigazione che iniziano e finiscono con `/`)
+- [ ] 1.2 Creare `src/content.config.ts` con la collection `site` (loader `file()`, schema `astro/zod` (zod 4): regex/refine per data `AAAA-MM-GG` esistente e orari `HH:MM`, `z.email()`, `z.url({ protocol: /^https?$/ })` per tutti gli URL, percorsi di navigazione che iniziano e finiscono con `/`)
 - [ ] 1.3 Creare `src/lib/site.ts` con `getSite()` tipizzato che lancia un errore esplicito se l'entry `site` manca
 - [ ] 1.4 Creare `src/lib/format.ts` con la formattazione italiana estesa della data in UTC e dell'intervallo orario
 
@@ -20,14 +20,15 @@
 - [ ] 4.1 Aggiungere `site: process.env.SITE_URL || undefined` in `astro.config.mjs`
 - [ ] 4.2 Creare `src/components/DraftNotice.astro` (avviso "Informazioni provvisorie")
 - [ ] 4.3 Creare `src/components/SiteHeader.astro` con nome del sito e navigazione dai dati, `aria-current="page"` sulla voce corrente (slash finale normalizzato)
-- [ ] 4.4 Creare `src/components/SiteFooter.astro` con organizzatori e contatti; link esterni con indicazione per screen reader
-- [ ] 4.5 Creare `src/layouts/BaseLayout.astro`: `lang`, title "<pagina> · <sito>", description, Open Graph, canonical/`og:url`/`og:image` solo con `Astro.site`, `noindex` e avviso con `bozza: true`, skip link, header/main/footer, import degli stili globali
+- [ ] 4.4 Creare `src/components/SiteFooter.astro` con organizzatori e contatti (link `tel:` con il numero privo di spazi, `mailto:` per l'email); link esterni con indicazione per screen reader
+- [ ] 4.5 Creare `src/layouts/BaseLayout.astro`: `lang`, title "<pagina> · <sito>", description, Open Graph, canonical/`og:url`/`og:image` solo con `Astro.site`, `noindex` e avviso con `bozza: true`, skip link, header/main/footer, import degli stili globali, favicon esistenti (`/favicon.svg`, `/favicon.ico`) e `<meta name="viewport" content="width=device-width, initial-scale=1">`
 - [ ] 4.6 Creare `src/components/EventInfo.astro` con il riquadro dell'evento (`<time datetime>`, orario, luogo, età, costo, prenotazione con link facoltativo)
 
 ## 5. Route
 
 - [ ] 5.1 Riscrivere `src/pages/index.astro`: layout con dati di `home`, `EventInfo` e corpo Markdown renderizzato
 - [ ] 5.2 Creare `src/pages/[slug].astro` con `getStaticPaths()` su tutte le pagine tranne `home`
+- [ ] 5.3 In `getStaticPaths()` di `[slug].astro`, far fallire la build se una voce di `navigazione` punta a un percorso che non corrisponde a `/` né a una pagina esistente
 
 ## 6. Documentazione
 

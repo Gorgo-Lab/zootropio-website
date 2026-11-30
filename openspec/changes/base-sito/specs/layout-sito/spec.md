@@ -12,11 +12,16 @@ header con nome del sito e navigazione, `<main>` con il contenuto, footer con or
 
 ### Requirement: Navigazione
 La navigazione SHALL essere generata dalle voci del file dati, nell'ordine indicato. La voce
-della pagina corrente MUST avere `aria-current="page"`.
+della pagina corrente MUST avere `aria-current="page"`. Una voce che punta a un percorso
+inesistente MUST far fallire la build.
 
 #### Scenario: Pagina corrente evidenziata
 - **WHEN** si apre `/storia/`
 - **THEN** solo la voce con percorso `/storia/` ha `aria-current="page"`
+
+#### Scenario: Voce di menu orfana
+- **WHEN** `navigazione` contiene il percorso `/galleria/` e non esiste `galleria.md`
+- **THEN** `npm run build` fallisce indicando il percorso
 
 ### Requirement: Metadati SEO e Open Graph
 Ogni pagina SHALL includere `<title>`, meta description, `og:title`, `og:description`,
@@ -55,7 +60,9 @@ ipertestuali verso siti esterni sono ammessi.
 
 ### Requirement: Accessibilità di base
 Il sito SHALL avere contrasto testo/sfondo almeno AA, focus visibile su tutti gli elementi
-interattivi, e i link esterni MUST essere riconoscibili come tali per gli screen reader.
+interattivi, e i link esterni generati dai componenti (header, footer, riquadro evento) MUST
+essere riconoscibili come tali per gli screen reader. I link scritti nel Markdown sono esclusi
+(richiederebbero un plugin di rendering).
 
 #### Scenario: Navigazione da tastiera
 - **WHEN** si naviga la pagina con il tasto Tab

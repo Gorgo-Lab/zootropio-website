@@ -45,6 +45,10 @@ formattazione in italiano esteso avviene in `src/lib/format.ts` con
 `new Date(data + 'T00:00:00Z')`, deterministica su qualsiasi macchina di build. Anche la
 validazione (regex più verifica che la data esista) avviene nello schema con `refine`.
 
+Astro 7 include zod 4: si usano `z.email()` e `z.url({ protocol: /^https?$/ })` (le forme
+`z.string().email()`/`.url()` sono deprecate). Restringere il protocollo evita che un
+`javascript:` finisca in un `href`.
+
 ### 3. Pagine: collection `pages` con `glob()` e route esplicite
 La collection `pages` usa `glob({ pattern: '*.md', base: 'src/content/pages' })`, con schema
 `{ title: string, description: string }`. Le route sono esplicite:
@@ -57,7 +61,9 @@ duplicato `/home/`.
 ### 4. Navigazione dal file dati, non dalle pagine
 Le voci di menu (etichetta + percorso) stanno in `site.yaml` (`navigazione`), non nel
 frontmatter: l'etichetta del menu è spesso più corta del titolo e l'ordine si governa in un
-punto solo. Lo schema verifica che i percorsi inizino e finiscano con `/`. La voce corrente si
+punto solo. Lo schema verifica che i percorsi inizino e finiscano con `/`; `getStaticPaths()` di
+`[slug].astro` verifica che ogni percorso corrisponda a `/` o a una pagina esistente, così un
+file rinominato non lascia link rotti nel menu. La voce corrente si
 determina confrontando `Astro.url.pathname` con il percorso, normalizzando lo slash finale.
 
 ### 5. URL base da variabile d'ambiente
