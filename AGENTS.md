@@ -38,7 +38,7 @@ public/                   file statici serviti così come sono (favicon, immagin
 src/data/site.yaml        TUTTI i dati del sito: evento, organizzatori, contatti, SEO, menu, flag `bozza`
 src/content/pages/*.md    testo delle pagine, un file per pagina (frontmatter: title, description)
 src/content.config.ts     collection `site` e `pages` con gli schemi di validazione
-src/lib/                  helper: getSite() (dati tipizzati), formattazione date/orari
+src/lib/                  helper: getSite() (dati tipizzati), formattazione date/orari, plugin strip-comments
 src/layouts/BaseLayout.astro  layout unico: head SEO/OG, avviso bozza, header, main, footer
 src/components/           SiteHeader, SiteFooter, EventInfo, DraftNotice, ExternalLink
 src/styles/tokens.css     design token (colori, font, spaziature…): unico punto della grafica
@@ -57,6 +57,10 @@ openspec/                 specifiche (specs/) e change in corso/archiviate (chan
 - Testi: i file in `src/content/pages/`. Una nuova pagina `nome.md` diventa `/nome/`; per
   metterla nel menu aggiungere la voce in `navigazione` (una voce senza pagina fa fallire la
   build).
+- Note interne nei testi: `<!-- DA VERIFICARE: motivo -->` accanto alle affermazioni da
+  confermare. I commenti HTML del Markdown vengono tolti dall'output da
+  `src/lib/strip-comments.mjs` (plugin del processore Markdown Sätteri, in
+  `astro.config.mjs`). Elenco dei punti aperti: `grep -rn "DA VERIFICARE" src/content`.
 - URL pubblico: variabile d'ambiente `SITE_URL` al momento della build (abilita canonical e
   Open Graph assoluti). Non va nel file dati.
 

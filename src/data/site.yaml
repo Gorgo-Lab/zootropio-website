@@ -32,18 +32,18 @@ site:
 
   organizzatori:
     - nome: Gorgo Lab
-      descrizione: Makerspace dove è stato progettato e costruito lo zootropio. # MOCK
+      descrizione: Il makerspace dove lo zootropio è stato progettato e costruito. # MOCK
       url: https://www.gorgolab.it
     - nome: Visioni d'Arte ETS
-      descrizione: Associazione che promuove l'animazione e le arti visive. # MOCK
+      descrizione: Associazione che promuove arti, mestieri e cinema e la bellezza del fare con le mani.
       url: https://www.resanimatastudio.com/visioni-d-arte-ets
 
   contatti:
     email: info@example.org # MOCK
     telefono: "+39 000 000 0000" # MOCK - facoltativo, tra virgolette
     social: # facoltativo
-      - etichetta: Instagram # MOCK
-        url: https://www.instagram.com/ # MOCK
+      - etichetta: Instagram Visioni d'Arte
+        url: https://www.instagram.com/visionidarte.ets/
 
   # Titolo e descrizione di ogni pagina sono nel frontmatter dei file Markdown;
   # qui solo l'immagine di anteprima per i social.

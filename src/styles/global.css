@@ -102,3 +102,40 @@ a:hover {
   white-space: nowrap;
   border: 0;
 }
+
+/* Contenuto delle pagine Markdown (dentro <main>) */
+
+main {
+  padding-block: var(--space-lg);
+}
+
+main h2 {
+  margin-top: var(--space-xl);
+}
+
+main h3 {
+  margin-top: var(--space-lg);
+}
+
+main ul,
+main ol {
+  padding-inline-start: var(--space-lg);
+}
+
+main li + li {
+  margin-top: var(--space-2xs);
+}
+
+main blockquote {
+  margin: var(--space-lg) 0;
+  padding: var(--space-xs) var(--space-md);
+  border-inline-start: var(--focus-width) solid var(--color-primary);
+  background: var(--color-surface);
+  color: var(--color-text-muted);
+}
+
+main hr {
+  margin-block: var(--space-xl);
+  border: 0;
+  border-top: var(--border-width) solid var(--color-border);
+}
