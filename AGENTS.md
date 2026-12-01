@@ -1,8 +1,8 @@
 # AGENTS.md — zootropio-website
 
-Sito statico Astro dello "Zootropio di Natale" (Gorgo Lab + Visioni d'Arte ETS), rivolto ai
-genitori dei bambini del workshop del 19 dicembre. Contesto completo, stack e vincoli in
-`openspec/config.yaml` (campo `context`).
+Sito statico Astro dello "Zootropio di Natale" (Martelab Gorgonzola + Visioni d'Arte ETS),
+rivolto ai genitori dei bambini del laboratorio (19 dicembre 2026 e 9 gennaio 2027).
+Contesto completo, stack e vincoli in `openspec/config.yaml` (campo `context`).
 
 ## Ambiente
 

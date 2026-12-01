@@ -9,6 +9,10 @@ interface Props {
 
 const { site } = Astro.props;
 const { contatti } = site;
+const enti = [
+  { titolo: 'In collaborazione con', lista: site.partner },
+  { titolo: 'Con il contributo di', lista: site.contributo },
+];
 ---
 
 <footer class="site-footer">
@@ -19,12 +23,28 @@ const { contatti } = site;
         {
           site.organizzatori.map((org) => (
             <li>
-              <ExternalLink href={org.url}>{org.nome}</ExternalLink>
+              {org.url ? <ExternalLink href={org.url}>{org.nome}</ExternalLink> : org.nome}
               <span class="site-footer__muted"> — {org.descrizione}</span>
             </li>
           ))
         }
       </ul>
+      {
+        enti.map(
+          (gruppo) =>
+            gruppo.lista.length > 0 && (
+              <p class="site-footer__enti">
+                {gruppo.titolo}{' '}
+                {gruppo.lista.map((e, i) => (
+                  <>
+                    {i > 0 && ', '}
+                    {e.url ? <ExternalLink href={e.url}>{e.nome}</ExternalLink> : e.nome}
+                  </>
+                ))}
+              </p>
+            ),
+        )
+      }
     </section>
     <section aria-labelledby="footer-contatti">
       <h2 id="footer-contatti" class="site-footer__title">Contatti</h2>
@@ -76,6 +96,10 @@ const { contatti } = site;
 
   .site-footer__list li + li {
     margin-top: var(--space-2xs);
+  }
+
+  .site-footer__enti {
+    margin: var(--space-sm) 0 0;
   }
 
   .site-footer__muted {

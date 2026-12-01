@@ -14,7 +14,9 @@ esterne e MUST terminare con codice diverso da zero, elencando i problemi, se:
   `srcset`, `poster`, tranne `<link rel="canonical">`;
 - `SITE_URL` è impostata e una pagina non ha il canonical con quell'origine, oppure non è
   impostata e una pagina ha il canonical;
-- il `noindex` di una pagina non corrisponde al flag `bozza` di `src/data/site.yaml`.
+- il `noindex` di una pagina non corrisponde al flag `bozza` di `src/data/site.yaml`;
+- una data di `evento.sessioni` in `src/data/site.yaml` non compare in `index.html` come
+  `<time datetime="AAAA-MM-GG">`.
 
 #### Scenario: Build corretta
 - **WHEN** si esegue `npm run build && npm run test:dist` sul codice corrente
@@ -27,6 +29,11 @@ esterne e MUST terminare con codice diverso da zero, elencando i problemi, se:
 #### Scenario: Risorsa esterna
 - **WHEN** una pagina contiene `<img src="https://esempio.org/a.png">`
 - **THEN** `npm run test:dist` fallisce indicando il file e l'URL
+
+#### Scenario: Sessione mancante in home
+- **WHEN** `src/data/site.yaml` ha una sessione del 2027-01-09 e `index.html` non contiene
+  `datetime="2027-01-09"`
+- **THEN** `npm run test:dist` fallisce indicando la sessione mancante
 
 ### Requirement: Integrazione continua
 Ogni pull request e ogni push verso `develop` o `main` SHALL eseguire su GitHub Actions, con

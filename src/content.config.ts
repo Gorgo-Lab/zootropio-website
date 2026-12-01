@@ -15,6 +15,40 @@ const dataIso = z
 
 const orario = z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/, 'deve essere nel formato HH:MM');
 
+const turno = z.object({ inizio: orario, fine: orario });
+
+const sessione = z
+  .object({
+    data: dataIso,
+    turni: z.array(turno).min(1).optional(),
+    orario: z.string().min(1).optional(),
+    luogo: z.object({ nome: z.string().min(1), indirizzo: z.string().min(1).optional() }),
+  })
+  .superRefine((s, ctx) => {
+    if ((s.turni === undefined) === (s.orario === undefined)) {
+      ctx.addIssue({
+        code: 'custom',
+        message: 'indicare "turni" oppure "orario" (esattamente uno dei due)',
+      });
+      return;
+    }
+    s.turni?.forEach((t, i) => {
+      const precedente = s.turni?.[i - 1];
+      if (t.fine <= t.inizio) {
+        ctx.addIssue({ code: 'custom', path: ['turni', i], message: '"fine" deve essere dopo "inizio"' });
+      } else if (precedente && t.inizio < precedente.fine) {
+        ctx.addIssue({
+          code: 'custom',
+          path: ['turni', i],
+          message: 'i turni devono essere in ordine e non sovrapposti',
+        });
+      }
+    });
+  });
+
+/** Ente citato nel sito (partner, contributo): URL facoltativo. */
+const ente = z.object({ nome: z.string().min(1), url: httpUrl.optional() });
+
 const percorso = z
   .string()
   .regex(/^\/([a-z0-9-]+\/)*$/, 'deve iniziare e finire con "/" (es. /storia/)');
@@ -30,18 +64,31 @@ const site = defineCollection({
     }),
     evento: z.object({
       titolo: z.string().min(1),
-      data: dataIso,
-      ora_inizio: orario,
-      ora_fine: orario,
-      luogo: z.object({ nome: z.string().min(1), indirizzo: z.string().min(1) }),
+      sessioni: z
+        .array(sessione)
+        .min(1)
+        .superRefine((lista, ctx) => {
+          lista.forEach((s, i) => {
+            const precedente = lista[i - 1];
+            if (precedente && s.data <= precedente.data) {
+              ctx.addIssue({
+                code: 'custom',
+                path: [i, 'data'],
+                message: 'le sessioni devono essere in ordine di data crescente, senza date ripetute',
+              });
+            }
+          });
+        }),
       eta: z.string().min(1),
       costo: z.string().min(1),
       prenotazione: z.object({ testo: z.string().min(1), url: httpUrl.optional() }),
       note: z.string().min(1).optional(),
     }),
     organizzatori: z
-      .array(z.object({ nome: z.string().min(1), descrizione: z.string().min(1), url: httpUrl }))
+      .array(z.object({ nome: z.string().min(1), descrizione: z.string().min(1), url: httpUrl.optional() }))
       .min(1),
+    partner: z.array(ente).default([]),
+    contributo: z.array(ente).default([]),
     contatti: z.object({
       email: z.email({ error: 'deve essere un indirizzo email valido' }),
       telefono: z.string().regex(/^\+?[\d\s]{6,}$/, 'solo cifre, spazi e + iniziale').optional(),

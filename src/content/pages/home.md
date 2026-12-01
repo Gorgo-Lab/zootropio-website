@@ -1,6 +1,6 @@
 ---
-title: Il workshop
-description: Un workshop di Natale per bambini per disegnare un'animazione e vederla prendere vita in un grande zootropio.
+title: Il laboratorio
+description: Un laboratorio creativo di animazione per bambini, a Natale, per disegnare un'animazione e vederla prendere vita in un grande zootropio.
 ---
 
 Uno zootropio è un cilindro che gira: guardando attraverso le sue fessure, una serie di
@@ -10,14 +10,16 @@ dei bambini.
 
 ## Cosa faranno i bambini
 
-Ogni bambino disegna una piccola animazione su una striscia di carta: un fiocco di neve che
-cade, una renna che salta, una stella che si accende. Poi la inserisce nello zootropio, lo
-fa girare e la vede muoversi. <!-- DA VERIFICARE: strisce di carta oppure figure 3D? -->
+È un laboratorio creativo di animazione per scoprire due antenati del cinema, lo
+**zootropio** e il **mutoscopio**, e creare piccole animazioni personalizzate. I bambini
+potranno colorarle, comporle in collage oppure inventarle da zero: una renna che corre, un
+fiocco di neve che cade, una stella che si accende. Poi le inseriscono nello zootropio, lo
+fanno girare e le vedono muoversi.
 
 Non serve saper disegnare bene: bastano pochi disegni semplici, uno diverso dall'altro, e il
 movimento lo crea lo zootropio.
 
-## Come si svolge il workshop
+## Come si svolge il laboratorio
 
 1. **Accoglienza**: scopriamo insieme lo zootropio e come funziona.
 2. **Idee e disegno**: ogni bambino sceglie cosa animare e disegna la sua sequenza, con
@@ -36,15 +38,16 @@ movimento lo crea lo zootropio.
 
 ## Domande frequenti
 
-### Devo restare durante il workshop?
+### Devo restare durante il laboratorio?
 
 Le informazioni su età e partecipazione dei genitori sono riassunte nel riquadro qui sopra.
 Se avete dubbi, scriveteci: trovate i contatti in fondo alla pagina.
 
 ### Mio figlio è timido o non ama disegnare: può partecipare?
 
-Certo. Si lavora in piccoli gruppi e ognuno sceglie il proprio ritmo: anche pochi tratti
-diventano un'animazione. <!-- DA VERIFICARE: dimensione dei gruppi -->
+Certo. Non serve inventare tutto da zero: si può anche colorare un'animazione o comporla
+in collage. Si lavora in piccoli gruppi e ognuno sceglie il proprio ritmo.
+<!-- DA VERIFICARE: animazioni da colorare già predisposte? dimensione dei gruppi --> <!-- DA VERIFICARE: dimensione dei gruppi -->
 
 ### Cosa portano a casa i bambini?
 
@@ -53,6 +56,6 @@ spieghiamo come costruire. <!-- DA VERIFICARE: cosa resta ai bambini -->
 
 ### Si possono fare foto?
 
-Sì, per uso personale. Durante il workshop potremmo scattare anche noi qualche foto del
+Sì, per uso personale. Durante il laboratorio potremmo scattare anche noi qualche foto del
 laboratorio: se preferite che vostro figlio non compaia, ditecelo all'arrivo.
 <!-- DA VERIFICARE: policy foto e liberatorie -->
