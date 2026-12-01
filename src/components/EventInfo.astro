@@ -1,4 +1,6 @@
 ---
+// Riquadro dell'evento: una scheda di carta per sessione (data, orario, luogo) e una scheda con
+// età, costo e prenotazione. Tutti i dati vengono da src/data/site.yaml.
 import ExternalLink from './ExternalLink.astro';
 import { formatDataEstesa, formatTurni } from '../lib/format';
 import type { SiteData } from '../lib/site';
@@ -8,81 +10,134 @@ interface Props {
 }
 
 const { evento } = Astro.props.site;
+
+// Icone decorative al tratto (24×24).
+const icone = {
+  data: 'M4 6h16v14H4zM4 10h16M8 3v5M16 3v5',
+  orario: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v5l3 2',
+  luogo: 'M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11zM12 7.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z',
+};
 ---
 
-<section class="event-info" aria-labelledby="event-info-title">
-  <h2 id="event-info-title" class="event-info__title">{evento.titolo}</h2>
+<section class="event-info wide" aria-labelledby="event-info-title">
+  <h2 id="event-info-title">Quando e dove</h2>
   <ul class="event-info__sessioni" aria-label="Date, orari e luoghi">
     {
       evento.sessioni.map((s) => (
-        <li class="event-info__sessione">
-          <time class="event-info__data" datetime={s.data}>
-            {formatDataEstesa(s.data)}
-          </time>
-          <span>{s.turni ? formatTurni(s.turni) : s.orario}</span>
-          <span>
-            {s.luogo.nome}
-            {s.luogo.indirizzo && `, ${s.luogo.indirizzo}`}
-          </span>
+        <li class="event-info__scheda">
+          <p class="event-info__riga event-info__data">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d={icone.data} />
+            </svg>
+            <time datetime={s.data}>{formatDataEstesa(s.data)}</time>
+          </p>
+          <p class="event-info__riga">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d={icone.orario} />
+            </svg>
+            <span>{s.turni ? formatTurni(s.turni) : s.orario}</span>
+          </p>
+          <p class="event-info__riga">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d={icone.luogo} />
+            </svg>
+            <span>
+              {s.luogo.nome}
+              {s.luogo.indirizzo && `, ${s.luogo.indirizzo}`}
+            </span>
+          </p>
         </li>
       ))
     }
   </ul>
-  <dl class="event-info__list">
-    <div>
-      <dt>Per chi</dt>
-      <dd>Bambini {evento.eta}</dd>
-    </div>
-    <div>
-      <dt>Costo</dt>
-      <dd>{evento.costo}</dd>
-    </div>
-    <div>
-      <dt>Prenotazione</dt>
-      <dd>
-        {
-          evento.prenotazione.url ? (
-            <ExternalLink href={evento.prenotazione.url}>{evento.prenotazione.testo}</ExternalLink>
-          ) : (
-            evento.prenotazione.testo
-          )
-        }
-      </dd>
-    </div>
-  </dl>
-  {evento.note && <p class="event-info__note">{evento.note}</p>}
+  <div class="event-info__scheda event-info__dettagli">
+    <dl class="event-info__list">
+      <div>
+        <dt>Per chi</dt>
+        <dd>Bambini {evento.eta}</dd>
+      </div>
+      <div>
+        <dt>Costo</dt>
+        <dd>{evento.costo}</dd>
+      </div>
+      <div>
+        <dt>Prenotazione</dt>
+        <dd>
+          {
+            evento.prenotazione.url ? (
+              <ExternalLink href={evento.prenotazione.url}>{evento.prenotazione.testo}</ExternalLink>
+            ) : (
+              evento.prenotazione.testo
+            )
+          }
+        </dd>
+      </div>
+    </dl>
+    {evento.note && <p class="event-info__note">{evento.note}</p>}
+  </div>
 </section>
 
 <style>
   .event-info {
-    margin-block: var(--space-lg);
-    padding: var(--space-lg);
-    border: var(--border-width) solid var(--color-border);
-    border-radius: var(--radius-md);
-    background: var(--color-surface);
+    margin-block: var(--space-xl);
   }
 
-  .event-info__title {
+  .event-info h2 {
     margin-top: 0;
-    color: var(--color-primary);
   }
 
   .event-info__sessioni {
     display: grid;
-    gap: var(--space-md);
-    margin: 0 0 var(--space-lg);
+    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+    gap: var(--space-lg);
+    margin: var(--space-md) 0 var(--space-lg);
     padding: 0;
     list-style: none;
   }
 
-  .event-info__sessione {
-    display: grid;
-    padding-inline-start: var(--space-sm);
-    border-inline-start: var(--focus-width) solid var(--color-accent);
+  /* Scheda di carta: superficie chiara, ombra leggera, inclinazione alternata */
+  .event-info__scheda {
+    padding: var(--space-lg);
+    background: var(--color-surface);
+    border-radius: var(--radius-sm);
+    box-shadow: var(--shadow-paper);
+    transform: rotate(calc(var(--label-tilt) * -0.4));
+  }
+
+  .event-info__scheda:nth-child(even) {
+    transform: rotate(calc(var(--label-tilt) * 0.4));
+  }
+
+  .event-info__riga {
+    display: flex;
+    gap: var(--space-sm);
+    align-items: center;
+    margin: 0;
+  }
+
+  .event-info__riga + .event-info__riga {
+    margin-top: var(--space-xs);
+  }
+
+  .event-info__riga svg {
+    flex: none;
+    width: 1.5rem;
+    height: 1.5rem;
+    fill: none;
+    stroke: var(--color-primary);
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
   }
 
   .event-info__data {
-    font-weight: var(--font-weight-bold);
+    font-family: var(--font-heading);
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-heading);
+  }
+
+  .event-info__dettagli {
+    transform: none;
   }
 
   .event-info__list {
@@ -100,6 +155,7 @@ const { evento } = Astro.props.site;
   }
 
   .event-info__list dt {
+    color: var(--color-accent);
     font-weight: var(--font-weight-bold);
   }
 

@@ -9,6 +9,7 @@ const PAGINE_ATTESE = [
   'come-lo-abbiamo-costruito/index.html',
   'storia/index.html',
   'chi-siamo/index.html',
+  '404.html',
 ];
 
 const problemi = [];
@@ -99,6 +100,13 @@ for (const file of files) {
         if (ESTERNO.test(url)) problemi.push(`${nome}: risorsa esterna <${tag} ${nomeAttr}> ${url}`);
       }
     }
+  }
+
+  // La pagina 404 non va mai indicizzata: niente canonical e sempre noindex.
+  if (nome === '404.html') {
+    if (canonical) problemi.push(`${nome}: non deve avere il canonical`);
+    if (!noindex) problemi.push(`${nome}: deve avere il noindex`);
+    continue;
   }
 
   if (siteUrl) {

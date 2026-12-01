@@ -1,0 +1,79 @@
+---
+// Apertura della home, come la locandina: titolo su etichetta rossa, sottotitolo su etichetta
+// verde e lo zootropio protagonista (sotto su smartphone, accanto da 48rem in su).
+import Zootropio from './Zootropio.astro';
+import type { SiteData } from '../lib/site';
+
+interface Props {
+  site: SiteData;
+}
+
+const { site } = Astro.props;
+---
+
+<section class="hero wide" aria-labelledby="hero-titolo">
+  <h1 id="hero-titolo" class="hero__titolo">{site.sito.nome}</h1>
+  <div class="hero__testo">
+    <p class="hero__sottotitolo label-torn label-torn--green">{site.evento.titolo}</p>
+    <p class="hero__descrizione">{site.sito.descrizione}</p>
+  </div>
+  <div class="hero__zootropio">
+    <Zootropio />
+  </div>
+</section>
+
+<style>
+  /* Smartphone: titolo, zootropio, testo. Da 48rem: titolo e testo a sinistra, zootropio a destra. */
+  .hero {
+    display: grid;
+    grid-template-areas: 'titolo' 'zootropio' 'testo';
+    gap: var(--space-md);
+    align-items: center;
+    margin-block: var(--space-md) var(--space-xl);
+  }
+
+  @media (min-width: 48rem) {
+    .hero {
+      grid-template-columns: 5fr 7fr;
+      grid-template-areas: 'titolo zootropio' 'testo zootropio';
+      column-gap: var(--space-xl);
+      row-gap: var(--space-md);
+    }
+
+    .hero__titolo {
+      align-self: end;
+    }
+
+    .hero__testo {
+      align-self: start;
+    }
+  }
+
+  .hero__titolo {
+    grid-area: titolo;
+    justify-self: start;
+    margin: 0;
+    font-size: var(--font-size-hero);
+  }
+
+  .hero__zootropio {
+    grid-area: zootropio;
+  }
+
+  .hero__testo {
+    grid-area: testo;
+  }
+
+  .hero__sottotitolo {
+    margin: 0 0 var(--space-lg);
+    font-family: var(--font-heading);
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-heading);
+  }
+
+  .hero__descrizione {
+    max-width: 30rem;
+    margin: 0;
+    font-size: var(--font-size-lg);
+  }
+</style>

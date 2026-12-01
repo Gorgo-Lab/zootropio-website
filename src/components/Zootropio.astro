@@ -1,159 +1,362 @@
 ---
 /*
- * Illustrazione decorativa di uno zootropio che gira: solo SVG e CSS, nessun JavaScript.
- * - Il tamburo "gira" facendo scorrere le pareti tra le fessure di esattamente un passo,
- *   in loop: l'occhio lo legge come rotazione.
- * - Dietro le fessure una stella salta a scatti, come i fotogrammi di una striscia animata.
- * Con prefers-reduced-motion: reduce resta ferma; negli altri casi la casella "Ferma
- * l'animazione" la mette in pausa (WCAG 2.2.2), sempre senza JavaScript.
- * Grafica provvisoria (sarà sostituita).
+ * Zootropio protagonista della home, ispirato alla locandina: solo SVG e CSS, nessun JavaScript.
+ * - Parete frontale nera: le fessure scorrono verso destra di un passo in loop (rotazione).
+ * - Parete interna posteriore: la striscia con i fotogrammi della renna scorre verso sinistra.
+ * - Oblò sulla parete frontale: la renna corre a scatti su 4 pose (ciò che vedono i bambini).
+ * - Stella cometa che brilla e freccia "a gesso" del verso di rotazione.
+ * Con prefers-reduced-motion: reduce è ferma; la casella "Ferma l'animazione" la mette in pausa
+ * (WCAG 2.2.2). Disegno originale e decorativo (aria-hidden).
  */
-const PASSO = 24; // distanza tra due fessure (unità del viewBox)
+const PASSO = 40; // distanza tra due fessure
 const FESSURA = 12; // larghezza di una fessura
-// Pareti tra le fessure: coprono il tamburo (x 30–210) più un passo, per il loop.
-const pareti = Array.from({ length: 10 }, (_, i) => 30 - PASSO + i * PASSO + FESSURA);
+const FOTOGRAMMA = 90; // larghezza di un fotogramma della striscia interna
+const fessure = Array.from({ length: 15 }, (_, i) => 70 - PASSO + i * PASSO);
+const fotogrammi = Array.from({ length: 8 }, (_, i) => ({ x: 70 + i * FOTOGRAMMA, posa: (i % 4) + 1 }));
+const pose = [1, 2, 3, 4];
 ---
 
 <div class="zootropio-box">
-<svg
-  class="zootropio"
-  viewBox="0 0 240 200"
-  aria-hidden="true"
-  focusable="false"
-  xmlns="http://www.w3.org/2000/svg"
-  style={`--zootropio-passo: ${PASSO}px`}
->
-  <defs>
-    <clipPath id="zootropio-tamburo">
-      <rect x="30" y="40" width="180" height="100"></rect>
-    </clipPath>
-    <linearGradient id="zootropio-ombra">
-      <stop offset="0" stop-opacity="0.45"></stop>
-      <stop offset="0.3" stop-opacity="0"></stop>
-      <stop offset="0.7" stop-opacity="0"></stop>
-      <stop offset="1" stop-opacity="0.45"></stop>
-    </linearGradient>
-  </defs>
+  <svg
+    class="zootropio"
+    viewBox="0 0 640 440"
+    aria-hidden="true"
+    focusable="false"
+    xmlns="http://www.w3.org/2000/svg"
+    style={`--zt-passo: ${PASSO}px; --zt-fotogramma: ${-FOTOGRAMMA}px`}
+  >
+    <defs>
+      <!-- Renna al tratto: corpo comune, zampe e sciarpa diverse per ciascuna delle 4 pose -->
+      <g id="zt-corpo">
+        <path class="zt-tratto zt-pelo" d="M24 36C24 28 34 26 46 27C58 26 68 27 72 32C75 37 71 45 62 45C52 47 36 47 29 44C25 42 24 39 24 36Z"></path>
+        <path class="zt-tratto" d="M68 33L75 19M24 34L17 29M78 15L72 12"></path>
+        <path class="zt-tratto zt-pelo" d="M74 20C76 13 84 12 89 16C92 18 92 21 88 22L80 23Z"></path>
+        <path class="zt-tratto" d="M79 14L76 5M77 9L71 6M83 13L86 4M85 8L91 6"></path>
+        <circle class="zt-occhio" cx="84" cy="17" r="1.4"></circle>
+        <path class="zt-sciarpa" d="M68 27C72 31 78 30 80 26L80 30C76 35 70 34 67 31Z"></path>
+      </g>
+      <g id="zt-posa-1">
+        <use href="#zt-corpo"></use>
+        <path class="zt-tratto" d="M64 44L70 54L64 60M60 45L62 56L56 60M34 44L30 55L36 60M30 44L24 54L28 60"></path>
+        <path class="zt-coda-sciarpa" d="M69 29C62 26 56 29 49 25"></path>
+      </g>
+      <g id="zt-posa-2">
+        <use href="#zt-corpo" y="-4"></use>
+        <path class="zt-tratto" d="M64 40L76 48L84 46M60 41L72 50L80 50M34 40L22 50L14 52M30 40L18 46L10 46"></path>
+        <path class="zt-coda-sciarpa" d="M69 25C61 25 55 20 48 22"></path>
+      </g>
+      <g id="zt-posa-3">
+        <use href="#zt-corpo" y="-1"></use>
+        <path class="zt-tratto" d="M64 43L68 55L72 61M60 44L60 56L62 61M34 43L26 49L18 49M30 43L24 51L16 53"></path>
+        <path class="zt-coda-sciarpa" d="M69 28C62 30 55 27 49 29"></path>
+      </g>
+      <g id="zt-posa-4">
+        <use href="#zt-corpo" y="-2"></use>
+        <path class="zt-tratto" d="M64 42L74 48L78 54M60 43L68 50L70 56M34 42L36 54L32 60M30 42L30 54L26 60"></path>
+        <path class="zt-coda-sciarpa" d="M69 27C62 23 57 25 50 21"></path>
+      </g>
 
-  <!-- Piedistallo -->
-  <ellipse class="zootropio__base" cx="120" cy="184" rx="62" ry="9"></ellipse>
-  <rect class="zootropio__base" x="113" y="146" width="14" height="38"></rect>
+      <!-- Forme del tamburo (ellissi rx 250, ry 70) -->
+      <clipPath id="zt-clip-interno">
+        <path d="M70 130A250 70 0 0 1 570 130L570 240A250 70 0 0 0 70 240Z"></path>
+      </clipPath>
+      <clipPath id="zt-clip-fessure">
+        <path d="M70 140A250 70 0 0 0 570 140L570 200A250 70 0 0 1 70 200Z"></path>
+      </clipPath>
+      <linearGradient id="zt-ombra">
+        <stop class="zt-buio" offset="0" stop-opacity="0.55"></stop>
+        <stop class="zt-buio" offset="0.25" stop-opacity="0"></stop>
+        <stop class="zt-luce" offset="0.4" stop-opacity="0.12"></stop>
+        <stop class="zt-buio" offset="0.75" stop-opacity="0"></stop>
+        <stop class="zt-buio" offset="1" stop-opacity="0.55"></stop>
+      </linearGradient>
+    </defs>
 
-  <!-- Fondo del tamburo -->
-  <ellipse class="zootropio__bordo" cx="120" cy="140" rx="90" ry="13"></ellipse>
-  <rect class="zootropio__corpo" x="30" y="40" width="180" height="100"></rect>
+    <!-- Base, ombra e perno inferiore -->
+    <ellipse class="zt-ombra-terra" cx="320" cy="412" rx="210" ry="22"></ellipse>
+    <rect class="zt-legno-scuro" x="304" y="360" width="32" height="44"></rect>
+    <ellipse class="zt-legno" cx="320" cy="404" rx="120" ry="20"></ellipse>
 
-  <!-- Interno visibile dalle fessure, con la figura animata -->
-  <rect class="zootropio__interno" x="30" y="52" width="180" height="50"></rect>
-  <g class="zootropio__salto">
-    <path
-      class="zootropio__stella"
-      d="M120 62 l6 12.2 13.4 1.9 -9.7 9.5 2.3 13.3 -12 -6.3 -12 6.3 2.3 -13.3 -9.7 -9.5 13.4 -1.9z"
-    ></path>
-  </g>
-
-  <!-- Pareti tra le fessure, che scorrono -->
-  <g clip-path="url(#zootropio-tamburo)">
-    <g class="zootropio__pareti">
-      {pareti.map((x) => <rect x={x} y="52" width={PASSO - FESSURA} height="50" />)}
+    <!-- Fondo interno, parete interna con la striscia che scorre, perno -->
+    <ellipse class="zt-legno" cx="320" cy="240" rx="250" ry="70"></ellipse>
+    <g clip-path="url(#zt-clip-interno)">
+      <rect class="zt-carta" x="60" y="50" width="520" height="200"></rect>
+      <g class="zt-striscia">
+        {
+          fotogrammi.map((f) => (
+            <>
+              <use href={`#zt-posa-${f.posa}`} transform={`translate(${f.x + 4} 96) scale(0.82)`} />
+              <path class="zt-divisore" d={`M${f.x + FOTOGRAMMA} 88V160`} />
+            </>
+          ))
+        }
+      </g>
+      <rect x="60" y="50" width="520" height="200" fill="url(#zt-ombra)"></rect>
     </g>
-  </g>
+    <rect class="zt-legno" x="311" y="150" width="18" height="90" rx="4"></rect>
+    <ellipse class="zt-legno-scuro" cx="320" cy="150" rx="9" ry="4"></ellipse>
 
-  <!-- Striscia decorativa, profondità e bordo superiore -->
-  <rect class="zootropio__fascia" x="30" y="114" width="180" height="6"></rect>
-  <rect x="30" y="40" width="180" height="100" fill="url(#zootropio-ombra)"></rect>
-  <ellipse class="zootropio__bordo" cx="120" cy="40" rx="90" ry="13"></ellipse>
-  <ellipse class="zootropio__interno" cx="120" cy="40" rx="82" ry="9"></ellipse>
-</svg>
-<label class="zootropio-pausa">
-  <input type="checkbox" />
-  Ferma l'animazione
-</label>
+    <!-- Parete frontale nera con le fessure che scorrono -->
+    <path class="zt-tamburo" d="M70 130A250 70 0 0 0 570 130L570 300A250 70 0 0 1 70 300Z"></path>
+    <g clip-path="url(#zt-clip-fessure)">
+      <g class="zt-fessure">
+        {fessure.map((x) => <rect class="zt-fessura" x={x} y="120" width={FESSURA} height="200" />)}
+      </g>
+    </g>
+    <path d="M70 130A250 70 0 0 0 570 130L570 300A250 70 0 0 1 70 300Z" fill="url(#zt-ombra)"></path>
+    <path class="zt-bordo" d="M70 130A250 70 0 0 0 570 130"></path>
+
+    <!-- Oblò: la renna che corre, come la vedono i bambini -->
+    <rect class="zt-oblo" x="246" y="272" width="148" height="80" rx="14"></rect>
+    {
+      pose.map((n) => (
+        <use
+          class={`zt-posa zt-posa--${n}`}
+          href={`#zt-posa-${n}`}
+          transform="translate(268 278) scale(1.05)"
+        />
+      ))
+    }
+
+    <!-- Freccia a gesso -->
+    <path class="zt-gesso" d="M412 340Q484 336 540 302"></path>
+    <path class="zt-gesso" d="M522 298L541 301L535 319"></path>
+
+    <!-- Stella cometa -->
+    <path class="zt-scia" d="M600 26C560 30 515 52 492 76L506 86C530 64 566 44 604 40Z"></path>
+    <g class="zt-stella">
+      <path d="M480 52L489 72L511 75L495 90L499 112L480 101L461 112L465 90L449 75L471 72Z"></path>
+    </g>
+    <path class="zt-scintilla zt-scintilla--1" d="M430 40L433 50L443 53L433 56L430 66L427 56L417 53L427 50Z"></path>
+    <path class="zt-scintilla zt-scintilla--2" d="M560 100L562 107L569 109L562 111L560 118L558 111L551 109L558 107Z"></path>
+  </svg>
+  <label class="zootropio-pausa">
+    <input type="checkbox" />
+    Ferma l'animazione
+  </label>
 </div>
 
 <style>
   .zootropio-box {
-    margin-block: var(--space-md);
     text-align: center;
   }
 
   .zootropio {
     display: block;
-    width: min(100%, var(--zootropio-size));
+    width: 100%;
     height: auto;
-    margin-inline: auto;
+    overflow: visible;
   }
 
+  .zt-tratto {
+    fill: none;
+    stroke: var(--color-text);
+    stroke-width: 2.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .zt-pelo {
+    fill: var(--color-surface);
+  }
+
+  .zt-occhio {
+    fill: var(--color-text);
+  }
+
+  .zt-sciarpa {
+    fill: var(--color-primary);
+  }
+
+  .zt-coda-sciarpa {
+    fill: none;
+    stroke: var(--color-primary);
+    stroke-width: 4.5;
+    stroke-linecap: round;
+  }
+
+  .zt-carta,
+  .zt-oblo {
+    fill: var(--color-surface);
+  }
+
+  .zt-oblo {
+    stroke: var(--color-chalk);
+    stroke-width: 4;
+  }
+
+  .zt-divisore {
+    stroke: var(--color-text-muted);
+    stroke-width: 1.5;
+    stroke-dasharray: 4 5;
+  }
+
+  .zt-tamburo {
+    fill: var(--color-drum);
+  }
+
+  .zt-buio {
+    stop-color: var(--color-drum);
+  }
+
+  .zt-luce {
+    stop-color: var(--color-surface);
+  }
+
+  .zt-fessura {
+    fill: var(--color-surface);
+  }
+
+  .zt-bordo {
+    fill: none;
+    stroke: var(--color-text-muted);
+    stroke-width: 3;
+  }
+
+  .zt-legno {
+    fill: var(--color-wood);
+  }
+
+  .zt-legno-scuro {
+    fill: var(--color-wood-dark);
+  }
+
+  .zt-ombra-terra {
+    fill: var(--color-shadow);
+  }
+
+  .zt-gesso {
+    fill: none;
+    stroke: var(--color-chalk);
+    stroke-width: 4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 10 6;
+  }
+
+  .zt-stella,
+  .zt-scintilla {
+    fill: var(--color-highlight);
+  }
+
+  .zt-scia {
+    fill: var(--color-highlight);
+    opacity: 0.75;
+  }
+
+  /* Pose della renna nell'oblò: a riposo è visibile solo la prima. */
+  .zt-posa:not(.zt-posa--1) {
+    opacity: 0;
+  }
+
+  /* Animazioni (solo transform/opacity) */
+  .zt-fessure {
+    animation: zt-giro var(--motion-zootropio-rotation) linear infinite;
+  }
+
+  .zt-striscia {
+    animation: zt-striscia calc(var(--motion-zootropio-rotation) * 2.25) linear infinite;
+  }
+
+  .zt-posa {
+    animation: zt-posa var(--motion-zootropio-frame) steps(1, end) infinite;
+  }
+
+  .zt-posa--2 {
+    animation-delay: calc(var(--motion-zootropio-frame) * -0.75);
+  }
+
+  .zt-posa--3 {
+    animation-delay: calc(var(--motion-zootropio-frame) * -0.5);
+  }
+
+  .zt-posa--4 {
+    animation-delay: calc(var(--motion-zootropio-frame) * -0.25);
+  }
+
+  .zt-stella,
+  .zt-scintilla {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+
+  .zt-stella {
+    animation: zt-brilla var(--motion-zootropio-twinkle) ease-in-out infinite;
+  }
+
+  .zt-scintilla {
+    animation: zt-scintilla var(--motion-zootropio-twinkle) ease-in-out infinite;
+  }
+
+  .zt-scintilla--2 {
+    animation-delay: calc(var(--motion-zootropio-twinkle) * -0.5);
+  }
+
+  @keyframes zt-giro {
+    to {
+      transform: translateX(var(--zt-passo));
+    }
+  }
+
+  @keyframes zt-striscia {
+    to {
+      transform: translateX(var(--zt-fotogramma));
+    }
+  }
+
+  @keyframes zt-posa {
+    0% {
+      opacity: 1;
+    }
+    25%,
+    100% {
+      opacity: 0;
+    }
+  }
+
+  @keyframes zt-brilla {
+    0%,
+    100% {
+      transform: rotate(0deg) scale(1);
+    }
+    50% {
+      transform: rotate(12deg) scale(1.12);
+    }
+  }
+
+  @keyframes zt-scintilla {
+    0%,
+    100% {
+      opacity: 0.2;
+      transform: scale(0.6);
+    }
+    50% {
+      opacity: 1;
+      transform: scale(1.1);
+    }
+  }
+
+  /* Pausa (WCAG 2.2.2) e movimento ridotto */
   .zootropio-pausa {
     display: inline-flex;
     align-items: center;
     gap: var(--space-xs);
+    margin-top: var(--space-xs);
     padding: var(--space-2xs) var(--space-xs);
     color: var(--color-text-muted);
     font-size: var(--font-size-sm);
     cursor: pointer;
   }
 
-  .zootropio-box:has(.zootropio-pausa input:checked) :is(.zootropio__pareti, .zootropio__salto) {
+  .zootropio-box:has(.zootropio-pausa input:checked) .zootropio * {
     animation-play-state: paused;
   }
 
-  .zootropio__base {
-    fill: var(--color-text);
-  }
-
-  .zootropio__corpo,
-  .zootropio__pareti {
-    fill: var(--color-primary);
-  }
-
-  .zootropio__bordo,
-  .zootropio__fascia {
-    fill: var(--color-accent);
-  }
-
-  .zootropio__interno {
-    fill: var(--color-surface);
-  }
-
-  .zootropio__stella {
-    fill: var(--color-highlight);
-  }
-
-  .zootropio__pareti {
-    animation: zootropio-giro var(--motion-zootropio-rotation) linear infinite;
-  }
-
-  .zootropio__salto {
-    animation: zootropio-salto var(--motion-zootropio-frame) steps(3, jump-none) infinite;
-  }
-
-  @keyframes zootropio-giro {
-    from {
-      transform: translateX(0);
-    }
-    to {
-      transform: translateX(var(--zootropio-passo)); /* un passo: il loop riparte senza scatti */
-    }
-  }
-
-  @keyframes zootropio-salto {
-    0%,
-    100% {
-      transform: translateY(0);
-    }
-    50% {
-      transform: translateY(-10px);
-    }
-  }
-
   @media (prefers-reduced-motion: reduce) {
-    .zootropio__pareti,
-    .zootropio__salto {
-      animation: none;
+    .zootropio * {
+      animation: none !important;
     }
 
-    /* Niente si muove: il controllo di pausa non serve. */
     .zootropio-pausa {
       display: none;
     }

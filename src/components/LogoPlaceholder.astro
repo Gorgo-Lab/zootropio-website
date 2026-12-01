@@ -1,0 +1,64 @@
+---
+// Segnaposto neutro per il logo di un ente (forma geometrica + iniziali + nome), da sostituire
+// con il file ufficiale. Volutamente non richiama i marchi reali.
+interface Props {
+  nome: string;
+  forma?: 'cerchio' | 'quadrato' | 'esagono';
+}
+
+const { nome, forma = 'cerchio' } = Astro.props;
+
+// Iniziali delle prime due parole significative ("Città di Gorgonzola" → "CG").
+const iniziali = nome
+  .replace(/[’']/g, ' ')
+  .split(/\s+/)
+  .filter((p) => p.length > 1 && !['di', 'del', 'della', 'con'].includes(p.toLowerCase()))
+  .slice(0, 2)
+  .map((p) => p[0]?.toUpperCase())
+  .join('');
+---
+
+<div class="logo">
+  <svg class="logo__forma" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+    {forma === 'cerchio' && <circle cx="32" cy="32" r="28" />}
+    {forma === 'quadrato' && <rect x="6" y="6" width="52" height="52" rx="6" />}
+    {forma === 'esagono' && <path d="M32 4l24 14v28L32 60 8 46V18z" />}
+    <text x="32" y="38" text-anchor="middle">{iniziali}</text>
+  </svg>
+  <span class="logo__nome">{nome}</span>
+</div>
+
+<style>
+  .logo {
+    display: grid;
+    justify-items: center;
+    gap: var(--space-2xs);
+    width: 7rem;
+    text-align: center;
+  }
+
+  .logo__forma {
+    width: 3.5rem;
+    height: 3.5rem;
+  }
+
+  .logo__forma :is(circle, rect, path) {
+    fill: none;
+    stroke: var(--color-text-muted);
+    stroke-width: 2.5;
+    stroke-dasharray: 5 4;
+  }
+
+  .logo__forma text {
+    fill: var(--color-text-muted);
+    font-family: var(--font-heading);
+    font-size: 17px;
+    font-weight: var(--font-weight-heading);
+  }
+
+  .logo__nome {
+    color: var(--color-text-muted);
+    font-size: var(--font-size-sm);
+    line-height: var(--line-height-heading);
+  }
+</style>

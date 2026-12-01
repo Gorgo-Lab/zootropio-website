@@ -29,9 +29,9 @@ const current = withTrailingSlash(Astro.url.pathname);
 </header>
 
 <style>
+  /* Header essenziale su carta: nome in Fredoka rosso, voce corrente sottolineata in verde. */
   .site-header {
     border-bottom: var(--border-width) solid var(--color-border);
-    background: var(--color-surface);
   }
 
   .site-header__inner {
@@ -39,13 +39,14 @@ const current = withTrailingSlash(Astro.url.pathname);
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: var(--space-xs) var(--space-lg);
+    gap: var(--space-2xs) var(--space-lg);
     padding-block: var(--space-sm);
   }
 
   .site-header__brand {
-    color: var(--color-text);
-    font-weight: var(--font-weight-bold);
+    color: var(--color-primary);
+    font-family: var(--font-heading);
+    font-weight: var(--font-weight-heading);
     font-size: var(--font-size-lg);
     text-decoration: none;
   }
@@ -53,10 +54,11 @@ const current = withTrailingSlash(Astro.url.pathname);
   .site-header__nav {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--space-2xs) var(--space-md);
+    gap: 0 var(--space-md);
     margin: 0;
     padding: 0;
     list-style: none;
+    font-size: var(--font-size-sm);
   }
 
   .site-header__nav a {
@@ -64,12 +66,13 @@ const current = withTrailingSlash(Astro.url.pathname);
     padding-block: var(--space-2xs);
     color: var(--color-text);
     text-decoration: none;
+    text-underline-offset: 0.3em;
   }
 
   .site-header__nav a:hover,
   .site-header__nav a[aria-current='page'] {
-    color: var(--color-primary);
     text-decoration: underline;
-    text-decoration-thickness: 2px;
+    text-decoration-color: var(--color-accent);
+    text-decoration-thickness: 3px;
   }
 </style>

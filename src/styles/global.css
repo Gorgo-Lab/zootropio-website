@@ -25,6 +25,7 @@ h1,
 h2,
 h3 {
   font-family: var(--font-heading);
+  font-weight: var(--font-weight-heading);
   line-height: var(--line-height-heading);
   margin-block: var(--space-lg) var(--space-sm);
 }
@@ -70,7 +71,7 @@ a:hover {
 
 .container {
   width: 100%;
-  max-width: calc(var(--content-max-width) + 2 * var(--page-gutter));
+  max-width: calc(var(--wide-max-width) + 2 * var(--page-gutter));
   margin-inline: auto;
   padding-inline: var(--page-gutter);
 }
@@ -103,10 +104,53 @@ a:hover {
   border: 0;
 }
 
-/* Contenuto delle pagine Markdown (dentro <main>) */
+/*
+ * Etichette di carta strappata (come i titoli della locandina): bordo irregolare con
+ * clip-path, leggera rotazione. Il testo resta testo vero.
+ */
+.label-torn,
+main h1,
+main h2 {
+  display: inline-block;
+  max-width: 100%;
+  padding: 0.35em 0.75em 0.45em;
+  color: var(--color-primary-contrast);
+  background: var(--color-primary);
+  transform: rotate(var(--label-tilt));
+  clip-path: polygon(
+    0% 8%, 7% 0%, 16% 6%, 27% 1%, 38% 7%, 50% 0%, 61% 6%, 73% 1%, 84% 7%, 93% 0%, 100% 6%,
+    98% 32%, 100% 58%, 98% 82%, 100% 96%,
+    92% 100%, 81% 94%, 70% 100%, 58% 95%, 46% 100%, 34% 94%, 22% 100%, 11% 95%, 0% 100%,
+    2% 74%, 0% 50%, 2% 26%
+  );
+}
+
+.label-torn--green,
+main h2 {
+  background: var(--color-accent);
+  color: var(--color-accent-contrast);
+  transform: rotate(calc(var(--label-tilt) * -0.6));
+}
+
+/* Contenuto delle pagine (dentro <main>): testo su colonna leggibile, blocchi larghi a parte */
 
 main {
-  padding-block: var(--space-lg);
+  padding-block: var(--space-lg) var(--space-xl);
+}
+
+main > * {
+  max-width: var(--content-max-width);
+  margin-inline: auto;
+}
+
+main > h1,
+main > h2 {
+  display: table; /* etichetta larga quanto il testo, centrata nella colonna */
+  margin-inline: max(0px, calc((100% - var(--content-max-width)) / 2)) auto;
+}
+
+main > .wide {
+  max-width: none;
 }
 
 main h2 {
@@ -115,6 +159,7 @@ main h2 {
 
 main h3 {
   margin-top: var(--space-lg);
+  color: var(--color-primary);
 }
 
 main ul,
@@ -124,6 +169,10 @@ main ol {
 
 main li + li {
   margin-top: var(--space-2xs);
+}
+
+main li::marker {
+  color: var(--color-accent);
 }
 
 main blockquote {
