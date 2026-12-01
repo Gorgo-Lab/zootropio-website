@@ -11,14 +11,18 @@ interface Props {
   title: string;
   /** Descrizione della pagina (dal frontmatter). */
   description: string;
+  /** false per pagine da non indicizzare mai (es. 404): noindex, niente canonical né og:url. */
+  indicizzabile?: boolean;
 }
 
 const site = await getSite();
-const { title, description } = Astro.props;
+const { title, description, indicizzabile = true } = Astro.props;
 
 const fullTitle = `${title} · ${site.sito.nome}`;
+const noindex = site.bozza || !indicizzabile;
 // Open Graph richiede URL assoluti: si generano solo se SITE_URL è impostato.
-const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
+const canonical =
+  Astro.site && indicizzabile ? new URL(Astro.url.pathname, Astro.site).href : undefined;
 const ogImage =
   Astro.site && site.seo.immagine ? new URL(site.seo.immagine, Astro.site).href : undefined;
 ---
@@ -30,8 +34,15 @@ const ogImage =
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
-    {site.bozza && <meta name="robots" content="noindex" />}
+    {noindex && <meta name="robots" content="noindex" />}
     {canonical && <link rel="canonical" href={canonical} />}
+    <link
+      rel="preload"
+      href="/fonts/fredoka-latin-wght.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" href="/favicon.ico" />
     <meta name="generator" content={Astro.generator} />

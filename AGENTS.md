@@ -1,8 +1,8 @@
 # AGENTS.md — zootropio-website
 
-Sito statico Astro dello "Zootropio di Natale" (Gorgo Lab + Visioni d'Arte ETS), rivolto ai
-genitori dei bambini del workshop del 19 dicembre. Contesto completo, stack e vincoli in
-`openspec/config.yaml` (campo `context`).
+Sito statico Astro dello "Zootropio di Natale" (Martelab Gorgonzola + Visioni d'Arte ETS),
+rivolto ai genitori dei bambini del laboratorio (19 dicembre 2026 e 9 gennaio 2027).
+Contesto completo, stack e vincoli in `openspec/config.yaml` (campo `context`).
 
 ## Ambiente
 
@@ -36,17 +36,20 @@ devono passare senza errori: sono gli stessi passi della CI.
 astro.config.mjs          configurazione Astro (host/porta del server, `site` da SITE_URL)
 mise.toml                 versione di Node e variabili d'ambiente
 public/                   file statici serviti così come sono (favicon, immagini)
+public/fonts/             Fredoka (titoli, woff2) con la licenza OFL.txt
 src/data/site.yaml        TUTTI i dati del sito: evento, organizzatori, contatti, SEO, menu, flag `bozza`
 src/content/pages/*.md    testo delle pagine, un file per pagina (frontmatter: title, description)
 src/content.config.ts     collection `site` e `pages` con gli schemi di validazione
 src/lib/                  helper: getSite() (dati tipizzati), formattazione date/orari, plugin strip-comments
 src/layouts/BaseLayout.astro  layout unico: head SEO/OG, avviso bozza, header, main, footer
-src/components/           SiteHeader, SiteFooter, EventInfo, DraftNotice, ExternalLink,
-                          Zootropio (illustrazione animata della home, solo SVG+CSS)
-src/styles/tokens.css     design token (colori, font, spaziature…): unico punto della grafica
-src/styles/global.css     stili di base, usano solo i token
-src/pages/index.astro     home: pagina `home` + riquadro evento
+src/components/           SiteHeader, SiteFooter, EventInfo (schede), DraftNotice, ExternalLink,
+                          Hero (apertura della home), Zootropio (illustrazione animata, solo
+                          SVG+CSS), LogoPlaceholder (loghi segnaposto del footer)
+src/styles/tokens.css     design token (palette della locandina, font, spaziature, durate)
+src/styles/global.css     stili di base ed etichette di carta strappata (h1, h2), solo token
+src/pages/index.astro     home: hero + riquadro evento + pagina `home`
 src/pages/[slug].astro    tutte le altre pagine Markdown
+src/pages/404.astro       pagina per gli indirizzi inesistenti (mai indicizzata)
 scripts/smoke-test.mjs    smoke test della build (solo moduli node:)
 .github/workflows/        ci.yml (verifiche su PR e push) e deploy.yml (GitHub Pages da main)
 openspec/                 specifiche (specs/) e change in corso/archiviate (changes/)
@@ -67,6 +70,9 @@ openspec/                 specifiche (specs/) e change in corso/archiviate (chan
   `astro.config.mjs`). Elenco dei punti aperti: `grep -rn "DA VERIFICARE" src/content`.
 - URL pubblico: variabile d'ambiente `SITE_URL` al momento della build (abilita canonical e
   Open Graph assoluti). Non va nel file dati.
+- Loghi: oggi il footer mostra segnaposto neutri (`LogoPlaceholder`) per organizzatori,
+  partner e contributo. Per i loghi ufficiali: file SVG o PNG in `public/loghi/`, un campo
+  `logo` facoltativo negli enti di `site.yaml` e un `<img>` al posto del segnaposto.
 
 ## Convenzioni
 
@@ -76,8 +82,9 @@ openspec/                 specifiche (specs/) e change in corso/archiviate (chan
   dal sito. Nessuna integrazione Astro o dipendenza npm nuova senza motivarla nella change.
 - Contenuti in Markdown, un file per pagina; informazioni e metadati del sito in un unico file
   dedicato. Il codice non contiene testi o dati dell'evento scritti a mano.
-- CSS senza framework, con design token (custom properties) separati dalla struttura: la
-  grafica definitiva sarà sostituita in blocco.
+- CSS senza framework, con design token (custom properties) separati dalla struttura. La
+  grafica si ispira alla locandina dell'evento: carta crema, rosso, verde, oro, etichette
+  strappate. Il testo usa i font di sistema, i titoli Fredoka servito dal sito.
 - JavaScript solo se indispensabile; animazioni leggere e rispettose di
   `prefers-reduced-motion`.
 - HTML semantico, accessibile, mobile first.

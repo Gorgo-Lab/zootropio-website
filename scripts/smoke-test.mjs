@@ -1,6 +1,6 @@
 // Smoke test della build statica: controlla dist/ senza dipendenze esterne.
 // Uso: npm run build && npm run test:dist   (rispetta SITE_URL se impostata)
-import { readdir, readFile } from 'node:fs/promises';
+import { access, readdir, readFile } from 'node:fs/promises';
 import { join, relative } from 'node:path';
 
 const DIST = 'dist';
@@ -9,6 +9,7 @@ const PAGINE_ATTESE = [
   'come-lo-abbiamo-costruito/index.html',
   'storia/index.html',
   'chi-siamo/index.html',
+  '404.html',
 ];
 
 const problemi = [];
@@ -39,10 +40,24 @@ for (const pagina of PAGINE_ATTESE) {
   if (!presenti.has(pagina)) problemi.push(`pagina mancante: ${pagina}`);
 }
 
+// Il font dei titoli è servito dal sito (nessuna richiesta a domini esterni).
+const FONT = 'fonts/fredoka-latin-wght.woff2';
+await access(join(DIST, FONT)).catch(() => problemi.push(`file mancante: ${FONT}`));
+
 const siteYaml = await readFile('src/data/site.yaml', 'utf8');
 const bozzaMatch = siteYaml.match(/^\s*bozza:\s*(true|false)\b/m);
 if (!bozzaMatch) problemi.push('src/data/site.yaml: flag "bozza" non trovato');
 const bozza = bozzaMatch?.[1] === 'true';
+
+// Ogni sessione del file dati deve comparire in home come <time datetime="AAAA-MM-GG">.
+const dateSessioni = [...siteYaml.matchAll(/^\s*-\s*data:\s*"?(\d{4}-\d{2}-\d{2})"?/gm)].map((m) => m[1]);
+if (dateSessioni.length === 0) problemi.push('src/data/site.yaml: nessuna sessione trovata');
+if (presenti.has('index.html')) {
+  const home = await readFile(join(DIST, 'index.html'), 'utf8');
+  for (const data of dateSessioni) {
+    if (!home.includes(`datetime="${data}"`)) problemi.push(`index.html: manca la sessione del ${data}`);
+  }
+}
 
 const siteUrl = process.env.SITE_URL ? new URL(process.env.SITE_URL) : undefined;
 
@@ -89,6 +104,14 @@ for (const file of files) {
         if (ESTERNO.test(url)) problemi.push(`${nome}: risorsa esterna <${tag} ${nomeAttr}> ${url}`);
       }
     }
+  }
+
+  // La pagina 404 non va mai indicizzata: niente canonical e sempre noindex.
+  if (nome === '404.html') {
+    if (canonical) problemi.push(`${nome}: non deve avere il canonical`);
+    if (!noindex) problemi.push(`${nome}: deve avere il noindex`);
+    if (!html.includes('href="/"')) problemi.push(`${nome}: manca il link alla home`);
+    continue;
   }
 
   if (siteUrl) {

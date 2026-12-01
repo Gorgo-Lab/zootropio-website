@@ -1,7 +1,7 @@
 ---
 import { getEntry, render } from 'astro:content';
 import EventInfo from '../components/EventInfo.astro';
-import Zootropio from '../components/Zootropio.astro';
+import Hero from '../components/Hero.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { getSite } from '../lib/site';
 
@@ -14,8 +14,7 @@ const site = await getSite();
 ---
 
 <BaseLayout title={page.data.title} description={page.data.description}>
-  <h1>{page.data.title}</h1>
-  <Zootropio />
+  <Hero site={site} />
   <EventInfo site={site} />
   <Content />
 </BaseLayout>
