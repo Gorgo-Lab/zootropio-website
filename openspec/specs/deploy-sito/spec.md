@@ -7,14 +7,16 @@ Verifiche automatiche (check, build, smoke test su `dist/`) su ogni modifica e p
 Il comando `npm run test:dist` SHALL verificare il contenuto di `dist/` senza dipendenze
 esterne e MUST terminare con codice diverso da zero, elencando i problemi, se:
 - manca una delle pagine `index.html`, `come-lo-abbiamo-costruito/index.html`,
-  `storia/index.html`, `chi-siamo/index.html`;
+  `storia/index.html`, `chi-siamo/index.html`, `404.html`;
 - un file HTML contiene `DA VERIFICARE`;
 - un elemento `<script>`, `<link>`, `<img>`, `<iframe>`, `<source>`, `<video>` o `<audio>`
   carica una risorsa da `http(s)://` o `//` in uno qualsiasi degli attributi `src`, `href`,
   `srcset`, `poster`, tranne `<link rel="canonical">`;
-- `SITE_URL` è impostata e una pagina non ha il canonical con quell'origine, oppure non è
-  impostata e una pagina ha il canonical;
-- il `noindex` di una pagina non corrisponde al flag `bozza` di `src/data/site.yaml`;
+- `SITE_URL` è impostata e una pagina diversa da `404.html` non ha il canonical con
+  quell'origine, oppure non è impostata e una pagina ha il canonical; `404.html` MUST NOT
+  avere il canonical;
+- il `noindex` di una pagina diversa da `404.html` non corrisponde al flag `bozza` di
+  `src/data/site.yaml`; `404.html` MUST avere sempre il `noindex`;
 - una data di `evento.sessioni` in `src/data/site.yaml` non compare in `index.html` come
   `<time datetime="AAAA-MM-GG">`.
 
@@ -34,6 +36,10 @@ esterne e MUST terminare con codice diverso da zero, elencando i problemi, se:
 - **WHEN** `src/data/site.yaml` ha una sessione del 2027-01-09 e `index.html` non contiene
   `datetime="2027-01-09"`
 - **THEN** `npm run test:dist` fallisce indicando la sessione mancante
+
+#### Scenario: Pagina 404
+- **WHEN** `dist/404.html` ha un canonical o non ha il `noindex`
+- **THEN** `npm run test:dist` fallisce indicando il problema
 
 ### Requirement: Integrazione continua
 Ogni pull request e ogni push verso `develop` o `main` SHALL eseguire su GitHub Actions, con

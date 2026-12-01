@@ -1,0 +1,17 @@
+---
+// Pagina per gli indirizzi inesistenti (GitHub Pages serve dist/404.html). Mai indicizzata.
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Pagina non trovata"
+  description="La pagina cercata non esiste."
+  indicizzabile={false}
+>
+  <h1>Pagina non trovata</h1>
+  <p>
+    Questa pagina è scappata come una renna dallo zootropio. Le informazioni sul laboratorio sono
+    tutte nella pagina principale.
+  </p>
+  <p><a href="/">Torna alla pagina principale</a></p>
+</BaseLayout>
