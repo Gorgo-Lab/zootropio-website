@@ -26,9 +26,9 @@ sessioni:
     orario: pomeriggio
     luogo: { nome: "Sala conferenze nuova, Ca' Busca" }
 ```
-`turni` e `orario` sono entrambi facoltativi: un `superRefine` sulla sessione ne richiede
-almeno uno. Se ci sono entrambi si mostrano i turni e `orario` viene ignorato? No: lo schema li
-rende **mutuamente esclusivi**, così non c'è ambiguità su cosa compare. L'indirizzo del luogo è
+`turni` e `orario` sono **mutuamente esclusivi** ed è obbligatorio esattamente uno dei due
+(`superRefine` sulla sessione): non c'è ambiguità su cosa compare nel riquadro. Un `EventInfo`
+che riceve una sessione con turni mostra solo i turni, altrimenti l'orario descrittivo. L'indirizzo del luogo è
 facoltativo perché la locandina non lo riporta.
 
 Alternativa scartata: un campo testo libero unico per data e orario. Si perderebbero `<time>`

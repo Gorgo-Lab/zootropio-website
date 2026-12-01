@@ -16,7 +16,7 @@
 
 ## 4. Verifica
 
-- [ ] 4.1 Verificare la validazione: build fallita con sessione senza orario, turno invertito, sessioni fuori ordine, turni e orario insieme; poi ripristinare
+- [ ] 4.1 Verificare la validazione: build fallita con sessione senza orario, turno invertito, turni sovrapposti, sessioni fuori ordine, turni e orario insieme; poi ripristinare con una copia di backup (non `git checkout`)
 - [ ] 4.2 Verificare l'output: due sessioni in home con `<time>` corretti, "14:00–15:30 e 15:45–17:15", "pomeriggio", footer con partner e contributo, nessun "Gorgo Lab" in pagine e dati
 - [ ] 4.3 `npm run build` e `npm run test:dist` senza errori
 - [ ] 4.4 `npm run check` senza errori né warning
