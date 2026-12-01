@@ -44,6 +44,16 @@ const bozzaMatch = siteYaml.match(/^\s*bozza:\s*(true|false)\b/m);
 if (!bozzaMatch) problemi.push('src/data/site.yaml: flag "bozza" non trovato');
 const bozza = bozzaMatch?.[1] === 'true';
 
+// Ogni sessione del file dati deve comparire in home come <time datetime="AAAA-MM-GG">.
+const dateSessioni = [...siteYaml.matchAll(/^\s*-\s*data:\s*"?(\d{4}-\d{2}-\d{2})"?/gm)].map((m) => m[1]);
+if (dateSessioni.length === 0) problemi.push('src/data/site.yaml: nessuna sessione trovata');
+if (presenti.has('index.html')) {
+  const home = await readFile(join(DIST, 'index.html'), 'utf8');
+  for (const data of dateSessioni) {
+    if (!home.includes(`datetime="${data}"`)) problemi.push(`index.html: manca la sessione del ${data}`);
+  }
+}
+
 const siteUrl = process.env.SITE_URL ? new URL(process.env.SITE_URL) : undefined;
 
 // Tag che caricano risorse e attributi che possono contenere URL.

@@ -22,7 +22,7 @@ ogni disegno corrisponde a una fessura, quindi questi numeri vanno decisi insiem
 
 ## La costruzione
 
-Le parti sono state tagliate e assemblate al Martelab. La base contiene un meccanismo che
+Le parti sono state tagliate e assemblate al Martelab. <!-- DA VERIFICARE: costruito al Martelab? --> La base contiene un meccanismo che
 fa girare il cilindro in modo regolare, alla velocità giusta perché i disegni si fondano in
 un movimento fluido. <!-- DA VERIFICARE: materiali, macchine usate (taglio laser?), motore o rotazione a mano, luci -->
 
@@ -36,6 +36,6 @@ secondo.
 ## Come entrano i disegni dei bambini
 
 Le strisce disegnate dai bambini si appoggiano all'interno del cilindro, sotto le fessure.
-Basta sostituire la striscia per cambiare animazione: per questo, durante il workshop, lo
+Basta sostituire la striscia per cambiare animazione: per questo, durante il laboratorio, lo
 zootropio può mostrare i lavori di tutti, uno dopo l'altro.
 <!-- DA VERIFICARE: come si fissano le strisce -->

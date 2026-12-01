@@ -53,7 +53,7 @@ site:
 
   # Enti mostrati nel footer, facoltativi.
   partner:
-    - nome: Ca' Busca
+    - nome: Ca' Busca # DA VERIFICARE: partner o solo sede della seconda data?
   contributo:
     - nome: Città di Gorgonzola
 

@@ -9,9 +9,9 @@ e preparato il laboratorio.
 
 ## Martelab Gorgonzola
 
-Martelab è il laboratorio di Gorgonzola dove lo zootropio è stato progettato e costruito, tra
-fabbricazione digitale e lavoro manuale, e dove si svolge il laboratorio. <!-- DA VERIFICARE: Lab 4 è al Martelab? -->
-<!-- DA VERIFICARE: descrizione di Martelab (cos'è, chi lo gestisce, attività, sede di Lab 4) -->
+Martelab è la realtà di Gorgonzola che, insieme a Visioni d'Arte, ha ideato il progetto e
+organizza il laboratorio.
+<!-- DA VERIFICARE: descrizione di Martelab (cos'è, chi lo gestisce, attività), dove è stato costruito lo zootropio, dove si trova Lab 4 -->
 
 ## Visioni d'Arte ETS
 

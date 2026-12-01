@@ -12,7 +12,7 @@ const { evento } = Astro.props.site;
 
 <section class="event-info" aria-labelledby="event-info-title">
   <h2 id="event-info-title" class="event-info__title">{evento.titolo}</h2>
-  <ul class="event-info__sessioni">
+  <ul class="event-info__sessioni" aria-label="Date, orari e luoghi">
     {
       evento.sessioni.map((s) => (
         <li class="event-info__sessione">

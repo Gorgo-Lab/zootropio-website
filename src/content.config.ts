@@ -33,11 +33,10 @@ const sessione = z
       return;
     }
     s.turni?.forEach((t, i) => {
+      const precedente = s.turni?.[i - 1];
       if (t.fine <= t.inizio) {
         ctx.addIssue({ code: 'custom', path: ['turni', i], message: '"fine" deve essere dopo "inizio"' });
-      }
-      const precedente = s.turni?.[i - 1];
-      if (precedente && t.inizio < precedente.fine) {
+      } else if (precedente && t.inizio < precedente.fine) {
         ctx.addIssue({
           code: 'custom',
           path: ['turni', i],
