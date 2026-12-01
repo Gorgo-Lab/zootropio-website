@@ -9,11 +9,11 @@
 
 - [ ] 2.1 Riscrivere `src/components/Zootropio.astro` (viewBox 640×440): interno con striscia di fotogrammi che scorre, parete frontale nera con fessure che scorrono, oblò con renna a 4 pose, perno, base, stella che brilla, freccia a gesso
 - [ ] 2.2 Mantenere pausa e `prefers-reduced-motion` su tutti gli elementi animati
-- [ ] 2.3 Creare `src/components/Hero.astro` (titolo, sottotitolo, zootropio; una colonna sotto 48rem, due da 48rem) e usarlo in `src/pages/index.astro`
+- [ ] 2.3 Creare `src/components/Hero.astro` (`h1` = `sito.nome`, sottotitolo = `evento.titolo`, zootropio; una colonna sotto 48rem, due da 48rem) e usarlo in `src/pages/index.astro` al posto di `<h1>` e `<Zootropio />`
 
 ## 3. Componenti
 
-- [ ] 3.1 `EventInfo.astro` a schede con icone SVG inline decorative
+- [ ] 3.1 `EventInfo.astro` a schede con icone SVG inline decorative; titolo del riquadro "Quando e dove" invece di `evento.titolo`
 - [ ] 3.2 `SiteHeader.astro` con il nuovo stile
 - [ ] 3.3 `LogoPlaceholder.astro` e fascia loghi nel `SiteFooter.astro` (organizzatori, partner, contributo)
 - [ ] 3.4 `src/pages/404.astro` con layout non indicizzabile e link alla home

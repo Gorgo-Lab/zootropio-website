@@ -46,9 +46,13 @@ l'etichetta va a capo con il testo (`display: inline` + `box-decoration-break: c
 compatibile con `clip-path`: si usa `display: inline-block` con `max-width: 100%`).
 
 ### 4. Hero e zootropio protagonista
-`Hero.astro` contiene `<h1>` (etichetta rossa), una riga di sottotitolo (`evento.titolo`) e
-`<Zootropio />`. Grid: una colonna sotto 48rem; da 48rem in su due colonne (testo 5fr,
-zootropio 7fr). L'`<h1>` della home si sposta nell'hero (resta uno solo).
+`Hero.astro` contiene, come la locandina, `<h1>` con `sito.nome` ("Zootropio di Natale",
+etichetta rossa), il sottotitolo `evento.titolo` ("Laboratorio creativo di animazione",
+etichetta verde, `<p>`) e `<Zootropio />`. Grid: una colonna sotto 48rem; da 48rem in su due
+colonne (testo 5fr, zootropio 7fr). L'`<h1>` della home si sposta nell'hero (resta uno solo);
+il `title` di `home.md` resta usato per `<title>`. Per non ripetere `evento.titolo`, il
+riquadro dell'evento si intitola "Quando e dove" (etichetta d'interfaccia nel componente, come
+"Per chi" e "Costo").
 
 Zootropio, `viewBox` 0 0 640 440, vista di tre quarti come nella locandina:
 - **Interno posteriore**: ellisse superiore aperta; la parete interna posteriore è una fascia
