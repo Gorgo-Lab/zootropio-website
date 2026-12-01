@@ -1,6 +1,6 @@
 ---
 import ExternalLink from './ExternalLink.astro';
-import { formatDataEstesa, formatOrario } from '../lib/format';
+import { formatDataEstesa, formatTurni } from '../lib/format';
 import type { SiteData } from '../lib/site';
 
 interface Props {
@@ -12,19 +12,23 @@ const { evento } = Astro.props.site;
 
 <section class="event-info" aria-labelledby="event-info-title">
   <h2 id="event-info-title" class="event-info__title">{evento.titolo}</h2>
+  <ul class="event-info__sessioni">
+    {
+      evento.sessioni.map((s) => (
+        <li class="event-info__sessione">
+          <time class="event-info__data" datetime={s.data}>
+            {formatDataEstesa(s.data)}
+          </time>
+          <span>{s.turni ? formatTurni(s.turni) : s.orario}</span>
+          <span>
+            {s.luogo.nome}
+            {s.luogo.indirizzo && `, ${s.luogo.indirizzo}`}
+          </span>
+        </li>
+      ))
+    }
+  </ul>
   <dl class="event-info__list">
-    <div>
-      <dt>Quando</dt>
-      <dd>
-        <time datetime={evento.data}>{formatDataEstesa(evento.data)}</time>{
-          `, ${formatOrario(evento.ora_inizio, evento.ora_fine)}`
-        }
-      </dd>
-    </div>
-    <div>
-      <dt>Dove</dt>
-      <dd>{evento.luogo.nome}, {evento.luogo.indirizzo}</dd>
-    </div>
     <div>
       <dt>Per chi</dt>
       <dd>Bambini {evento.eta}</dd>
@@ -61,6 +65,24 @@ const { evento } = Astro.props.site;
   .event-info__title {
     margin-top: 0;
     color: var(--color-primary);
+  }
+
+  .event-info__sessioni {
+    display: grid;
+    gap: var(--space-md);
+    margin: 0 0 var(--space-lg);
+    padding: 0;
+    list-style: none;
+  }
+
+  .event-info__sessione {
+    display: grid;
+    padding-inline-start: var(--space-sm);
+    border-inline-start: var(--focus-width) solid var(--color-accent);
+  }
+
+  .event-info__data {
+    font-weight: var(--font-weight-bold);
   }
 
   .event-info__list {

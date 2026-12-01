@@ -48,6 +48,14 @@ mostrarono un movimento ripreso dal vero. Disegni in sequenza, fotografie in seq
 proiezione: gli ingredienti del cinema erano pronti. Nel 1895, a Parigi, i fratelli Lumière
 presentarono al pubblico i loro primi film con il *Cinématographe*.
 
+## Il mutoscopio
+
+Negli anni Novanta dell'Ottocento, negli Stati Uniti, nacque il **mutoscopio**, ideato da
+Herman Casler: dentro una cassetta, centinaia di fotografie stampate su cartoncini sono
+fissate a un rullo. Girando una manovella i cartoncini si sfogliano uno dopo l'altro davanti
+all'occhio, come un *flip book* meccanico. Per decenni i mutoscopi si trovarono nelle sale
+giochi e nei luna park: bastava una moneta per vedere una breve scena in movimento.
+
 ## Lo zootropio oggi
 
 Lo zootropio non è mai sparito: si usa nelle scuole e nei laboratori per spiegare come

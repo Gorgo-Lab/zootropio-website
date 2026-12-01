@@ -1,7 +1,8 @@
 # Zootropio di Natale — sito web
 
-Sito statico (Astro) dello zootropio di Natale costruito al makerspace [Gorgo Lab](https://www.gorgolab.it)
-con l'associazione Visioni d'Arte ETS, per il workshop per bambini del 19 dicembre.
+Sito statico (Astro) dello zootropio di Natale costruito al Martelab Gorgonzola con
+l'associazione Visioni d'Arte ETS, per il laboratorio creativo di animazione per bambini
+(19 dicembre 2026 e 9 gennaio 2027). Online su https://zootropio.gorgolab.it.
 
 ## Avvio rapido
 

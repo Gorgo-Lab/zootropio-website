@@ -11,17 +11,29 @@ site:
 
   sito:
     nome: Zootropio di Natale
-    descrizione: Un workshop di Natale per bambini al Gorgo Lab, per disegnare animazioni e vederle prendere vita in uno zootropio. # MOCK
+    descrizione: Un laboratorio creativo di animazione per bambini, per scoprire zootropio e mutoscopio e creare piccole animazioni.
     lingua: it
 
   evento:
-    titolo: Animiamo il Natale con lo zootropio # MOCK
-    data: "2026-12-19" # formato AAAA-MM-GG, tra virgolette
-    ora_inizio: "15:00" # MOCK - formato HH:MM, tra virgolette
-    ora_fine: "18:00" # MOCK
-    luogo:
-      nome: Gorgo Lab # MOCK
-      indirizzo: Via dell'Esempio 1, 00000 Città (XX) # MOCK
+    titolo: Laboratorio creativo di animazione
+    # Una voce per ogni data, in ordine. Per ogni data indicare "turni" (orari precisi)
+    # OPPURE "orario" (testo libero, es. pomeriggio), non entrambi.
+    # Date nel formato AAAA-MM-GG e orari HH:MM, sempre tra virgolette.
+    sessioni:
+      - data: "2026-12-19"
+        turni:
+          - inizio: "14:00"
+            fine: "15:30"
+          - inizio: "15:45"
+            fine: "17:15"
+        luogo:
+          nome: Lab 4
+          # indirizzo: facoltativo # DA VERIFICARE: indirizzo di Lab 4
+      - data: "2027-01-09"
+        orario: pomeriggio
+        luogo:
+          nome: Sala conferenze nuova, Ca' Busca
+          # indirizzo: facoltativo
     eta: dai 6 ai 12 anni # MOCK
     costo: Gratuito, su prenotazione # MOCK
     prenotazione:
@@ -30,13 +42,20 @@ site:
       # url: https://esempio.org/modulo # facoltativo, link a un modulo di prenotazione
     note: I genitori possono restare durante il laboratorio. # MOCK - facoltativo
 
+  # "url" è facoltativo: senza, il nome compare come testo semplice.
   organizzatori:
-    - nome: Gorgo Lab
-      descrizione: Il makerspace dove lo zootropio è stato progettato e costruito. # MOCK
-      url: https://www.gorgolab.it
+    - nome: Martelab Gorgonzola
+      descrizione: Il laboratorio dove lo zootropio è stato progettato e costruito. # MOCK
+      # url: https://... # MOCK - sito di Martelab da inserire
     - nome: Visioni d'Arte ETS
       descrizione: Associazione che promuove arti, mestieri e cinema e la bellezza del fare con le mani.
       url: https://www.resanimatastudio.com/visioni-d-arte-ets
+
+  # Enti mostrati nel footer, facoltativi.
+  partner:
+    - nome: Ca' Busca
+  contributo:
+    - nome: Città di Gorgonzola
 
   contatti:
     email: info@example.org # MOCK
