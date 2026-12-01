@@ -30,15 +30,29 @@ la meta description SHALL essere la `description` della pagina.
   `storia/index.html` e `chi-siamo/index.html`
 
 ### Requirement: Riquadro informazioni evento in home
-La home SHALL mostrare, prima del testo Markdown, un riquadro con titolo dell'evento, data in
-italiano estesa (es. "sabato 19 dicembre 2026"), orario, luogo con indirizzo, fascia d'età,
-costo e modalità di prenotazione, tutti letti dal file dati. La data MUST essere marcata con
-`<time datetime="AAAA-MM-GG">` e il giorno mostrato MUST corrispondere alla data del file a
-prescindere dal fuso orario della macchina di build.
+La home SHALL mostrare, prima del testo Markdown, un riquadro con titolo dell'evento e, per
+ogni sessione nell'ordine del file dati, data in italiano estesa (es. "sabato 19 dicembre
+2026"), turni orari (es. "14:00–15:30 e 15:45–17:15") oppure l'orario descrittivo, e luogo con
+indirizzo se presente; poi fascia d'età, costo e modalità di prenotazione. Tutto è letto dal
+file dati. Ogni data MUST essere marcata con `<time datetime="AAAA-MM-GG">` e il giorno
+mostrato MUST corrispondere alla data del file a prescindere dal fuso orario della macchina di
+build.
 
 #### Scenario: Data formattata
-- **WHEN** `evento.data` vale `2026-12-19`
+- **WHEN** una sessione ha `data: "2026-12-19"`
 - **THEN** la home mostra "sabato 19 dicembre 2026" dentro `<time datetime="2026-12-19">`
+
+#### Scenario: Più turni
+- **WHEN** una sessione ha i turni 14:00–15:30 e 15:45–17:15
+- **THEN** la home mostra "14:00–15:30 e 15:45–17:15" per quella sessione
+
+#### Scenario: Orario descrittivo
+- **WHEN** una sessione ha `orario: pomeriggio` e nessun turno
+- **THEN** la home mostra "pomeriggio" per quella sessione
+
+#### Scenario: Più sessioni
+- **WHEN** il file dati ha due sessioni
+- **THEN** la home mostra due voci, nell'ordine del file, ciascuna con data, orario e luogo
 
 #### Scenario: Link di prenotazione
 - **WHEN** è presente `evento.prenotazione.url`
