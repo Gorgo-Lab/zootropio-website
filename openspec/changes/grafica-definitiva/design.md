@@ -48,7 +48,8 @@ compatibile con `clip-path`: si usa `display: inline-block` con `max-width: 100%
 ### 4. Hero e zootropio protagonista
 `Hero.astro` contiene, come la locandina, `<h1>` con `sito.nome` ("Zootropio di Natale",
 etichetta rossa), il sottotitolo `evento.titolo` ("Laboratorio creativo di animazione",
-etichetta verde, `<p>`) e `<Zootropio />`. Grid: una colonna sotto 48rem; da 48rem in su due
+etichetta verde, `<p>`), una frase di presentazione (`sito.descrizione`, la stessa della meta
+description: in apertura spiega in una riga di cosa si tratta) e `<Zootropio />`. Grid: una colonna sotto 48rem; da 48rem in su due
 colonne (testo 5fr, zootropio 7fr). L'`<h1>` della home si sposta nell'hero (resta uno solo);
 il `title` di `home.md` resta usato per `<title>`. Per non ripetere `evento.titolo`, il
 riquadro dell'evento si intitola "Quando e dove" (etichetta d'interfaccia nel componente, come
@@ -56,9 +57,12 @@ riquadro dell'evento si intitola "Quando e dove" (etichetta d'interfaccia nel co
 
 Zootropio, `viewBox` 0 0 640 440, vista di tre quarti come nella locandina:
 - **Interno posteriore**: ellisse superiore aperta; la parete interna posteriore è una fascia
-  crema (clip a forma di semi-anello) con una striscia di 8 fotogrammi della renna disegnati in
-  `<symbol>` e riusati con `<use>` (un disegno per posa, 4 pose ripetute 2 volte), che scorre
-  verso sinistra di un fotogramma in loop.
+  crema (clip a forma di semi-anello) con una striscia di 12 fotogrammi della renna disegnati
+  una volta e riusati con `<use>` (4 pose ripetute 3 volte, a partire da x=-20). Scorre verso
+  sinistra di **4 fotogrammi** (un periodo intero delle pose) alla stessa velocità angolare
+  delle fessure: il loop è continuo. Con uno scorrimento di un solo fotogramma la posa
+  visibile cambierebbe al riavvio e la striscia scatterebbe. Verificato confrontando i pixel a
+  inizio e fine ciclo.
 - **Parete frontale**: fascia nera curva (path con bordi ellittici) con fessure che scorrono
   verso destra di un passo in loop, sfumatura laterale per la rotondità.
 - **Finestra animata**: in una fessura centrale "allargata" (oblò sulla parete frontale) la
@@ -73,8 +77,9 @@ non ricalcato dalla locandina. Pausa (checkbox) e `prefers-reduced-motion` come 
 tutti gli elementi animati con un'unica regola sul contenitore.
 
 ### 5. Schede dell'evento
-`EventInfo.astro`: ogni sessione è una scheda `--color-surface` con ombra leggera e bordo
-irregolare sottile, icone inline (`<svg aria-hidden>` 20px) per calendario, orologio e luogo.
+`EventInfo.astro`: ogni sessione è una scheda `--color-surface` con ombra leggera e lieve
+inclinazione alternata (senza bordo irregolare: le schede restano più pulite e leggibili), icone
+inline (`<svg aria-hidden>` 20px) per calendario, orologio e luogo.
 Grid `auto-fit, minmax(16rem, 1fr)`. Età, costo e prenotazione restano sotto, in un `<dl>`.
 
 ### 6. Loghi segnaposto
@@ -97,6 +102,12 @@ verde per la pagina corrente. Niente sfondo pieno.
 
 - [La renna disegnata a mano in SVG può risultare goffa] → disegno semplice al tratto, 4 pose
   chiare (gambe raccolte, distese, ecc.); verifica visiva con screenshot.
-- [Peso del componente] → `<symbol>`/`<use>`, coordinate intere; limite 16 KB verificato.
+- [Peso del componente] → `<use>`, coordinate intere; misurato su `dist/` dopo la review:
+  13,3 KB (markup 9,8 KB con gli attributi di Astro, CSS 3,8 KB), sotto il limite di 16 KB.
+- [Loghi letti due volte dagli screen reader (fascia segnaposto più elenco testuale)] →
+  accettato finché i loghi sono segnaposto; con i loghi ufficiali si valuterà di togliere la
+  ripetizione.
+- [Percorsi assoluti (`/fonts/`, `/`)] → corretti perché il sito è su dominio radice
+  (`zootropio.gorgolab.it`); su un sottopercorso servirebbe `base` in Astro.
 - [`clip-path` su testo lungo] → solo su titoli; verifica a 320px.
 - [Font aggiuntivo da 30 KB] → solo titoli, `swap` e preload: nessun testo invisibile.

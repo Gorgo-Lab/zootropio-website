@@ -23,6 +23,11 @@
 - [x] 4.1 `scripts/smoke-test.mjs`: `404.html` attesa, senza canonical e sempre con `noindex`
 - [x] 4.2 `AGENTS.md`: nuovi componenti, font, come sostituire i loghi segnaposto
 
+## 4b. Correzioni da review
+
+- [x] 4.3 Striscia interna senza scatti: 12 fotogrammi da x=-20, scorrimento di 4 fotogrammi (un periodo delle pose); verificato confrontando i pixel a inizio e fine ciclo
+- [x] 4.4 Smoke test: link alla home in `404.html` e presenza di `fonts/fredoka-latin-wght.woff2`; fallback delle iniziali nei loghi segnaposto
+
 ## 5. Verifica
 
 - [x] 5.1 Contrasto dei token calcolato con uno script (tutte le coppie ≥ 4.5:1)

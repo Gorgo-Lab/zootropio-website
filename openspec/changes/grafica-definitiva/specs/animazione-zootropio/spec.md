@@ -7,8 +7,9 @@ accanto al titolo e occupa circa metà della larghezza. L'illustrazione, ispirat
 locandina, SHALL mostrare:
 - un tamburo nero con fessure verticali che scorrono, a simulare la rotazione;
 - sulla parete interna posteriore, una striscia chiara con i fotogrammi di una renna con la
-  sciarpa rossa, che scorre nel verso opposto alle fessure;
-- attraverso le fessure, la renna che corre a scatti su 4 fotogrammi;
+  sciarpa rossa, che scorre nel verso opposto alle fessure, in un loop senza scatti;
+- in un oblò sulla parete frontale, la renna che corre a scatti su 4 fotogrammi (ciò che si
+  vede guardando dentro lo zootropio);
 - perno e base, una stella cometa dorata che brilla e una freccia "a gesso" che indica il verso
   di rotazione.
 
