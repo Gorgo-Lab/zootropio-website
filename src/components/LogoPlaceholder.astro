@@ -15,7 +15,7 @@ const iniziali = nome
   .filter((p) => p.length > 1 && !['di', 'del', 'della', 'con'].includes(p.toLowerCase()))
   .slice(0, 2)
   .map((p) => p[0]?.toUpperCase())
-  .join('');
+  .join('') || nome.slice(0, 1).toUpperCase();
 ---
 
 <div class="logo">

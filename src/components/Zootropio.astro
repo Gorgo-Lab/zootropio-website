@@ -12,7 +12,14 @@ const PASSO = 40; // distanza tra due fessure
 const FESSURA = 12; // larghezza di una fessura
 const FOTOGRAMMA = 90; // larghezza di un fotogramma della striscia interna
 const fessure = Array.from({ length: 15 }, (_, i) => 70 - PASSO + i * PASSO);
-const fotogrammi = Array.from({ length: 8 }, (_, i) => ({ x: 70 + i * FOTOGRAMMA, posa: (i % 4) + 1 }));
+// Le pose si ripetono ogni 4 fotogrammi: la striscia scorre di 4 fotogrammi (un periodo intero)
+// per un loop senza scatti; 12 fotogrammi da x=-20 coprono l'area visibile (60–580) più lo
+// scorrimento (360).
+const POSE_STRISCIA = 4;
+const fotogrammi = Array.from({ length: 12 }, (_, i) => ({
+  x: 70 - FOTOGRAMMA + i * FOTOGRAMMA,
+  posa: (i % POSE_STRISCIA) + 1,
+}));
 const pose = [1, 2, 3, 4];
 ---
 
@@ -23,7 +30,7 @@ const pose = [1, 2, 3, 4];
     aria-hidden="true"
     focusable="false"
     xmlns="http://www.w3.org/2000/svg"
-    style={`--zt-passo: ${PASSO}px; --zt-fotogramma: ${-FOTOGRAMMA}px`}
+    style={`--zt-passo: ${PASSO}px; --zt-striscia: ${-FOTOGRAMMA * POSE_STRISCIA}px`}
   >
     <defs>
       <!-- Renna al tratto: corpo comune, zampe e sciarpa diverse per ciascuna delle 4 pose -->
@@ -255,7 +262,8 @@ const pose = [1, 2, 3, 4];
   }
 
   .zt-striscia {
-    animation: zt-striscia calc(var(--motion-zootropio-rotation) * 2.25) linear infinite;
+    /* 4 fotogrammi da 90 alla stessa velocità angolare delle fessure (passo 40): 360/40 = 9 */
+    animation: zt-striscia calc(var(--motion-zootropio-rotation) * 9) linear infinite;
   }
 
   .zt-posa {
@@ -300,7 +308,7 @@ const pose = [1, 2, 3, 4];
 
   @keyframes zt-striscia {
     to {
-      transform: translateX(var(--zt-fotogramma));
+      transform: translateX(var(--zt-striscia));
     }
   }
 

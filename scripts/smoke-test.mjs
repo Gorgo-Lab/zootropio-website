@@ -1,6 +1,6 @@
 // Smoke test della build statica: controlla dist/ senza dipendenze esterne.
 // Uso: npm run build && npm run test:dist   (rispetta SITE_URL se impostata)
-import { readdir, readFile } from 'node:fs/promises';
+import { access, readdir, readFile } from 'node:fs/promises';
 import { join, relative } from 'node:path';
 
 const DIST = 'dist';
@@ -39,6 +39,10 @@ const presenti = new Set(files.map((f) => relative(DIST, f)));
 for (const pagina of PAGINE_ATTESE) {
   if (!presenti.has(pagina)) problemi.push(`pagina mancante: ${pagina}`);
 }
+
+// Il font dei titoli è servito dal sito (nessuna richiesta a domini esterni).
+const FONT = 'fonts/fredoka-latin-wght.woff2';
+await access(join(DIST, FONT)).catch(() => problemi.push(`file mancante: ${FONT}`));
 
 const siteYaml = await readFile('src/data/site.yaml', 'utf8');
 const bozzaMatch = siteYaml.match(/^\s*bozza:\s*(true|false)\b/m);
@@ -106,6 +110,7 @@ for (const file of files) {
   if (nome === '404.html') {
     if (canonical) problemi.push(`${nome}: non deve avere il canonical`);
     if (!noindex) problemi.push(`${nome}: deve avere il noindex`);
+    if (!html.includes('href="/"')) problemi.push(`${nome}: manca il link alla home`);
     continue;
   }
 
