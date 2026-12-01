@@ -12,9 +12,13 @@
 ## 3. Contenuti e documentazione
 
 - [x] 3.1 Aggiornare i testi: Gorgo Lab → Martelab Gorgonzola (`chi-siamo.md`, `come-lo-abbiamo-costruito.md`, frontmatter), mutoscopio e attività della locandina in `home.md`, paragrafo sul mutoscopio in `storia.md`, enti sostenitori in `chi-siamo.md`
-- [x] 3.2 Aggiornare `openspec/config.yaml` (context), `AGENTS.md` e `README.md` con il nome dell'organizzatore e le due date
+- [x] 3.2 Aggiornare `openspec/config.yaml` (context), `AGENTS.md` e `README.md` con il nome dell'organizzatore, le due date e l'URL pubblico del sito
 
-## 4. Verifica
+## 4. Correzioni da review
+
+- [x] 4.0 "Workshop" → "laboratorio" nei testi; marcatori `DA VERIFICARE` sulle affermazioni dedotte; `aria-label` sull'elenco delle sessioni; un solo errore per turno invertito; smoke test che verifica in home ogni data di `evento.sessioni`
+
+## 5. Verifica
 
 - [x] 4.1 Verificare la validazione: build fallita con sessione senza orario, turno invertito, turni sovrapposti, sessioni fuori ordine, turni e orario insieme; poi ripristinare con una copia di backup (non `git checkout`)
 - [x] 4.2 Verificare l'output: due sessioni in home con `<time>` corretti, "14:00–15:30 e 15:45–17:15", "pomeriggio", footer con partner e contributo, nessun "Gorgo Lab" in pagine e dati

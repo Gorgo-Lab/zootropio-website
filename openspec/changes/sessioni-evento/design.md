@@ -63,6 +63,12 @@ senza URL è testo semplice. Lo stesso vale per gli organizzatori (URL ora facol
   prenotazione) resta `# MOCK` o `DA VERIFICARE`.
 - In `storia.md` un paragrafo sul mutoscopio, con formulazione prudente sulle date.
 
+### 7. Smoke test sulle sessioni
+`scripts/smoke-test.mjs` estrae da `site.yaml` le date delle sessioni (regex sulle righe
+`- data:`) e verifica che `index.html` contenga ogni `datetime` corrispondente: una regressione
+del riquadro che perde una data fa fallire la CI. Le validazioni dello schema restano verificate
+a mano (casi elencati nei task): rischio accettato per un sito temporaneo.
+
 ## Risks / Trade-offs
 
 - [Schema incompatibile con il `site.yaml` precedente] → il file viene migrato nella stessa

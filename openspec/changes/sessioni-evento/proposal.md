@@ -19,7 +19,7 @@ così il sito non può dire ai genitori quando e dove andare.
 - Dati reali dalla locandina: titolo "Laboratorio creativo di animazione", organizzatori,
   sessioni. Restano mock contatti, età, costo, prenotazione e l'URL di Martelab.
 - Testi: Gorgo Lab → Martelab Gorgonzola; nella home e nella storia compaiono mutoscopio,
-  collage e coloritura, come nella locandina. Aggiornati contesto OpenSpec, `AGENTS.md`,
+  collage e coloritura, come nella locandina; "workshop" diventa "laboratorio". Aggiornati contesto OpenSpec, `AGENTS.md`,
   `README.md`.
 
 Fuori scope: grafica, loghi (change `grafica-definitiva`), contatti reali.
@@ -36,6 +36,8 @@ Nessuna.
   URL organizzatori facoltativo, partner e contributo) e nuove regole di validazione delle
   sessioni.
 - `pagine-contenuto`: riquadro dell'evento con più sessioni e turni.
+- `layout-sito`: footer con partner e contributo; enti senza URL come testo semplice.
+- `deploy-sito`: lo smoke test verifica che ogni sessione del file dati compaia in home.
 - `contenuti-pagine`: "Chi siamo" presenta Martelab Gorgonzola, Visioni d'Arte ETS e gli enti
   che sostengono il progetto.
 
@@ -44,4 +46,5 @@ Nessuna.
 - Modificati: `src/data/site.yaml`, `src/content.config.ts`, `src/lib/format.ts`,
   `src/components/EventInfo.astro`, `src/components/SiteFooter.astro`, `src/content/pages/*.md`,
   `openspec/config.yaml`, `AGENTS.md`, `README.md`.
-- Nessuna dipendenza nuova. Lo smoke test non cambia.
+- Modificato anche `scripts/smoke-test.mjs` (controllo delle sessioni in home).
+- Nessuna dipendenza nuova.
