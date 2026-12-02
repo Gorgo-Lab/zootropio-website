@@ -39,7 +39,9 @@ Nessuna.
 
 ### Modified Capabilities
 
-- `dati-sito`: `ospitanti` al posto di `partner`, campo `evento.posti`.
+- `dati-sito`: `ospitanti` al posto di `partner` (anche nel requisito sul campo `logo`), campo
+  `evento.posti`.
+- `identita-visiva`: fascia loghi con organizzatori, ospitanti e contributo.
 - `layout-sito`: footer con "Ospitato da" al posto di "In collaborazione con".
 - `pagine-contenuto`: riquadro dell'evento con i posti.
 - `contenuti-pagine`: "Chi siamo" presenta Martelab come associazione che co-gestisce il Gorgo
