@@ -11,12 +11,12 @@ interface Props {
 const { site } = Astro.props;
 const { contatti } = site;
 const enti = [
-  { titolo: 'In collaborazione con', lista: site.partner },
+  { titolo: 'Ospitato da', lista: site.ospitanti },
   { titolo: 'Con il contributo di', lista: site.contributo },
 ];
 // Fascia loghi come nella locandina: logo ufficiale se indicato in site.yaml, altrimenti segnaposto.
 const forme = ['cerchio', 'quadrato', 'esagono'] as const;
-const loghiPrincipali = [...site.organizzatori, ...site.partner].map((e, i) => ({
+const loghiPrincipali = [...site.organizzatori, ...site.ospitanti].map((e, i) => ({
   nome: e.nome,
   logo: e.logo,
   forma: forme[i % forme.length],

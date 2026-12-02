@@ -53,7 +53,7 @@ const logo = z
   .regex(/^\/loghi\/[\w.-]+\.(svg|webp|png)$/, 'deve essere un file in /loghi/ (svg, webp o png)')
   .refine((percorso) => existsSync(`public${percorso}`), 'file non trovato in public/loghi/');
 
-/** Ente citato nel sito (organizzatori, partner, contributo): URL e logo facoltativi. */
+/** Ente citato nel sito (organizzatori, ospitanti, contributo): URL e logo facoltativi. */
 const ente = z.object({ nome: z.string().min(1), url: httpUrl.optional(), logo: logo.optional() });
 
 const percorso = z
@@ -88,13 +88,15 @@ const site = defineCollection({
         }),
       eta: z.string().min(1),
       costo: z.string().min(1),
+      posti: z.string().min(1).optional(),
       prenotazione: z.object({ testo: z.string().min(1), url: httpUrl.optional() }),
       note: z.string().min(1).optional(),
     }),
     organizzatori: z
       .array(ente.extend({ descrizione: z.string().min(1) }))
       .min(1),
-    partner: z.array(ente).default([]),
+    /** Enti che ospitano l'evento (footer: "Ospitato da"). */
+    ospitanti: z.array(ente).default([]),
     contributo: z.array(ente).default([]),
     contatti: z.object({
       email: z.email({ error: 'deve essere un indirizzo email valido' }),
@@ -110,7 +112,8 @@ const site = defineCollection({
       })
       .default({}),
     navigazione: z.array(z.object({ etichetta: z.string().min(1), percorso })).min(1),
-  }),
+    // strict: una chiave non prevista (refuso o campo rinominato, es. "partner") blocca la build.
+  }).strict(),
 });
 
 const pages = defineCollection({
