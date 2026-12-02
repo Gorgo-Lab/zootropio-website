@@ -22,7 +22,10 @@ esterne e MUST terminare con codice diverso da zero, elencando i problemi, se:
 - una data di `evento.sessioni` in `src/data/site.yaml` non compare in `index.html` come
   `<time datetime="AAAA-MM-GG">`;
 - `index.html` non contiene, nella label dell'illustrazione dello zootropio, la checkbox di
-  pausa `.zootropio-pausa` con il nome accessibile "Ferma l'animazione dello zootropio".
+  pausa `.zootropio-pausa` con il nome accessibile "Ferma l'animazione dello zootropio";
+- `src/data/site.yaml` ha `posti` e `index.html` non mostra la voce "Posti", oppure ha
+  `ospitanti` non vuoto e il footer non mostra "Ospitato da";
+- `index.html` contiene il segnaposto `{email}` non sostituito.
 
 #### Scenario: Build corretta
 - **WHEN** si esegue `npm run build && npm run test:dist` sul codice corrente
@@ -54,6 +57,11 @@ esterne e MUST terminare con codice diverso da zero, elencando i problemi, se:
 - **WHEN** `index.html` non contiene la checkbox `.zootropio-pausa` nella label
   dell'illustrazione
 - **THEN** `npm run test:dist` fallisce indicando il controllo di pausa mancante
+
+#### Scenario: Voci facoltative mancanti
+- **WHEN** `src/data/site.yaml` ha `posti` o `ospitanti` e `index.html` non mostra "Posti" o
+  "Ospitato da"
+- **THEN** `npm run test:dist` fallisce indicando la voce mancante
 
 ### Requirement: Integrazione continua
 Ogni pull request e ogni push verso `develop` o `main` SHALL eseguire su GitHub Actions, con
