@@ -9,7 +9,10 @@ interface Props {
   site: SiteData;
 }
 
-const { evento } = Astro.props.site;
+const { evento, contatti } = Astro.props.site;
+
+// Nel testo di prenotazione "{email}" diventa l'email dei contatti: l'indirizzo sta in un solo punto.
+const partiPrenotazione = evento.prenotazione.testo.split('{email}');
 
 // Icone decorative al tratto (24×24).
 const icone = {
@@ -60,14 +63,29 @@ const icone = {
         <dt>Costo</dt>
         <dd>{evento.costo}</dd>
       </div>
+      {
+        evento.posti && (
+          <div>
+            <dt>Posti</dt>
+            <dd>{evento.posti}</dd>
+          </div>
+        )
+      }
       <div>
         <dt>Prenotazione</dt>
         <dd>
           {
             evento.prenotazione.url ? (
-              <ExternalLink href={evento.prenotazione.url}>{evento.prenotazione.testo}</ExternalLink>
+              <ExternalLink href={evento.prenotazione.url}>
+                {partiPrenotazione.join(contatti.email)}
+              </ExternalLink>
             ) : (
-              evento.prenotazione.testo
+              partiPrenotazione.map((parte, i) => (
+                <>
+                  {i > 0 && <a href={`mailto:${contatti.email}`}>{contatti.email}</a>}
+                  {parte}
+                </>
+              ))
             )
           }
         </dd>

@@ -27,48 +27,55 @@ site:
           - inizio: "15:45"
             fine: "17:15"
         luogo:
-          nome: Lab 4
-          # indirizzo: facoltativo # DA VERIFICARE: indirizzo di Lab 4
+          nome: Lab 4 – nuovi spazi di Ca' Busca
+          indirizzo: Vicolo Ca' Busca 5, Gorgonzola
       - data: "2027-01-09"
         orario: pomeriggio
         luogo:
           nome: Sala conferenze nuova, Ca' Busca
-          # indirizzo: facoltativo
-    eta: dai 6 ai 12 anni # MOCK
-    costo: Gratuito, su prenotazione # MOCK
+          indirizzo: Vicolo Ca' Busca 5, Gorgonzola
+    eta: dai 6 ai 12 anni
+    costo: Gratuito, su prenotazione
+    posti: "Massimo 20 bambini per turno: i due turni sono la stessa esperienza, ripetuta" # facoltativo
     prenotazione:
       # Se c'è "url", "testo" diventa il link (es. "Compila il modulo di prenotazione").
-      testo: Prenota scrivendo un'email con nome ed età del bambino. # MOCK
-      # url: https://esempio.org/modulo # facoltativo, link a un modulo di prenotazione
-    note: I genitori possono restare durante il laboratorio. # MOCK - facoltativo
+      # Nel testo, {email} diventa un link all'email di "contatti" (l'indirizzo è scritto una volta sola).
+      # DA VERIFICARE: come si prenota per il 9 gennaio
+      testo: "Per il 19 dicembre scrivi a {email} indicando nome ed età del bambino, un numero di telefono e il turno scelto. Per il 9 gennaio le modalità di prenotazione saranno comunicate a breve."
+    note: I genitori possono restare durante il laboratorio. # facoltativo
 
   # "url" è facoltativo: senza, il nome compare come testo semplice.
   # "logo" è facoltativo: file in public/loghi/ (svg, webp o png); senza, nel footer compare
   # un segnaposto con le iniziali.
   organizzatori:
     - nome: Martelab Gorgonzola
-      descrizione: Il laboratorio dove lo zootropio è stato progettato e costruito. # MOCK
-      # url: https://... # MOCK - sito di Martelab da inserire
+      descrizione: Associazione che co-gestisce il Gorgo Lab, il makerspace di Gorgonzola.
+      url: https://www.gorgolab.it
       logo: /loghi/martelab.webp
     - nome: Visioni d'Arte ETS
       descrizione: Associazione che promuove arti, mestieri e cinema e la bellezza del fare con le mani.
       url: https://www.resanimatastudio.com/visioni-d-arte-ets
       logo: /loghi/visioni-darte.webp
 
-  # Enti mostrati nel footer, facoltativi.
-  partner:
-    - nome: Ca' Busca # DA VERIFICARE: partner o solo sede della seconda data?
+  # Enti mostrati nel footer, facoltativi: chi ospita l'evento ("Ospitato da") e chi lo
+  # sostiene ("Con il contributo di").
+  ospitanti:
+    - nome: Ca' Busca
       logo: /loghi/ca-busca.svg
   contributo:
     - nome: Città di Gorgonzola
       logo: /loghi/citta-di-gorgonzola.webp
 
   contatti:
-    email: info@example.org # MOCK
-    telefono: "+39 000 000 0000" # MOCK - facoltativo, tra virgolette
-    social: # facoltativo
+    email: info@martelab.it
+    # telefono: "+39 ..." # facoltativo, tra virgolette
+    social: # facoltativo: profili e siti, mostrati nei contatti del footer
       - etichetta: Instagram Visioni d'Arte
         url: https://www.instagram.com/visionidarte.ets/
+      - etichetta: Sito di Visioni d'Arte
+        url: https://www.resanimatastudio.com/visioni-d-arte-ets
+      - etichetta: Gorgo Lab
+        url: https://www.gorgolab.it
 
   # Titolo e descrizione di ogni pagina sono nel frontmatter dei file Markdown;
   # qui solo l'immagine di anteprima per i social.

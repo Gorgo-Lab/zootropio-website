@@ -40,18 +40,19 @@ corrette e prudenti sulle date incerte.
   passaggio dallo zootropio al cinema
 
 ### Requirement: Contenuto di "Chi siamo"
-`chi-siamo.md` SHALL presentare gli organizzatori (Martelab Gorgonzola, Visioni d'Arte ETS) e
-il loro ruolo nel progetto, citare chi sostiene o ospita l'iniziativa (Città di Gorgonzola,
-Ca' Busca) e invitare a contattarli. I recapiti MUST NOT essere scritti nel testo: sono nel
-footer, che li legge dal file dati.
+`chi-siamo.md` SHALL presentare gli organizzatori, cioè Martelab Gorgonzola (l'associazione che
+co-gestisce il Gorgo Lab, il makerspace di Gorgonzola) e Visioni d'Arte ETS, con il loro ruolo
+nel progetto. SHALL citare chi ospita e sostiene l'iniziativa (Ca' Busca, Città di Gorgonzola) e
+invitare a contattarli. I recapiti MUST NOT essere scritti nel testo: sono nel footer, che li
+legge dal file dati.
 
 #### Scenario: Organizzatori presentati
 - **WHEN** si apre `/chi-siamo/`
 - **THEN** la pagina ha una sezione per ciascun organizzatore
 
-#### Scenario: Nome dell'organizzatore
-- **WHEN** si cerca "Gorgo Lab" in `src/content/pages/` e `src/data/site.yaml`
-- **THEN** non si trova
+#### Scenario: Martelab e Gorgo Lab
+- **WHEN** si apre `/chi-siamo/`
+- **THEN** la sezione su Martelab spiega che l'associazione co-gestisce il Gorgo Lab
 
 ### Requirement: Marcatura delle affermazioni non verificate
 Ogni affermazione dei testi non verificata con una fonte o con gli organizzatori SHALL essere

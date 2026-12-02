@@ -75,7 +75,7 @@
   --page-gutter: var(--space-md);
 
   /* Zootropio animato (home) */
-  --motion-zootropio-rotation: 0.75s; /* tempo in cui il tamburo avanza di una fessura */
+  --motion-zootropio-rotation: 0.55s; /* tempo in cui il tamburo avanza di una fessura */
   --motion-zootropio-frame: 0.4s; /* ciclo completo dei 4 fotogrammi della renna */
   --motion-zootropio-twinkle: 2.4s; /* scintillio della stella */
 }

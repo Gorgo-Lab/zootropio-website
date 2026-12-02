@@ -10,12 +10,14 @@ schema: spec-driven
 #     Domain: e-commerce platform
 
 context: |
-  Progetto: sito web statico temporaneo per lo "Zootropio di Natale" costruito al Martelab
-  Gorgonzola insieme all'associazione Visioni d'Arte ETS, con il contributo della Città di
-  Gorgonzola. Sito pubblicato su https://zootropio.gorgolab.it.
-  Evento: "Laboratorio creativo di animazione" per bambini (zootropio e mutoscopio), il 19
-  dicembre 2026 in due turni (Lab 4) e il 9 gennaio 2027 (Ca' Busca). I bambini creano
-  animazioni da inserire nello zootropio. Pubblico del sito: i genitori dei bambini.
+  Progetto: sito web statico temporaneo per lo "Zootropio di Natale", costruito dai soci di
+  Martelab Gorgonzola (associazione che co-gestisce il Gorgo Lab, makerspace di Gorgonzola)
+  insieme all'associazione Visioni d'Arte ETS, con il contributo della Città di Gorgonzola.
+  Sito pubblicato su https://zootropio.gorgolab.it.
+  Evento: "Laboratorio creativo di animazione" per bambini (zootropio e mutoscopio), ospitato
+  dal centro culturale Ca' Busca: il 19 dicembre 2026 in due turni (Lab 4) e il 9 gennaio 2027
+  (Sala conferenze nuova). I bambini creano animazioni da inserire nello zootropio.
+  Pubblico del sito: i genitori dei bambini.
   Pagine previste: home (info evento + animazione leggera di uno zootropio che ruota),
   come l'abbiamo costruito, cenni storici sullo zootropio, contatti / chi siamo.
 

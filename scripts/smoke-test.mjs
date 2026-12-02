@@ -57,6 +57,14 @@ if (presenti.has('index.html')) {
   for (const data of dateSessioni) {
     if (!home.includes(`datetime="${data}"`)) problemi.push(`index.html: manca la sessione del ${data}`);
   }
+  // Voci facoltative mostrate solo se presenti nei dati.
+  if (/^\s*posti:/m.test(siteYaml) && !/<dt[^>]*>Posti<\/dt>/.test(home)) {
+    problemi.push('index.html: manca la voce "Posti" del riquadro');
+  }
+  if (/^\s*ospitanti:\s*\n\s*-/m.test(siteYaml) && !home.includes('Ospitato da')) {
+    problemi.push('index.html: manca "Ospitato da" nel footer');
+  }
+  if (home.includes('{email}')) problemi.push('index.html: segnaposto {email} non sostituito');
   // Pausa dello zootropio (WCAG 2.2.2): checkbox nella label dell'illustrazione, con nome accessibile.
   const pausa = home.match(/<label class="zootropio-box"[^>]*>([\s\S]*?)<\/label>/)?.[1] ?? '';
   if (!/<input class="zootropio-pausa[^"]*"[^>]*type="checkbox"/.test(pausa)) {
