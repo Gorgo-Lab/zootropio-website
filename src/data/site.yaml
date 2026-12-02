@@ -43,19 +43,25 @@ site:
     note: I genitori possono restare durante il laboratorio. # MOCK - facoltativo
 
   # "url" è facoltativo: senza, il nome compare come testo semplice.
+  # "logo" è facoltativo: file in public/loghi/ (svg, webp o png); senza, nel footer compare
+  # un segnaposto con le iniziali.
   organizzatori:
     - nome: Martelab Gorgonzola
       descrizione: Il laboratorio dove lo zootropio è stato progettato e costruito. # MOCK
       # url: https://... # MOCK - sito di Martelab da inserire
+      logo: /loghi/martelab.webp
     - nome: Visioni d'Arte ETS
       descrizione: Associazione che promuove arti, mestieri e cinema e la bellezza del fare con le mani.
       url: https://www.resanimatastudio.com/visioni-d-arte-ets
+      logo: /loghi/visioni-darte.webp
 
   # Enti mostrati nel footer, facoltativi.
   partner:
     - nome: Ca' Busca # DA VERIFICARE: partner o solo sede della seconda data?
+      logo: /loghi/ca-busca.svg
   contributo:
     - nome: Città di Gorgonzola
+      logo: /loghi/citta-di-gorgonzola.webp
 
   contatti:
     email: info@example.org # MOCK

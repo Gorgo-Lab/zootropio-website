@@ -12,13 +12,17 @@ esterne e MUST terminare con codice diverso da zero, elencando i problemi, se:
 - un elemento `<script>`, `<link>`, `<img>`, `<iframe>`, `<source>`, `<video>` o `<audio>`
   carica una risorsa da `http(s)://` o `//` in uno qualsiasi degli attributi `src`, `href`,
   `srcset`, `poster`, tranne `<link rel="canonical">`;
+- un `<img>` non ha l'attributo `alt`, oppure il suo `src` locale non corrisponde a un file in
+  `dist/`;
 - `SITE_URL` è impostata e una pagina diversa da `404.html` non ha il canonical con
   quell'origine, oppure non è impostata e una pagina ha il canonical; `404.html` MUST NOT
   avere il canonical;
 - il `noindex` di una pagina diversa da `404.html` non corrisponde al flag `bozza` di
-  `src/data/site.yaml`; `404.html` MUST avere sempre il `noindex`;
+  `src/data/site.yaml`; `404.html` MUST avere sempre il `noindex` e un link alla home;
 - una data di `evento.sessioni` in `src/data/site.yaml` non compare in `index.html` come
-  `<time datetime="AAAA-MM-GG">`.
+  `<time datetime="AAAA-MM-GG">`;
+- `index.html` non contiene, nella label dell'illustrazione dello zootropio, la checkbox di
+  pausa `.zootropio-pausa` con il nome accessibile "Ferma l'animazione dello zootropio".
 
 #### Scenario: Build corretta
 - **WHEN** si esegue `npm run build && npm run test:dist` sul codice corrente
@@ -38,8 +42,18 @@ esterne e MUST terminare con codice diverso da zero, elencando i problemi, se:
 - **THEN** `npm run test:dist` fallisce indicando la sessione mancante
 
 #### Scenario: Pagina 404
-- **WHEN** `dist/404.html` ha un canonical o non ha il `noindex`
+- **WHEN** `dist/404.html` ha un canonical, non ha il `noindex` o non ha un link a `/`
 - **THEN** `npm run test:dist` fallisce indicando il problema
+
+#### Scenario: Immagine rotta o senza alt
+- **WHEN** una pagina contiene `<img src="/loghi/ca-busca.svg">` e il file non è in `dist/`, o
+  un `<img>` non ha `alt`
+- **THEN** `npm run test:dist` fallisce indicando la pagina e l'immagine
+
+#### Scenario: Pausa dello zootropio mancante
+- **WHEN** `index.html` non contiene la checkbox `.zootropio-pausa` nella label
+  dell'illustrazione
+- **THEN** `npm run test:dist` fallisce indicando il controllo di pausa mancante
 
 ### Requirement: Integrazione continua
 Ogni pull request e ogni push verso `develop` o `main` SHALL eseguire su GitHub Actions, con
