@@ -20,7 +20,9 @@ esterne e MUST terminare con codice diverso da zero, elencando i problemi, se:
 - il `noindex` di una pagina diversa da `404.html` non corrisponde al flag `bozza` di
   `src/data/site.yaml`; `404.html` MUST avere sempre il `noindex` e un link alla home;
 - una data di `evento.sessioni` in `src/data/site.yaml` non compare in `index.html` come
-  `<time datetime="AAAA-MM-GG">`.
+  `<time datetime="AAAA-MM-GG">`;
+- `index.html` non contiene, nella label dell'illustrazione dello zootropio, la checkbox di
+  pausa `.zootropio-pausa` con il nome accessibile "Ferma l'animazione dello zootropio".
 
 #### Scenario: Build corretta
 - **WHEN** si esegue `npm run build && npm run test:dist` sul codice corrente
@@ -47,6 +49,11 @@ esterne e MUST terminare con codice diverso da zero, elencando i problemi, se:
 - **WHEN** una pagina contiene `<img src="/loghi/ca-busca.svg">` e il file non è in `dist/`, o
   un `<img>` non ha `alt`
 - **THEN** `npm run test:dist` fallisce indicando la pagina e l'immagine
+
+#### Scenario: Pausa dello zootropio mancante
+- **WHEN** `index.html` non contiene la checkbox `.zootropio-pausa` nella label
+  dell'illustrazione
+- **THEN** `npm run test:dist` fallisce indicando il controllo di pausa mancante
 
 ### Requirement: Integrazione continua
 Ogni pull request e ogni push verso `develop` o `main` SHALL eseguire su GitHub Actions, con
