@@ -39,8 +39,9 @@ site:
     posti: "Massimo 20 bambini per turno: i due turni sono la stessa esperienza, ripetuta" # facoltativo
     prenotazione:
       # Se c'è "url", "testo" diventa il link (es. "Compila il modulo di prenotazione").
+      # Nel testo, {email} diventa un link all'email di "contatti" (l'indirizzo è scritto una volta sola).
       # DA VERIFICARE: come si prenota per il 9 gennaio
-      testo: Per il 19 dicembre scrivi a info@martelab.it indicando nome ed età del bambino, un numero di telefono e il turno scelto.
+      testo: "Per il 19 dicembre scrivi a {email} indicando nome ed età del bambino, un numero di telefono e il turno scelto. Per il 9 gennaio le modalità di prenotazione saranno comunicate a breve."
     note: I genitori possono restare durante il laboratorio. # facoltativo
 
   # "url" è facoltativo: senza, il nome compare come testo semplice.

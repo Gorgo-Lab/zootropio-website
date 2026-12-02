@@ -10,8 +10,8 @@ preparato il laboratorio.
 ## Martelab Gorgonzola
 
 Martelab è l'associazione che co-gestisce il **Gorgo Lab**, il makerspace di Gorgonzola: un
-laboratorio condiviso dove si progetta e si costruisce, tra fabbricazione digitale e lavoro
-manuale. Lo zootropio di Natale è stato costruito dai soci di Martelab proprio nel Gorgo Lab.
+laboratorio condiviso dove si progetta e si costruisce con la fabbricazione digitale. Lo
+zootropio di Natale è stato costruito dai soci di Martelab proprio nel Gorgo Lab.
 <!-- DA VERIFICARE: 2-3 righe in più su Martelab (chi è, cosa fa) -->
 
 ## Visioni d'Arte ETS
