@@ -36,8 +36,16 @@ il loop resta continuo.
 
 ## Risks / Trade-offs
 
-- [Chi non sa del tocco non scopre la pausa] → è la stessa interazione di molti video e
-  GIF; il suggerimento compare al focus da tastiera; chi è sensibile al movimento ha
-  comunque `prefers-reduced-motion`.
-- [Movimento più veloce] → resta sotto i 3 lampeggi al secondo (nessun lampeggiamento: solo
-  traslazioni e un cambio di posa ogni 0,1 s di una piccola figura).
+- [Chi usa mouse o touch non ha indizi visivi che lo zootropio si fermi al tocco] → **rischio
+  accettato** dall'utente scegliendo di non avere controlli visibili: è l'interazione comune di
+  video e GIF, il suggerimento compare al focus da tastiera, gli screen reader leggono il nome
+  del controllo e chi è sensibile al movimento ha `prefers-reduced-motion`. Un suggerimento
+  all'`:hover` è stato scartato per non aggiungere testo sopra l'illustrazione.
+- [Movimento più veloce] → la renna cambia posa 10 volte al secondo (ogni 0,1 s), ma non è un
+  lampeggio: è il cambio di forma di una figura piccola, senza variazioni di luminosità a pieno
+  campo, quindi fuori dall'ambito di WCAG 2.3.1 (tre lampeggi).
+- [Doppio tocco] → `touch-action: manipulation` evita lo zoom del browser e `user-select: none`
+  la selezione del testo nascosto; due tocchi rapidi fermano e riavviano, come atteso.
+- [Una regressione può togliere la pausa senza errori] → lo smoke test verifica in
+  `index.html` la checkbox `.zootropio-pausa` nella label dell'illustrazione e il suo nome
+  accessibile.

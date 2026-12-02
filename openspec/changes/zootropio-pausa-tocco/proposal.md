@@ -24,8 +24,10 @@ Nessuna.
 
 - `animazione-zootropio`: controllo di pausa sull'illustrazione stessa invece che con una
   casella visibile.
+- `deploy-sito`: lo smoke test verifica che il controllo di pausa sia presente in home.
 
 ## Impact
 
-- Modificati: `src/components/Zootropio.astro`, `src/styles/tokens.css`.
+- Modificati: `src/components/Zootropio.astro`, `src/styles/tokens.css`,
+  `scripts/smoke-test.mjs`.
 - Nessuna dipendenza nuova.
