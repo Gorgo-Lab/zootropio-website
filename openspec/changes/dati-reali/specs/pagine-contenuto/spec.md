@@ -36,3 +36,7 @@ prescindere dal fuso orario della macchina di build.
 #### Scenario: Prenotazione senza link
 - **WHEN** `evento.prenotazione.url` è assente
 - **THEN** il riquadro mostra il testo della prenotazione senza link
+
+#### Scenario: Email nel testo di prenotazione
+- **WHEN** `evento.prenotazione.testo` contiene `{email}`
+- **THEN** il riquadro mostra al suo posto `contatti.email` come link `mailto:`

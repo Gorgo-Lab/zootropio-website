@@ -31,14 +31,18 @@ Entrambe le sessioni hanno indirizzo "Vicolo Ca' Busca 5, Gorgonzola". Lab 4 div
 del progetto).
 
 ### 4. Prenotazione
-Testo: "Per il 19 dicembre scrivi a info@martelab.it indicando nome ed età del bambino, un
-numero di telefono e il turno scelto." Non esiste un modulo, quindi niente `url`. La modalità
-per il 9 gennaio non è stata indicata: commento `# DA VERIFICARE` in `site.yaml`.
+Testo: "Per il 19 dicembre scrivi a {email} indicando nome ed età del bambino, un numero di
+telefono e il turno scelto. Per il 9 gennaio le modalità di prenotazione saranno comunicate a
+breve." Non esiste un modulo, quindi niente `url`. `{email}` è un segnaposto che `EventInfo`
+sostituisce con `contatti.email` come link `mailto:`: l'indirizzo resta scritto in un solo
+punto del file dati. La modalità per il 9 gennaio non è stata indicata: il testo lo dice ai
+genitori e `site.yaml` ha un commento `# DA VERIFICARE`.
 
 ### 5. Contatti
 Email `info@martelab.it`; telefono rimosso (il campo è facoltativo). Social e siti: Instagram
 di Visioni d'Arte, sito di Visioni d'Arte, sito del Gorgo Lab. Martelab ha `url`
-`https://www.gorgolab.it`.
+`https://www.gorgolab.it`. I due siti compaiono sia come link degli organizzatori sia nei
+contatti: è voluto, sono i link indicati dagli organizzatori per i contatti.
 
 ### 6. Testi
 Solo fatti forniti; dove una risposta manca resta il marcatore. La frase sullo zootropio

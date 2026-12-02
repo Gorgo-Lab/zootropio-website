@@ -42,6 +42,7 @@ Nessuna.
 - `dati-sito`: `ospitanti` al posto di `partner` (anche nel requisito sul campo `logo`), campo
   `evento.posti`.
 - `identita-visiva`: fascia loghi con organizzatori, ospitanti e contributo.
+- `deploy-sito`: lo smoke test verifica "Posti", "Ospitato da" e il segnaposto `{email}`.
 - `layout-sito`: footer con "Ospitato da" al posto di "In collaborazione con".
 - `pagine-contenuto`: riquadro dell'evento con i posti.
 - `contenuti-pagine`: "Chi siamo" presenta Martelab come associazione che co-gestisce il Gorgo
@@ -51,4 +52,5 @@ Nessuna.
 
 - Modificati: `src/data/site.yaml`, `src/content.config.ts`, `src/components/EventInfo.astro`,
   `src/components/SiteFooter.astro`, `src/content/pages/home.md`, `chi-siamo.md`,
-  `come-lo-abbiamo-costruito.md`, `src/styles/tokens.css`, `openspec/config.yaml`, `AGENTS.md`.
+  `come-lo-abbiamo-costruito.md`, `src/styles/tokens.css`, `scripts/smoke-test.mjs`,
+  `openspec/config.yaml`. `AGENTS.md` non cita `partner`: nessuna modifica necessaria.

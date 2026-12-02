@@ -13,11 +13,17 @@
 - [x] 3.1 `home.md`: chi conduce, materiale, niente vestiti né merenda, template da colorare, gruppi, foto, zootropio in biblioteca; marcatori chiusi rimossi
 - [x] 3.2 `chi-siamo.md`: Martelab e Gorgo Lab, ruolo di Visioni d'Arte, Ca' Busca come sede
 - [x] 3.3 `come-lo-abbiamo-costruito.md`: strisce di carta, circa 30 cm, motore, taglio laser e stampa 3D, soci Martelab nel Gorgo Lab
-- [x] 3.4 `openspec/config.yaml` (context) e `AGENTS.md` dove citano partner o il ruolo degli enti
+- [x] 3.4 `openspec/config.yaml` (context) con il ruolo degli enti; `AGENTS.md` verificato, non cita partner
 
 ## 4. Animazione
 
 - [x] 4.1 `tokens.css`: `--motion-zootropio-rotation: 0.55s`
+
+## 4b. Correzioni da review
+
+- [x] 4.2 Prenotazione: segnaposto `{email}` sostituito da `EventInfo` con link `mailto:`; frase sulle modalità del 9 gennaio
+- [x] 4.3 Smoke test: "Posti", "Ospitato da" e `{email}` non sostituito; verificato su una copia alterata di `dist/`
+- [x] 4.4 `chi-siamo.md`: tolta l'affermazione non fornita ("lavoro manuale")
 
 ## 5. Verifica
 
