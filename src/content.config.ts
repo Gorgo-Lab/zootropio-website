@@ -1,3 +1,4 @@
+import { existsSync } from 'node:fs';
 import { defineCollection } from 'astro:content';
 import { file, glob } from 'astro/loaders';
 import { z } from 'astro/zod';
@@ -47,7 +48,13 @@ const sessione = z
   });
 
 /** Ente citato nel sito (partner, contributo): URL facoltativo. */
-const ente = z.object({ nome: z.string().min(1), url: httpUrl.optional() });
+/** Logo di un ente: file in public/loghi/ che deve esistere (la build parte dalla root). */
+const logo = z
+  .string()
+  .regex(/^\/loghi\/[\w.-]+\.(svg|webp|png)$/, 'deve essere un file in /loghi/ (svg, webp o png)')
+  .refine((percorso) => existsSync(`public${percorso}`), 'file non trovato in public/loghi/');
+
+const ente = z.object({ nome: z.string().min(1), url: httpUrl.optional(), logo: logo.optional() });
 
 const percorso = z
   .string()
@@ -85,7 +92,7 @@ const site = defineCollection({
       note: z.string().min(1).optional(),
     }),
     organizzatori: z
-      .array(z.object({ nome: z.string().min(1), descrizione: z.string().min(1), url: httpUrl.optional() }))
+      .array(ente.extend({ descrizione: z.string().min(1) }))
       .min(1),
     partner: z.array(ente).default([]),
     contributo: z.array(ente).default([]),

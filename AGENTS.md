@@ -37,6 +37,7 @@ astro.config.mjs          configurazione Astro (host/porta del server, `site` da
 mise.toml                 versione di Node e variabili d'ambiente
 public/                   file statici serviti così come sono (favicon, immagini)
 public/fonts/             Fredoka (titoli, woff2) con la licenza OFL.txt
+public/loghi/             loghi ufficiali degli enti (footer), referenziati da site.yaml
 src/data/site.yaml        TUTTI i dati del sito: evento, organizzatori, contatti, SEO, menu, flag `bozza`
 src/content/pages/*.md    testo delle pagine, un file per pagina (frontmatter: title, description)
 src/content.config.ts     collection `site` e `pages` con gli schemi di validazione
@@ -70,9 +71,10 @@ openspec/                 specifiche (specs/) e change in corso/archiviate (chan
   `astro.config.mjs`). Elenco dei punti aperti: `grep -rn "DA VERIFICARE" src/content`.
 - URL pubblico: variabile d'ambiente `SITE_URL` al momento della build (abilita canonical e
   Open Graph assoluti). Non va nel file dati.
-- Loghi: oggi il footer mostra segnaposto neutri (`LogoPlaceholder`) per organizzatori,
-  partner e contributo. Per i loghi ufficiali: file SVG o PNG in `public/loghi/`, un campo
-  `logo` facoltativo negli enti di `site.yaml` e un `<img>` al posto del segnaposto.
+- Loghi del footer: file in `public/loghi/` (preferibilmente SVG, altrimenti WebP o PNG con
+  sfondo trasparente, ritagliati sul contenuto, alti circa 160 px) e campo `logo` dell'ente in
+  `site.yaml` (es. `logo: /loghi/martelab.webp`). La build fallisce se il file non esiste.
+  Un ente senza `logo` compare con un segnaposto neutro (`LogoPlaceholder`).
 
 ## Convenzioni
 
