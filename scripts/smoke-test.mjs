@@ -57,6 +57,14 @@ if (presenti.has('index.html')) {
   for (const data of dateSessioni) {
     if (!home.includes(`datetime="${data}"`)) problemi.push(`index.html: manca la sessione del ${data}`);
   }
+  // Pausa dello zootropio (WCAG 2.2.2): checkbox nella label dell'illustrazione, con nome accessibile.
+  const pausa = home.match(/<label class="zootropio-box"[^>]*>([\s\S]*?)<\/label>/)?.[1] ?? '';
+  if (!/<input class="zootropio-pausa[^"]*"[^>]*type="checkbox"/.test(pausa)) {
+    problemi.push('index.html: manca il controllo di pausa dello zootropio');
+  }
+  if (!pausa.includes("Ferma l&#39;animazione dello zootropio") && !pausa.includes("Ferma l'animazione dello zootropio")) {
+    problemi.push('index.html: manca il nome accessibile del controllo di pausa');
+  }
 }
 
 const siteUrl = process.env.SITE_URL ? new URL(process.env.SITE_URL) : undefined;

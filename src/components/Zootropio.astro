@@ -151,6 +151,8 @@ const pose = [1, 2, 3, 4];
     border-radius: var(--radius-md);
     cursor: pointer;
     -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation; /* niente zoom al doppio tocco */
+    user-select: none; /* il doppio clic non seleziona testo */
   }
 
   .zootropio {
