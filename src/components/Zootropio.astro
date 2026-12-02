@@ -5,7 +5,7 @@
  * - Parete interna posteriore: la striscia con i fotogrammi della renna scorre verso sinistra.
  * - Oblò sulla parete frontale: la renna corre a scatti su 4 pose (ciò che vedono i bambini).
  * - Stella cometa che brilla e freccia "a gesso" del verso di rotazione.
- * Con prefers-reduced-motion: reduce è ferma; la casella "Ferma l'animazione" la mette in pausa
+ * Con prefers-reduced-motion: reduce è ferma; un tocco o clic sull'illustrazione la mette in pausa
  * (WCAG 2.2.2). Disegno originale e decorativo (aria-hidden).
  */
 const PASSO = 40; // distanza tra due fessure
@@ -23,7 +23,9 @@ const fotogrammi = Array.from({ length: 12 }, (_, i) => ({
 const pose = [1, 2, 3, 4];
 ---
 
-<div class="zootropio-box">
+<label class="zootropio-box">
+  <input class="zootropio-pausa visually-hidden" type="checkbox" />
+  <span class="visually-hidden">Ferma l'animazione dello zootropio</span>
   <svg
     class="zootropio"
     viewBox="0 0 640 440"
@@ -137,15 +139,18 @@ const pose = [1, 2, 3, 4];
     <path class="zt-scintilla zt-scintilla--1" d="M430 40L433 50L443 53L433 56L430 66L427 56L417 53L427 50Z"></path>
     <path class="zt-scintilla zt-scintilla--2" d="M560 100L562 107L569 109L562 111L560 118L558 111L551 109L558 107Z"></path>
   </svg>
-  <label class="zootropio-pausa">
-    <input type="checkbox" />
-    Ferma l'animazione
-  </label>
-</div>
+  <span class="zootropio-suggerimento" aria-hidden="true">Premi Spazio per fermare o avviare</span>
+</label>
 
 <style>
+  /* L'intera illustrazione è la label della checkbox di pausa: tocco o clic la commutano. */
   .zootropio-box {
+    position: relative;
+    display: block;
     text-align: center;
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
   }
 
   .zootropio {
@@ -344,20 +349,34 @@ const pose = [1, 2, 3, 4];
     }
   }
 
-  /* Pausa (WCAG 2.2.2) e movimento ridotto */
-  .zootropio-pausa {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--space-xs);
-    margin-top: var(--space-xs);
-    padding: var(--space-2xs) var(--space-xs);
-    color: var(--color-text-muted);
-    font-size: var(--font-size-sm);
-    cursor: pointer;
+  /* Pausa (WCAG 2.2.2) al tocco, senza controlli visibili; da tastiera: focus + suggerimento. */
+  .zootropio-box:has(.zootropio-pausa:checked) .zootropio * {
+    animation-play-state: paused;
   }
 
-  .zootropio-box:has(.zootropio-pausa input:checked) .zootropio * {
-    animation-play-state: paused;
+  .zootropio-box:has(.zootropio-pausa:focus-visible) {
+    outline: var(--focus-width) solid var(--color-focus);
+    outline-offset: 4px;
+  }
+
+  .zootropio-suggerimento {
+    display: none;
+    position: absolute;
+    inset-inline: 0;
+    bottom: 0;
+    margin-inline: auto;
+    width: max-content;
+    max-width: 100%;
+    padding: var(--space-2xs) var(--space-sm);
+    background: var(--color-surface);
+    color: var(--color-text);
+    font-size: var(--font-size-sm);
+    border-radius: var(--radius-sm);
+    box-shadow: var(--shadow-paper);
+  }
+
+  .zootropio-box:has(.zootropio-pausa:focus-visible) .zootropio-suggerimento {
+    display: block;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -365,8 +384,13 @@ const pose = [1, 2, 3, 4];
       animation: none !important;
     }
 
+    /* Nulla da fermare: il controllo non è raggiungibile. */
     .zootropio-pausa {
       display: none;
+    }
+
+    .zootropio-box {
+      cursor: default;
     }
   }
 </style>
