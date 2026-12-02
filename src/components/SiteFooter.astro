@@ -14,23 +14,24 @@ const enti = [
   { titolo: 'In collaborazione con', lista: site.partner },
   { titolo: 'Con il contributo di', lista: site.contributo },
 ];
-// Fascia loghi (segnaposto finché non arrivano i file ufficiali), come nella locandina.
+// Fascia loghi come nella locandina: logo ufficiale se indicato in site.yaml, altrimenti segnaposto.
 const forme = ['cerchio', 'quadrato', 'esagono'] as const;
 const loghiPrincipali = [...site.organizzatori, ...site.partner].map((e, i) => ({
   nome: e.nome,
+  logo: e.logo,
   forma: forme[i % forme.length],
 }));
 ---
 
 <footer class="site-footer">
   <div class="container site-footer__loghi" aria-label="Organizzatori e sostenitori" role="group">
-    {loghiPrincipali.map((l) => <LogoPlaceholder nome={l.nome} forma={l.forma} />)}
+    {loghiPrincipali.map((l) => <LogoPlaceholder nome={l.nome} forma={l.forma} logo={l.logo} />)}
     {
       site.contributo.length > 0 && (
         <div class="site-footer__contributo">
           <span class="site-footer__contributo-titolo">Con il contributo di</span>
           {site.contributo.map((e) => (
-            <LogoPlaceholder nome={e.nome} forma="esagono" />
+            <LogoPlaceholder nome={e.nome} forma="esagono" logo={e.logo} />
           ))}
         </div>
       )

@@ -96,6 +96,14 @@ for (const file of files) {
       canonical = attr.get('href');
       continue;
     }
+    // Immagini: attributo alt obbligatorio (anche vuoto se decorativa) e file locale presente.
+    if (tag === 'img') {
+      const src = attr.get('src') ?? '';
+      if (!attr.has('alt')) problemi.push(`${nome}: <img> senza alt: ${src}`);
+      if (src.startsWith('/') && !src.startsWith('//')) {
+        await access(join(DIST, src)).catch(() => problemi.push(`${nome}: immagine mancante: ${src}`));
+      }
+    }
     for (const nomeAttr of ATTR_URL) {
       const valore = attr.get(nomeAttr);
       if (!valore) continue;
