@@ -60,6 +60,14 @@ const icone = {
         <dt>Costo</dt>
         <dd>{evento.costo}</dd>
       </div>
+      {
+        evento.posti && (
+          <div>
+            <dt>Posti</dt>
+            <dd>{evento.posti}</dd>
+          </div>
+        )
+      }
       <div>
         <dt>Prenotazione</dt>
         <dd>
