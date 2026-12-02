@@ -47,13 +47,13 @@ const sessione = z
     });
   });
 
-/** Ente citato nel sito (partner, contributo): URL facoltativo. */
 /** Logo di un ente: file in public/loghi/ che deve esistere (la build parte dalla root). */
 const logo = z
   .string()
   .regex(/^\/loghi\/[\w.-]+\.(svg|webp|png)$/, 'deve essere un file in /loghi/ (svg, webp o png)')
   .refine((percorso) => existsSync(`public${percorso}`), 'file non trovato in public/loghi/');
 
+/** Ente citato nel sito (organizzatori, partner, contributo): URL e logo facoltativi. */
 const ente = z.object({ nome: z.string().min(1), url: httpUrl.optional(), logo: logo.optional() });
 
 const percorso = z
