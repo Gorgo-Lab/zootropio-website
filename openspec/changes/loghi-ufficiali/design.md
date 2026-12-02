@@ -16,7 +16,7 @@ dati, validato.
 ## Decisions
 
 ### 1. Conversione una tantum, file pronti in `public/loghi/`
-- PNG: ritaglio sul canale alfa, altezza 160 px (circa 3× l'altezza mostrata, 3.5rem), WebP;
+- PNG: ritaglio sul canale alfa, altezza 160 px (oltre 2× l'altezza mostrata, 4.5rem), WebP;
   per ogni logo si tiene il più leggero tra lossless e lossy q88 (Martelab 15,6 KB, Visioni
   d'Arte 22,4 KB, Città di Gorgonzola 11,2 KB).
 - PDF: PyMuPDF, ritaglio sull'area disegnata, SVG con testo convertito in tracciati (7,2 KB),
@@ -33,8 +33,9 @@ un'immagine rotta in produzione.
 
 ### 3. Footer
 `LogoPlaceholder` riceve una prop `logo` facoltativa: con il logo mostra
-`<img src alt={nome} loading="lazy" decoding="async">` con altezza 3.5rem, larghezza automatica
-(massimo 9rem) e `object-fit: contain`; il nome sotto non viene ripetuto, perché è nel logo e
+`<img src alt={nome} loading="lazy" decoding="async">` alto 4.5rem, cioè lo spazio che il
+segnaposto occupava con forma (3.5rem) e nome, con larghezza automatica (massimo 10rem) e
+`object-fit: contain` (valori verificati con gli screenshot a 375 e 1280px); il nome sotto non viene ripetuto, perché è nel logo e
 nell'`alt`. Senza logo resta il segnaposto attuale. Le dimensioni intrinseche non sono passate
 all'`<img>`: il footer è in fondo alla pagina e un piccolo spostamento al caricamento è
 irrilevante.

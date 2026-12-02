@@ -3,7 +3,8 @@
 ### Requirement: Loghi segnaposto
 Il footer SHALL mostrare una fascia di loghi per organizzatori, partner e contributo, letti dal
 file dati. Un ente con il campo `logo` SHALL essere mostrato con il suo logo ufficiale
-(immagine con `alt` uguale al nome dell'ente), alto quanto il segnaposto e senza deformazioni.
+(immagine con `alt` uguale al nome dell'ente), nello spazio occupato dal segnaposto (forma e
+nome) e senza deformazioni.
 Un ente senza `logo` SHALL essere mostrato con un segnaposto neutro (forma geometrica e nome
 dell'ente) che MUST NOT imitare il marchio reale.
 

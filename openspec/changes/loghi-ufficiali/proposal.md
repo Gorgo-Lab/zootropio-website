@@ -27,12 +27,13 @@ Nessuna.
 - `identita-visiva`: i loghi del footer sono quelli ufficiali quando indicati nel file dati, con
   il segnaposto come fallback.
 - `dati-sito`: campo facoltativo `logo` negli enti, con verifica dell'esistenza del file.
+- `deploy-sito`: lo smoke test verifica che ogni `<img>` abbia `alt` e un file locale presente.
 
 ## Impact
 
 - Nuovi: `public/loghi/martelab.webp`, `visioni-darte.webp`, `citta-di-gorgonzola.webp`,
   `ca-busca.svg`.
 - Modificati: `src/content.config.ts`, `src/data/site.yaml`, `src/components/SiteFooter.astro`,
-  `AGENTS.md`.
+  `src/components/LogoPlaceholder.astro`, `scripts/smoke-test.mjs`, `AGENTS.md`.
 - Nessuna dipendenza npm nuova (la conversione è stata fatta una tantum con strumenti esterni
   al repo).

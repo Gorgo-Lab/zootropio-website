@@ -16,6 +16,11 @@
 
 - [x] 4.1 `AGENTS.md`: come aggiungere o sostituire un logo
 
+## 4b. Correzioni da review
+
+- [x] 4.2 Smoke test: ogni `<img>` con `alt` e file locale presente in `dist/`; verificato su una copia alterata di `dist/`
+- [x] 4.3 Commenti dello schema riallineati (`logo` ed `ente`); altezza dei loghi (4.5rem) documentata nel design
+
 ## 5. Verifica
 
 - [x] 5.1 Build fallita con `logo` inesistente e con URL esterno; poi ripristinare
