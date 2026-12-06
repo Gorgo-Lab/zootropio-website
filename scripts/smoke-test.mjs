@@ -65,19 +65,21 @@ if (presenti.has('index.html')) {
     problemi.push('index.html: manca "Ospitato da" nel footer');
   }
   if (home.includes('{email}')) problemi.push('index.html: segnaposto {email} non sostituito');
-  // Iscrizione: pulsante che apre il dialog (Popover API) e link mailto all'email dei contatti.
-  const email = siteYaml.match(/^\s*email:\s*"?([^\s"#]+)/m)?.[1];
-  const dialog = home.match(/<div id="iscrizione"[^>]*>([\s\S]*?)<\/div>\s*<\/div>/);
-  const apre = [...home.matchAll(/<button[^>]*popovertarget="iscrizione"[^>]*>/g)].some(
-    ([tag]) => !tag.includes('popovertargetaction="hide"'),
-  );
-  if (!apre) {
-    problemi.push('index.html: manca il pulsante di iscrizione');
-  }
-  if (!dialog || !/popover="auto"/.test(dialog[0]) || !/role="dialog"/.test(dialog[0])) {
-    problemi.push('index.html: manca il dialog di iscrizione');
-  } else if (!email || !dialog[1].includes(`href="mailto:${email}?`)) {
-    problemi.push(`index.html: manca nel dialog il link "Scrivi l'email" a ${email}`);
+  // Iscrizione (solo se almeno una data ha le iscrizioni aperte): pulsante che apre il dialog
+  // (Popover API), dialog con ruolo e link "Scrivi l'email" all'email della sezione contatti.
+  if (/^\s*iscrizioni_aperte:\s*true\b/m.test(siteYaml)) {
+    const email = siteYaml.match(/^\s*contatti:\s*\n\s*email:\s*"?([^\s"#]+)/m)?.[1];
+    const apre = [...home.matchAll(/<button[^>]*popovertarget="iscrizione"[^>]*>/g)].some(
+      ([tag]) => !tag.includes('popovertargetaction="hide"'),
+    );
+    const tagDialog = home.match(/<div id="iscrizione"[^>]*>/)?.[0] ?? '';
+    if (!apre) problemi.push('index.html: manca il pulsante di iscrizione');
+    if (!tagDialog.includes('popover="auto"') || !tagDialog.includes('role="dialog"')) {
+      problemi.push('index.html: manca il dialog di iscrizione');
+    }
+    if (!email || !home.includes(`class="iscrizione__email" href="mailto:${email}?`)) {
+      problemi.push(`index.html: manca il link "Scrivi l'email" a ${email ?? '(email dei contatti non trovata)'}`);
+    }
   }
   // Pausa dello zootropio (WCAG 2.2.2): checkbox nella label dell'illustrazione, con nome accessibile.
   const pausa = home.match(/<label class="zootropio-box"[^>]*>([\s\S]*?)<\/label>/)?.[1] ?? '';

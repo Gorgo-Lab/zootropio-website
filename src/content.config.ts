@@ -98,6 +98,11 @@ const site = defineCollection({
         pulsante: z.string().min(1),
         /** Oggetto dell'email di iscrizione (link "Scrivi l'email"). */
         oggetto: z.string().min(1),
+      })
+      // Senza un link di prenotazione, l'email deve comparire in chiaro nel testo.
+      .refine((p) => p.url !== undefined || p.testo.includes('{email}'), {
+        path: ['testo'],
+        message: 'senza "url" il testo deve contenere {email}, che mostra l\'indirizzo in chiaro',
       }),
       note: z.string().min(1).optional(),
     }),

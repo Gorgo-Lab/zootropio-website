@@ -19,6 +19,8 @@ const partiTesto = evento.prenotazione.testo.split('{email}');
 const mailto = mailtoIscrizione(contatti.email, evento.prenotazione.oggetto, aperte);
 ---
 
+{/* Nessuna data con iscrizioni aperte: niente pulsante né dialog. */}
+{aperte.length > 0 && (
 <div class="iscrizione">
   <button class="iscrizione__apri" type="button" popovertarget="iscrizione">
     {evento.prenotazione.pulsante}
@@ -85,6 +87,7 @@ const mailto = mailtoIscrizione(contatti.email, evento.prenotazione.oggetto, ape
     </div>
   </div>
 </div>
+)}
 
 <style>
   .iscrizione {
