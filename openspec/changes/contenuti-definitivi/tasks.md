@@ -9,6 +9,7 @@
 
 ## 3. Verifica
 
-- [x] 3.1 Nessun avviso "Informazioni provvisorie" né `noindex` nelle pagine (la 404 resta `noindex`); marcatori residui solo in "Come l'abbiamo costruito"
+- [x] 3.1 Nessun avviso "Informazioni provvisorie" né `noindex` nelle pagine (la 404 resta `noindex`); marcatori residui: "Come l'abbiamo costruito" e, in `site.yaml`, la prenotazione del 9 gennaio
+- [x] 3.4 Smoke test: avviso "Informazioni provvisorie" coerente con `bozza` (correzione da review); verificato su una copia alterata di `dist/`
 - [x] 3.2 `npm run build` e `npm run test:dist` (anche con `SITE_URL`) senza errori
 - [x] 3.3 `npm run check` senza errori né warning

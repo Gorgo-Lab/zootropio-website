@@ -16,8 +16,12 @@ genitori di trovare il sito a pochi giorni dall'evento.
   marcatore.
 - `bozza: false` in `src/data/site.yaml`: niente avviso "Informazioni provvisorie" e niente
   `noindex`.
-- Restano i segnaposto concordati: testo completo di "Come l'abbiamo costruito" (con i suoi
-  marcatori) e prenotazione per il 9 gennaio.
+- Restano i segnaposto concordati con gli organizzatori: testo completo di "Come l'abbiamo
+  costruito" (con i suoi marcatori, come la pagina storica: il testo pubblicato è corretto e
+  generico) e prenotazione per il 9 gennaio (il sito dice che le iscrizioni apriranno più
+  avanti). Il link a www.gorgolab.it in "Chi siamo" è scritto nel Markdown: compromesso
+  accettato, i testi Markdown non possono leggere il file dati.
+- Smoke test: l'avviso "Informazioni provvisorie" deve essere coerente con `bozza`.
 
 ## Capabilities
 
@@ -28,9 +32,11 @@ Nessuna.
 ### Modified Capabilities
 
 - `contenuti-pagine`: la home spiega cosa succede allo zootropio dopo il laboratorio (biblioteca)
-  invece di cosa i bambini portano a casa.
+  invece di cosa i bambini portano a casa (lo zootropio resta in biblioteca, non c'è un oggetto
+  da portare a casa).
+- `deploy-sito`: controllo dell'avviso di bozza nello smoke test.
 
 ## Impact
 
 - Modificati: `src/content/pages/home.md`, `src/content/pages/chi-siamo.md`,
-  `src/data/site.yaml`.
+  `src/data/site.yaml`, `scripts/smoke-test.mjs`.
