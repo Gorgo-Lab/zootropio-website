@@ -25,7 +25,10 @@ esterne e MUST terminare con codice diverso da zero, elencando i problemi, se:
   pausa `.zootropio-pausa` con il nome accessibile "Ferma l'animazione dello zootropio";
 - `src/data/site.yaml` ha `posti` e `index.html` non mostra la voce "Posti", oppure ha
   `ospitanti` non vuoto e il footer non mostra "Ospitato da";
-- `index.html` contiene il segnaposto `{email}` non sostituito.
+- `index.html` contiene il segnaposto `{email}` non sostituito;
+- almeno una sessione ha `iscrizioni_aperte: true` e `index.html` non contiene il pulsante di
+  iscrizione (`popovertarget` verso il dialog), il dialog (`popover` con `role="dialog"`) o il
+  link "Scrivi l'email" (`mailto:` all'email della sezione `contatti`).
 
 #### Scenario: Build corretta
 - **WHEN** si esegue `npm run build && npm run test:dist` sul codice corrente
@@ -57,6 +60,10 @@ esterne e MUST terminare con codice diverso da zero, elencando i problemi, se:
 - **WHEN** `index.html` non contiene la checkbox `.zootropio-pausa` nella label
   dell'illustrazione
 - **THEN** `npm run test:dist` fallisce indicando il controllo di pausa mancante
+
+#### Scenario: Dialog di iscrizione mancante
+- **WHEN** `index.html` non contiene il pulsante di iscrizione, il dialog o il link `mailto:`
+- **THEN** `npm run test:dist` fallisce indicando l'elemento mancante
 
 #### Scenario: Voci facoltative mancanti
 - **WHEN** `src/data/site.yaml` ha `posti` o `ospitanti` e `index.html` non mostra "Posti" o
