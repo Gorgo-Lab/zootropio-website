@@ -2,12 +2,11 @@
 # È l'unico file da modificare per cambiare date, luoghi, contatti, link e menu.
 # Il file è validato a ogni build: se un campo manca o è scritto male la build si ferma
 # e indica quale campo correggere.
-# I valori marcati "# MOCK" sono inventati e vanno sostituiti con quelli reali.
 
 site:
-  # true finché ci sono dati provvisori: mostra l'avviso "Informazioni provvisorie" su ogni
-  # pagina e chiede ai motori di ricerca di non indicizzare il sito. Metti false a dati definitivi.
-  bozza: true
+  # true se ci sono dati provvisori: mostra l'avviso "Informazioni provvisorie" su ogni
+  # pagina e chiede ai motori di ricerca di non indicizzare il sito. false a dati definitivi.
+  bozza: false
 
   sito:
     nome: Zootropio di Natale
