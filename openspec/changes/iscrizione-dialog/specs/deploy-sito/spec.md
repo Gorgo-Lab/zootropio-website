@@ -23,9 +23,9 @@ esterne e MUST terminare con codice diverso da zero, elencando i problemi, se:
 - `src/data/site.yaml` ha `posti` e `index.html` non mostra la voce "Posti", oppure ha
   `ospitanti` non vuoto e il footer non mostra "Ospitato da";
 - `index.html` contiene il segnaposto `{email}` non sostituito;
-- `index.html` non contiene il pulsante di iscrizione (`popovertarget` verso il dialog), il
-  dialog (`popover` con `role="dialog"`) o, nel dialog, un link `mailto:` all'email dei
-  contatti.
+- almeno una sessione ha `iscrizioni_aperte: true` e `index.html` non contiene il pulsante di
+  iscrizione (`popovertarget` verso il dialog), il dialog (`popover` con `role="dialog"`) o il
+  link "Scrivi l'email" (`mailto:` all'email della sezione `contatti`).
 
 #### Scenario: Build corretta
 - **WHEN** si esegue `npm run build && npm run test:dist` sul codice corrente

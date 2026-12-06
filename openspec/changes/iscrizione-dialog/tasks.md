@@ -9,6 +9,13 @@
 - [x] 2.2 `src/components/Iscrizione.astro`: pulsante centrale e dialog popover (ruolo, titolo, sessioni aperte, testo con email, "Scrivi l'email", frase per le sessioni non aperte, "Chiudi"), stili con fallback `@supports` e movimento ridotto
 - [x] 2.3 `EventInfo.astro`: usare `Iscrizione` sotto le schede; frase generata per le sessioni non aperte nella voce Prenotazione
 
+- [x] 2.4 `EventInfo.astro`: inclinazione alternata limitata alle schede delle date (il pulsante inserito spostava `nth-child` e inclinava la scheda dei dettagli)
+
+## 2b. Correzioni da review
+
+- [x] 2.5 Smoke test: link `iscrizione__email` cercato direttamente ed email letta dalla sezione `contatti`; controlli solo se c'è una data con iscrizioni aperte
+- [x] 2.6 Nessun pulsante né dialog senza date aperte; schema: `{email}` obbligatorio nel testo se manca `url`
+
 ## 3. Smoke test e documentazione
 
 - [x] 3.1 `scripts/smoke-test.mjs`: pulsante con `popovertarget`, dialog `popover` con `role="dialog"`, link `mailto:` all'email dei contatti nel dialog
@@ -16,6 +23,6 @@
 
 ## 4. Verifica
 
-- [x] 4.1 Playwright in Docker (375 e 1280 px): apertura al tocco, contenuto, `mailto` corretto, chiusura con "Chiudi", Esc e tocco fuori, focus di ritorno al pulsante; screenshot del dialog
+- [x] 4.1 Verifica manuale (script temporaneo, non versionato) con Playwright in Docker (375 e 1280 px): apertura al tocco, contenuto, `mailto` corretto, chiusura con "Chiudi", Esc e tocco fuori, focus di ritorno al pulsante; screenshot del dialog
 - [x] 4.2 `npm run build` e `npm run test:dist` senza errori
 - [x] 4.3 `npm run check` senza errori né warning

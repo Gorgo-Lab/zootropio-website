@@ -1,14 +1,18 @@
 ## ADDED Requirements
 
 ### Requirement: Pulsante di iscrizione
-Il riquadro dell'evento in home SHALL mostrare, centrato sotto le schede delle date, un
-pulsante con l'etichetta `evento.prenotazione.pulsante` (es. "Iscriviti, è gratis") che apre il
-dialog di iscrizione. Il pulsante MUST essere un `<button>` nativo, raggiungibile da tastiera,
+Quando almeno una sessione ha `iscrizioni_aperte: true`, il riquadro dell'evento in home SHALL
+mostrare, centrato sotto le schede delle date, un pulsante con l'etichetta
+`evento.prenotazione.pulsante` (es. "Iscriviti, è gratis") che apre il dialog di iscrizione. Il pulsante MUST essere un `<button>` nativo, raggiungibile da tastiera,
 con area di tocco di almeno 44×44 px.
 
 #### Scenario: Apertura
 - **WHEN** l'utente tocca o clicca il pulsante, oppure lo attiva con Invio o Spazio
 - **THEN** si apre il dialog di iscrizione
+
+#### Scenario: Nessuna data con iscrizioni aperte
+- **WHEN** nessuna sessione ha `iscrizioni_aperte: true`
+- **THEN** il pulsante e il dialog non compaiono
 
 ### Requirement: Dialog di iscrizione
 Il dialog SHALL essere realizzato senza JavaScript (Popover API di HTML, `popover="auto"`) con

@@ -21,6 +21,11 @@ Il file dati SHALL contenere almeno:
 - **WHEN** viene eseguita la build
 - **THEN** ogni dato elencato è disponibile alle pagine tramite un'unica funzione tipizzata
 
+#### Scenario: Email mancante nel testo di prenotazione
+- **WHEN** `evento.prenotazione.testo` non contiene `{email}` e `evento.prenotazione.url` è
+  assente
+- **THEN** `npm run build` fallisce indicando `evento.prenotazione.testo`
+
 #### Scenario: Vecchio campo partner
 - **WHEN** `src/data/site.yaml` contiene ancora la chiave `partner`
 - **THEN** `npm run build` fallisce indicando la chiave non riconosciuta
