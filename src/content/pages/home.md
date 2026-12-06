@@ -30,7 +30,6 @@ l'occasione partecipano come volontari.
 2. **Idee e disegno**: ogni bambino sceglie cosa animare e disegna la sua sequenza, con
    l'aiuto degli animatori.
 3. **Lo zootropio gira**: le animazioni entrano nello zootropio e le guardiamo tutte insieme.
-<!-- DA VERIFICARE: scaletta e durata delle fasi -->
 
 ## Cosa portare
 
@@ -50,12 +49,11 @@ spunto per inventare un'animazione da zero. Ognuno sceglie il proprio ritmo.
 
 ### E dopo il laboratorio?
 
-Lo zootropio non va in soffitta: resterà in biblioteca, a disposizione dei bambini negli
-orari di apertura. Chi si appassiona potrà disegnare nuove animazioni a casa e tornare a
-vederle girare quando vuole. <!-- DA VERIFICARE: quale biblioteca e da quando -->
+Lo zootropio non va in soffitta: resterà alla **Biblioteca civica "Franco Galato"** (via
+Montenero 30, Gorgonzola), a disposizione dei bambini negli orari di apertura. Chi si
+appassiona potrà disegnare nuove animazioni a casa e tornare a vederle girare quando vuole.
 
 ### Si possono fare foto?
 
 Sì, per uso personale. Durante il laboratorio scatteremo anche noi alcune foto: se preferite
 che vostro figlio non compaia, ditecelo all'arrivo.
-<!-- DA VERIFICARE: serve una liberatoria per le foto dei bambini? -->

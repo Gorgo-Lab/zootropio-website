@@ -19,6 +19,8 @@ esterne e MUST terminare con codice diverso da zero, elencando i problemi, se:
   avere il canonical;
 - il `noindex` di una pagina diversa da `404.html` non corrisponde al flag `bozza` di
   `src/data/site.yaml`; `404.html` MUST avere sempre il `noindex` e un link alla home;
+- l'avviso "Informazioni provvisorie" compare in una pagina con `bozza: false`, o manca con
+  `bozza: true`;
 - una data di `evento.sessioni` in `src/data/site.yaml` non compare in `index.html` come
   `<time datetime="AAAA-MM-GG">`;
 - `index.html` non contiene, nella label dell'illustrazione dello zootropio, la checkbox di
@@ -64,6 +66,10 @@ esterne e MUST terminare con codice diverso da zero, elencando i problemi, se:
 #### Scenario: Dialog di iscrizione mancante
 - **WHEN** `index.html` non contiene il pulsante di iscrizione, il dialog o il link `mailto:`
 - **THEN** `npm run test:dist` fallisce indicando l'elemento mancante
+
+#### Scenario: Avviso di bozza incoerente
+- **WHEN** `bozza` vale `false` e una pagina contiene "Informazioni provvisorie"
+- **THEN** `npm run test:dist` fallisce indicando la pagina
 
 #### Scenario: Voci facoltative mancanti
 - **WHEN** `src/data/site.yaml` ha `posti` o `ospitanti` e `index.html` non mostra "Posti" o

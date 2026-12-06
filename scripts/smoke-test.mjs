@@ -173,6 +173,11 @@ for (const file of files) {
   if (bozzaMatch && noindex !== bozza) {
     problemi.push(`${nome}: noindex ${noindex ? 'presente' : 'assente'} con bozza: ${bozza}`);
   }
+  // L'avviso "Informazioni provvisorie" compare se e solo se il sito è in bozza.
+  const avviso = html.includes('Informazioni provvisorie');
+  if (bozzaMatch && avviso !== bozza) {
+    problemi.push(`${nome}: avviso "Informazioni provvisorie" ${avviso ? 'presente' : 'assente'} con bozza: ${bozza}`);
+  }
 }
 
 if (problemi.length > 0) {
