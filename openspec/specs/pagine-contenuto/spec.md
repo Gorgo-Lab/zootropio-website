@@ -34,9 +34,10 @@ La home SHALL mostrare, prima del testo Markdown, un riquadro con titolo dell'ev
 ogni sessione nell'ordine del file dati, data in italiano estesa (es. "sabato 19 dicembre
 2026"), turni orari (es. "14:00–15:30 e 15:45–17:15") oppure l'orario descrittivo, e luogo con
 indirizzo se presente; poi fascia d'età, costo, posti (se indicati) e modalità di
-prenotazione. Tutto è letto dal file dati. Ogni data MUST essere marcata con
-`<time datetime="AAAA-MM-GG">` e il giorno mostrato MUST corrispondere alla data del file a
-prescindere dal fuso orario della macchina di build.
+prenotazione, seguita, per ogni sessione senza iscrizioni aperte, dalla frase "Per <data
+estesa> le iscrizioni apriranno più avanti.". Tutto è letto dal file dati. Ogni data MUST essere
+marcata con `<time datetime="AAAA-MM-GG">` e il giorno mostrato MUST corrispondere alla data
+del file a prescindere dal fuso orario della macchina di build.
 
 #### Scenario: Data formattata
 - **WHEN** una sessione ha `data: "2026-12-19"`
@@ -69,4 +70,9 @@ prescindere dal fuso orario della macchina di build.
 #### Scenario: Email nel testo di prenotazione
 - **WHEN** `evento.prenotazione.testo` contiene `{email}`
 - **THEN** il riquadro mostra al suo posto `contatti.email` come link `mailto:`
+
+#### Scenario: Iscrizioni non ancora aperte
+- **WHEN** la sessione del 2027-01-09 non ha `iscrizioni_aperte: true`
+- **THEN** la voce Prenotazione aggiunge "Per sabato 9 gennaio 2027 le iscrizioni apriranno più
+  avanti."
 

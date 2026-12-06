@@ -29,6 +29,9 @@ site:
         luogo:
           nome: Lab 4 – nuovi spazi di Ca' Busca
           indirizzo: Vicolo Ca' Busca 5, Gorgonzola
+        # true: ci si può iscrivere (data mostrata nel dialog "Iscriviti"). Senza, il sito dice
+        # che le iscrizioni per questa data apriranno più avanti.
+        iscrizioni_aperte: true
       - data: "2027-01-09"
         orario: pomeriggio
         luogo:
@@ -40,8 +43,10 @@ site:
     prenotazione:
       # Se c'è "url", "testo" diventa il link (es. "Compila il modulo di prenotazione").
       # Nel testo, {email} diventa un link all'email di "contatti" (l'indirizzo è scritto una volta sola).
-      # DA VERIFICARE: come si prenota per il 9 gennaio
-      testo: "Per il 19 dicembre scrivi a {email} indicando nome ed età del bambino, un numero di telefono e il turno scelto. Per il 9 gennaio le modalità di prenotazione saranno comunicate a breve."
+      # DA VERIFICARE: come si prenota per il 9 gennaio (poi "iscrizioni_aperte: true" su quella data)
+      testo: "Per iscriverti scrivi a {email} indicando nome ed età del bambino, un numero di telefono e il turno scelto."
+      pulsante: Iscriviti, è gratis # testo del pulsante che apre il riquadro di iscrizione
+      oggetto: Iscrizione al laboratorio dello zootropio # oggetto dell'email di iscrizione
     note: I genitori possono restare durante il laboratorio. # facoltativo
 
   # "url" è facoltativo: senza, il nome compare come testo semplice.

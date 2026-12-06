@@ -28,6 +28,7 @@
   --color-accent-contrast: #ffffff;
   --color-border: #e0d3bf;
   --color-shadow: rgb(60 40 20 / 0.12);
+  --color-backdrop: rgb(30 30 30 / 0.55); /* sfondo dietro il dialog di iscrizione */
   --color-notice-bg: #fff3c4;
   --color-notice-text: #3d3200;
   --color-focus: #1a5fb4;

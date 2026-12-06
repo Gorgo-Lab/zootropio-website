@@ -2,6 +2,7 @@
 // Riquadro dell'evento: una scheda di carta per sessione (data, orario, luogo) e una scheda con
 // età, costo e prenotazione. Tutti i dati vengono da src/data/site.yaml.
 import ExternalLink from './ExternalLink.astro';
+import Iscrizione from './Iscrizione.astro';
 import { formatDataEstesa, formatTurni } from '../lib/format';
 import type { SiteData } from '../lib/site';
 
@@ -13,6 +14,7 @@ const { evento, contatti } = Astro.props.site;
 
 // Nel testo di prenotazione "{email}" diventa l'email dei contatti: l'indirizzo sta in un solo punto.
 const partiPrenotazione = evento.prenotazione.testo.split('{email}');
+const nonAperte = evento.sessioni.filter((s) => !s.iscrizioni_aperte);
 
 // Icone decorative al tratto (24×24).
 const icone = {
@@ -53,6 +55,7 @@ const icone = {
       ))
     }
   </ul>
+  <Iscrizione site={Astro.props.site} />
   <div class="event-info__scheda event-info__dettagli">
     <dl class="event-info__list">
       <div>
@@ -88,6 +91,15 @@ const icone = {
               ))
             )
           }
+          {
+            nonAperte.map((s) => (
+              <>
+                {' '}
+                Per <time datetime={s.data}>{formatDataEstesa(s.data)}</time> le iscrizioni
+                apriranno più avanti.
+              </>
+            ))
+          }
         </dd>
       </div>
     </dl>
@@ -122,7 +134,8 @@ const icone = {
     transform: rotate(calc(var(--label-tilt) * -0.4));
   }
 
-  .event-info__scheda:nth-child(even) {
+  /* Inclinazione alternata solo tra le schede delle date (non la scheda dei dettagli). */
+  .event-info__sessioni > .event-info__scheda:nth-child(even) {
     transform: rotate(calc(var(--label-tilt) * 0.4));
   }
 
