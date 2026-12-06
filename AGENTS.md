@@ -45,7 +45,8 @@ src/lib/                  helper: getSite() (dati tipizzati), formattazione date
 src/layouts/BaseLayout.astro  layout unico: head SEO/OG, avviso bozza, header, main, footer
 src/components/           SiteHeader, SiteFooter, EventInfo (schede), DraftNotice, ExternalLink,
                           Hero (apertura della home), Zootropio (illustrazione animata, solo
-                          SVG+CSS), LogoPlaceholder (loghi segnaposto del footer)
+                          SVG+CSS), LogoPlaceholder (loghi del footer), Iscrizione (pulsante
+                          e dialog di iscrizione, Popover API senza JavaScript)
 src/styles/tokens.css     design token (palette della locandina, font, spaziature, durate)
 src/styles/global.css     stili di base ed etichette di carta strappata (h1, h2), solo token
 src/pages/index.astro     home: hero + riquadro evento + pagina `home`
@@ -71,6 +72,10 @@ openspec/                 specifiche (specs/) e change in corso/archiviate (chan
   `astro.config.mjs`). Elenco dei punti aperti: `grep -rn "DA VERIFICARE" src/content`.
 - URL pubblico: variabile d'ambiente `SITE_URL` al momento della build (abilita canonical e
   Open Graph assoluti). Non va nel file dati.
+- Iscrizioni: in `site.yaml`, `iscrizioni_aperte: true` su una sessione la mostra nel dialog
+  "Iscriviti"; le sessioni senza il flag compaiono come "le iscrizioni apriranno più avanti".
+  Testo (`prenotazione.testo`, con `{email}`), etichetta del pulsante (`prenotazione.pulsante`)
+  e oggetto dell'email (`prenotazione.oggetto`) sono nel file dati.
 - Loghi del footer: file in `public/loghi/` (preferibilmente SVG, altrimenti WebP o PNG con
   sfondo trasparente, ritagliati sul contenuto, alti circa 160 px) e campo `logo` dell'ente in
   `site.yaml` (es. `logo: /loghi/martelab.webp`). La build fallisce se il file non esiste.

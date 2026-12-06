@@ -65,6 +65,22 @@ if (presenti.has('index.html')) {
     problemi.push('index.html: manca "Ospitato da" nel footer');
   }
   if (home.includes('{email}')) problemi.push('index.html: segnaposto {email} non sostituito');
+  // Iscrizione (solo se almeno una data ha le iscrizioni aperte): pulsante che apre il dialog
+  // (Popover API), dialog con ruolo e link "Scrivi l'email" all'email della sezione contatti.
+  if (/^\s*iscrizioni_aperte:\s*true\b/m.test(siteYaml)) {
+    const email = siteYaml.match(/^\s*contatti:\s*\n\s*email:\s*"?([^\s"#]+)/m)?.[1];
+    const apre = [...home.matchAll(/<button[^>]*popovertarget="iscrizione"[^>]*>/g)].some(
+      ([tag]) => !tag.includes('popovertargetaction="hide"'),
+    );
+    const tagDialog = home.match(/<div id="iscrizione"[^>]*>/)?.[0] ?? '';
+    if (!apre) problemi.push('index.html: manca il pulsante di iscrizione');
+    if (!tagDialog.includes('popover="auto"') || !tagDialog.includes('role="dialog"')) {
+      problemi.push('index.html: manca il dialog di iscrizione');
+    }
+    if (!email || !home.includes(`class="iscrizione__email" href="mailto:${email}?`)) {
+      problemi.push(`index.html: manca il link "Scrivi l'email" a ${email ?? '(email dei contatti non trovata)'}`);
+    }
+  }
   // Pausa dello zootropio (WCAG 2.2.2): checkbox nella label dell'illustrazione, con nome accessibile.
   const pausa = home.match(/<label class="zootropio-box"[^>]*>([\s\S]*?)<\/label>/)?.[1] ?? '';
   if (!/<input class="zootropio-pausa[^"]*"[^>]*type="checkbox"/.test(pausa)) {

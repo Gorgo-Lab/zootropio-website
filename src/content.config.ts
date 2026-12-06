@@ -24,6 +24,8 @@ const sessione = z
     turni: z.array(turno).min(1).optional(),
     orario: z.string().min(1).optional(),
     luogo: z.object({ nome: z.string().min(1), indirizzo: z.string().min(1).optional() }),
+    /** true se ci si può già iscrivere a questa data (compare nel dialog di iscrizione). */
+    iscrizioni_aperte: z.boolean().default(false),
   })
   .superRefine((s, ctx) => {
     if ((s.turni === undefined) === (s.orario === undefined)) {
@@ -89,7 +91,19 @@ const site = defineCollection({
       eta: z.string().min(1),
       costo: z.string().min(1),
       posti: z.string().min(1).optional(),
-      prenotazione: z.object({ testo: z.string().min(1), url: httpUrl.optional() }),
+      prenotazione: z.object({
+        testo: z.string().min(1),
+        url: httpUrl.optional(),
+        /** Etichetta del pulsante che apre il dialog di iscrizione. */
+        pulsante: z.string().min(1),
+        /** Oggetto dell'email di iscrizione (link "Scrivi l'email"). */
+        oggetto: z.string().min(1),
+      })
+      // Senza un link di prenotazione, l'email deve comparire in chiaro nel testo.
+      .refine((p) => p.url !== undefined || p.testo.includes('{email}'), {
+        path: ['testo'],
+        message: 'senza "url" il testo deve contenere {email}, che mostra l\'indirizzo in chiaro',
+      }),
       note: z.string().min(1).optional(),
     }),
     organizzatori: z
