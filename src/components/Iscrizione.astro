@@ -1,0 +1,222 @@
+---
+/*
+ * Pulsante "Iscriviti" e dialog di iscrizione, senza JavaScript (Popover API di HTML):
+ * il pulsante apre il dialog; Esc, un tocco fuori o "Chiudi" lo chiudono e il focus torna al
+ * pulsante. Dove la Popover API non esiste, il contenuto compare nella pagina sotto il pulsante.
+ * Tutti i dati vengono da src/data/site.yaml.
+ */
+import { formatDataEstesa, formatTurni, mailtoIscrizione } from '../lib/format';
+import type { SiteData } from '../lib/site';
+
+interface Props {
+  site: SiteData;
+}
+
+const { evento, contatti } = Astro.props.site;
+const aperte = evento.sessioni.filter((s) => s.iscrizioni_aperte);
+const nonAperte = evento.sessioni.filter((s) => !s.iscrizioni_aperte);
+const partiTesto = evento.prenotazione.testo.split('{email}');
+const mailto = mailtoIscrizione(contatti.email, evento.prenotazione.oggetto, aperte);
+---
+
+<div class="iscrizione">
+  <button class="iscrizione__apri" type="button" popovertarget="iscrizione">
+    {evento.prenotazione.pulsante}
+  </button>
+
+  <div
+    id="iscrizione"
+    class="iscrizione__dialog"
+    popover="auto"
+    role="dialog"
+    aria-labelledby="iscrizione-titolo"
+  >
+    <h2 id="iscrizione-titolo" class="iscrizione__titolo">Iscriviti al laboratorio</h2>
+
+    {
+      aperte.length > 0 && (
+        <ul class="iscrizione__date">
+          {aperte.map((s) => (
+            <li>
+              <time class="iscrizione__data" datetime={s.data}>
+                {formatDataEstesa(s.data)}
+              </time>
+              <span>{s.turni ? `Turni: ${formatTurni(s.turni)}` : s.orario}</span>
+              <span>
+                {s.luogo.nome}
+                {s.luogo.indirizzo && `, ${s.luogo.indirizzo}`}
+              </span>
+            </li>
+          ))}
+        </ul>
+      )
+    }
+
+    <p class="iscrizione__testo">
+      {
+        partiTesto.map((parte, i) => (
+          <>
+            {i > 0 && <a href={`mailto:${contatti.email}`}>{contatti.email}</a>}
+            {parte}
+          </>
+        ))
+      }
+    </p>
+
+    {
+      nonAperte.map((s) => (
+        <p class="iscrizione__nota">
+          Per <time datetime={s.data}>{formatDataEstesa(s.data)}</time> le iscrizioni apriranno
+          più avanti.
+        </p>
+      ))
+    }
+
+    <div class="iscrizione__azioni">
+      <a class="iscrizione__email" href={mailto} autofocus>Scrivi l'email</a>
+      <button
+        class="iscrizione__chiudi"
+        type="button"
+        popovertarget="iscrizione"
+        popovertargetaction="hide"
+      >
+        Chiudi
+      </button>
+    </div>
+  </div>
+</div>
+
+<style>
+  .iscrizione {
+    margin-block: var(--space-xl) var(--space-lg);
+    text-align: center;
+  }
+
+  /* Pulsanti: area di tocco ≥ 44px, testo bianco su rosso (6,65:1) */
+  .iscrizione__apri,
+  .iscrizione__email,
+  .iscrizione__chiudi {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.75rem;
+    padding: var(--space-sm) var(--space-lg);
+    border-radius: var(--radius-sm);
+    font-family: var(--font-heading);
+    font-weight: var(--font-weight-heading);
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  .iscrizione__apri,
+  .iscrizione__email {
+    border: 0;
+    background: var(--color-primary);
+    color: var(--color-primary-contrast);
+    box-shadow: var(--shadow-paper);
+  }
+
+  .iscrizione__apri {
+    padding: var(--space-md) var(--space-xl);
+    font-size: var(--font-size-lg);
+    transform: rotate(calc(var(--label-tilt) * 0.5));
+  }
+
+  .iscrizione__apri:hover,
+  .iscrizione__email:hover {
+    background: var(--color-text);
+  }
+
+  .iscrizione__chiudi {
+    border: 2px solid var(--color-text);
+    background: transparent;
+    color: var(--color-text);
+    font-size: var(--font-size-base);
+  }
+
+  .iscrizione__chiudi:hover {
+    background: var(--color-bg);
+  }
+
+  /* Dialog: scheda di carta. Senza Popover API resta una scheda nella pagina. */
+  .iscrizione__dialog {
+    width: min(32rem, 100% - 2 * var(--page-gutter));
+    max-height: calc(100dvh - 2 * var(--page-gutter));
+    margin: var(--space-lg) auto 0;
+    padding: var(--space-lg);
+    overflow: auto;
+    border: 0;
+    border-radius: var(--radius-sm);
+    background: var(--color-surface);
+    color: var(--color-text);
+    box-shadow: var(--shadow-paper);
+    text-align: left;
+  }
+
+  @supports selector(:popover-open) {
+    .iscrizione__dialog {
+      margin: auto;
+    }
+  }
+
+  .iscrizione__dialog::backdrop {
+    background: var(--color-backdrop);
+  }
+
+  .iscrizione__dialog:popover-open {
+    animation: iscrizione-comparsa 0.18s ease-out;
+  }
+
+  @keyframes iscrizione-comparsa {
+    from {
+      opacity: 0;
+      transform: translateY(0.75rem);
+    }
+  }
+
+  .iscrizione__titolo {
+    margin-top: 0;
+  }
+
+  .iscrizione__date {
+    display: grid;
+    gap: var(--space-sm);
+    margin: var(--space-md) 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .iscrizione__date li {
+    display: grid;
+    padding-inline-start: var(--space-sm);
+    border-inline-start: var(--focus-width) solid var(--color-accent);
+  }
+
+  .iscrizione__data {
+    font-family: var(--font-heading);
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-heading);
+  }
+
+  .iscrizione__testo {
+    margin-block: var(--space-md);
+  }
+
+  .iscrizione__nota {
+    color: var(--color-text-muted);
+    font-size: var(--font-size-sm);
+  }
+
+  .iscrizione__azioni {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-sm);
+    margin-top: var(--space-lg);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .iscrizione__dialog:popover-open {
+      animation: none;
+    }
+  }
+</style>
